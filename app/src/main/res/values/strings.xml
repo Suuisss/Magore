@@ -1,3 +1,13 @@
 <resources>
     <string name="app_name">Magoze_App</string>
+    <string name="register">Register</string>
+    <string name="create_account">Create your new account</string>
+    <string name="email_hint">Email@domain.com</string>
+    <string name="password_hint">Password</string>
+    <string name="confirm_password_hint">Confirm Password</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="continue_button">Continue</string>
+    <string name="login_link">Already have an account? Login now</string>
+    <string name="signin_text">Sign In</string>
+    <string name="register_banner">Register banner image</string>
 </resources>
