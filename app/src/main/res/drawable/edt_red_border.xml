@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!-- Nền trắng mờ -->
+    <solid android:color="#F2FFFFFF"/>
+
+    <!-- Viền đỏ -->
+    <stroke
+        android:width="2dp"
+        android:color="#FF0000" />
+
+    <!-- Bo góc -->
+    <corners android:radius="25dp" />
+
+    <!-- Padding bên trong -->
+    <padding
+        android:left="15dp"
+        android:right="15dp"
+        android:top="8dp"
+        android:bottom="8dp"/>
+</shape>
