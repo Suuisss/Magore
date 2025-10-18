@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "197262785901",
+    "project_id": "mangoze-app",
+    "storage_bucket": "mangoze-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:197262785901:android:da06168270061adf64ee64",
+        "android_client_info": {
+          "package_name": "com.example.magoze_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCux-M1zkzOsueN0_YhsfashIgZp-RYTLw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:197262785901:android:66d9515a582523bc64ee64",
+        "android_client_info": {
+          "package_name": "com.example.mangoze_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCux-M1zkzOsueN0_YhsfashIgZp-RYTLw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
