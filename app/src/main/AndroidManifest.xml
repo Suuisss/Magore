@@ -24,7 +24,6 @@
         <activity android:name=".ui.auth.Login"/>
         <activity android:name=".ui.auth.Register"/>
         <activity android:name=".ui.auth.ForgotPassword" />
-
     </application>
 
 </manifest>

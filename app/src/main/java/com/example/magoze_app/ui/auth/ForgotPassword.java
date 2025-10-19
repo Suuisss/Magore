@@ -21,7 +21,6 @@ public class ForgotPassword extends AppCompatActivity {
     private Button btn_xac_nhan_gui_mail_forget_password;
     private FirebaseAuth firebaseAuth;
     private TextView tao_tai_khoan_forget_password;
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
