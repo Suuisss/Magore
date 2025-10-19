@@ -9,11 +9,12 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:gravity="center_vertical"
-        android:layout_marginTop="50dp">
+        android:padding="20dp"
+        android:gravity="center_vertical">
         <ImageView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="0dp"
             android:src="@drawable/login_banner"/>
         <EditText
             android:id="@+id/edt_email_login"
@@ -28,6 +29,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="Nhập mật khẩu"
+            android:inputType="textPassword"
             android:background="@drawable/edt_red_border"
             android:padding="15dp"
             android:layout_marginTop="10dp"/>
