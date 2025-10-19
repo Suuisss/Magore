@@ -1,5 +1,6 @@
 package com.example.magoze_app.ui.auth;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Patterns;
 import android.widget.Button;
@@ -11,19 +12,21 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.magoze_app.R;
-import com.example.magoze_app.data.model.AccountUser;
-import com.example.magoze_app.data.model.ListAccountUser;
+import com.google.firebase.auth.FirebaseAuth;
 
 public class Register extends AppCompatActivity {
     private EditText edt_email_register, edt_password_register, edt_confirm_password_register;
     private Button continue_button_register;
     private TextView tv_login_register;
     private ImageView img_register_banner;
+    private FirebaseAuth firebaseAuth;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.register);
+
+        firebaseAuth = FirebaseAuth.getInstance();
 
         edt_email_register = findViewById(R.id.edt_email_register);
         edt_password_register = findViewById(R.id.edt_password_register);
@@ -31,6 +34,13 @@ public class Register extends AppCompatActivity {
         continue_button_register = findViewById(R.id.continue_button_register);
         tv_login_register = findViewById(R.id.tv_login_register);
         img_register_banner = findViewById(R.id.img_register_banner);
+
+        tv_login_register.setOnClickListener(v -> {
+            // Chuyển về màn hình đăng nhập
+            Intent intent = new Intent(Register.this, Login.class);
+            startActivity(intent);
+            finish(); // Kết thúc activity hiện tại
+        });
 
         continue_button_register.setOnClickListener(v -> {
             String email = edt_email_register.getText().toString().trim();
@@ -47,24 +57,27 @@ public class Register extends AppCompatActivity {
                 return;
             }
 
-            if (isEmailExists(email)) {
-                Toast.makeText(this, "Email đã tồn tại!", Toast.LENGTH_SHORT).show();
+            if (!password.equals(confirmPassword)) {
+                Toast.makeText(this, "Mật khẩu không khớp", Toast.LENGTH_SHORT).show();
                 return;
             }
 
-            AccountUser newUser = new AccountUser(email, password, "user");
-            ListAccountUser.register(newUser);
-
-            Toast.makeText(this, "Đăng ký thành công!", Toast.LENGTH_SHORT).show();
+            // Tạo tài khoản mới với Firebase
+            firebaseAuth.createUserWithEmailAndPassword(email, password)
+                    .addOnCompleteListener(this, task -> {
+                        if (task.isSuccessful()) {
+                            // Đăng ký thành công
+                            Toast.makeText(Register.this, "Đăng ký thành công!", Toast.LENGTH_SHORT).show();
+                            // Chuyển đến màn hình đăng nhập sau khi đăng ký thành công
+                            Intent intent = new Intent(Register.this, Login.class);
+                            startActivity(intent);
+                            finish(); // Kết thúc activity hiện tại để người dùng không quay lại được
+                        } else {
+                            // Nếu đăng ký thất bại, hiển thị thông báo lỗi
+                            Toast.makeText(Register.this, "Đăng ký thất bại: " + task.getException().getMessage(),
+                                    Toast.LENGTH_SHORT).show();
+                        }
+                    });
         });
-    }
-
-    private boolean isEmailExists(String email) {
-        for (AccountUser user : ListAccountUser.getUserList()) {
-            if (user.getEmail().equalsIgnoreCase(email)) {
-                return true;
-            }
-        }
-        return false;
     }
 }
