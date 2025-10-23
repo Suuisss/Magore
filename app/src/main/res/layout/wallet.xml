@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:id="@+id/wallet">
+
+    <!-- Thanh tiêu đề -->
+    <RelativeLayout
+        android:id="@+id/header_wallet"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp"
+        android:background="@color/white"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:id="@+id/btn_back_wallet"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/ic_back"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            app:tint="#9E2A2A" />
+
+        <TextView
+            android:id="@+id/tv_title_wallet"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Ví Mangore"
+            android:textStyle="bold"
+            android:textSize="22sp"
+            android:textColor="#000"
+            android:layout_centerInParent="true" />
+
+        <ImageView
+            android:id="@+id/btn_info_wallet"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/ic_paper"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            app:tint="#9E2A2A" />
+    </RelativeLayout>
+
+    <!-- Khối nội dung ví -->
+
+    <ImageView
+        android:id="@+id/img_cat_wallet"
+        android:layout_width="326dp"
+        android:layout_height="315dp"
+        android:layout_marginTop="8dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/bg_wallet"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.492"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/header_wallet" />
+
+    <LinearLayout
+        android:id="@+id/layout_account_user"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="16dp"
+        app:layout_constraintTop_toBottomOf="@id/img_cat_wallet"
+        app:layout_constraintBottom_toTopOf="@id/bottom_navigation_cart">
+
+        <!-- Nút Nạp tiền & Mật khẩu -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            android:background="@drawable/bg_round"
+            android:orientation="horizontal"
+            android:paddingHorizontal="60dp"
+            android:paddingVertical="30dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Số dư:"
+                android:textColor="#951B1B"
+                android:textSize="20sp"
+                android:gravity="center_vertical"/>
+
+            <Button
+                android:id="@+id/bt_balance_wallet"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0đ"
+                android:textColor="#FFF"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:layout_marginLeft="50dp"
+                android:backgroundTint="#DB1B1B"
+                android:paddingTop="5dp"
+                android:paddingBottom="5dp"
+                android:paddingLeft="25dp"
+                android:paddingRight="25dp"
+                android:clickable="false"
+                android:focusable="false" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginBottom="12dp">
+
+            <Button
+                android:id="@+id/btn_deposit_wallet"
+                android:layout_width="148dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:backgroundTint="#DB1B1B"
+                android:minWidth="100dp"
+                android:paddingHorizontal="20dp"
+                android:text="Nạp tiền"
+                android:textAllCaps="false"
+                android:textColor="@color/white" />
+
+            <Button
+                android:id="@+id/btn_password_wallet"
+                android:layout_width="149dp"
+                android:layout_height="wrap_content"
+                android:backgroundTint="#DB1B1B"
+                android:minWidth="100dp"
+                android:paddingHorizontal="20dp"
+                android:paddingVertical="8dp"
+                android:text="Mật khẩu"
+                android:textAllCaps="false"
+                android:textColor="@color/white" />
+        </LinearLayout>
+
+        <!-- Nút lịch sử -->
+        <Button
+            android:id="@+id/btn_history_wallet"
+            android:layout_width="313dp"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#DB1B1B"
+            android:paddingVertical="10dp"
+            android:text="Xem lịch sử giao dịch"
+            android:textAllCaps="false"
+            android:textColor="@color/white" />
+    </LinearLayout>
+
+    <!-- Thanh điều hướng -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottom_navigation_wallet"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:background="@color/white"
+        app:itemIconSize="26dp"
+        app:itemIconTint="#9E2A2A"
+        app:menu="@menu/bottom_nav_menu"
+        app:layout_constraintBottom_toBottomOf="parent"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

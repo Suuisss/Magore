@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/cart"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+
+    <!-- Thanh tiêu đề -->
+    <RelativeLayout
+        android:id="@+id/layout_header_cart"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="20dp"
+        android:background="@color/white">
+
+        <ImageView
+            android:id="@+id/btn_back_cart"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/ic_back"
+            android:contentDescription="Quay lại"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"/>
+
+        <TextView
+            android:id="@+id/tv_title_cart"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Giỏ hàng"
+            android:textStyle="bold"
+            android:textSize="22sp"
+            android:textColor="#000000"
+            android:layout_centerInParent="true"/>
+    </RelativeLayout>
+
+    <!-- Danh sách giỏ hàng -->
+    <ListView
+        android:id="@+id/list_view_gio_hang_cart"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/layout_header_cart"
+        android:layout_above="@id/layout_bottom_cart"
+        android:dividerHeight="8dp"
+        android:paddingHorizontal="8dp"/>
+
+    <!-- Tổng tiền + Nút thanh toán -->
+    <LinearLayout
+        android:id="@+id/layout_bottom_cart"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="10dp"
+        android:background="@color/white"
+        android:layout_above="@id/bottom_navigation_cart"
+        android:elevation="6dp">
+
+        <!-- Dòng tổng tiền -->
+        <LinearLayout
+            android:id="@+id/layout_total_cart"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingVertical="6dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tổng tiền:"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginEnd="8dp"/>
+
+            <TextView
+                android:id="@+id/tv_tong_tien_cart"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:enabled="false"
+                android:text="0đ"
+                android:textColor="#F44336"
+                android:textSize="18sp"
+                android:background="@android:color/transparent"
+                android:gravity="end"/>
+        </LinearLayout>
+
+        <!-- Nút thanh toán -->
+        <Button
+            android:id="@+id/btn_thanh_toan_cart"
+            android:layout_width="wrap_content"
+            android:layout_height="50dp"
+            android:text="Thanh toán"
+            android:textAllCaps="false"
+            android:textSize="18sp"
+            android:backgroundTint="#952929"
+            android:textColor="@android:color/white"
+            android:layout_marginTop="8dp"
+            android:layout_gravity="end"/>
+    </LinearLayout>
+
+    <!-- Thanh điều hướng dưới -->
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottom_navigation_cart"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_alignParentBottom="true"
+        android:background="@color/white"
+        app:itemIconSize="26dp"
+        app:itemIconTint="#991E1E"
+        app:menu="@menu/bottom_nav_menu" />
+</RelativeLayout>
