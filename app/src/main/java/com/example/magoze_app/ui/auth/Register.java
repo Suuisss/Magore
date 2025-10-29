@@ -20,6 +20,7 @@ public class Register extends AppCompatActivity {
     private TextView tv_login_register;
     private ImageView img_register_banner;
     private FirebaseAuth firebaseAuth;
+    private TextView tv_forgotPassword_Register; // 1. ĐÃ THÊM: Khai báo biến
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,6 +35,13 @@ public class Register extends AppCompatActivity {
         continue_button_register = findViewById(R.id.continue_button_register);
         tv_login_register = findViewById(R.id.tv_login_register);
         img_register_banner = findViewById(R.id.img_register_banner);
+        tv_forgotPassword_Register = findViewById(R.id.tv_forgotPassword_Register); // 2. ĐÃ THÊM: Ánh xạ view
+
+        // 3. ĐÃ THÊM: Sự kiện click để chuyển sang màn hình Quên mật khẩu
+        tv_forgotPassword_Register.setOnClickListener(v -> {
+            Intent intent = new Intent(Register.this, ForgotPassword.class);
+            startActivity(intent);
+        });
 
         tv_login_register.setOnClickListener(v -> {
             // Chuyển về màn hình đăng nhập
