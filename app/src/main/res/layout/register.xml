@@ -1,26 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:padding="24dp"
-    android:background="@drawable/bg_login_and_register">
-
+    android:background="@drawable/bg_login_and_register"
+    android:id="@+id/login">
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:gravity="center_vertical"
-        android:layout_marginTop="50dp">
-
+        android:padding="20dp"
+        android:gravity="center_vertical">
         <ImageView
             android:id="@+id/img_register_banner"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:src="@drawable/register_banner"
-            android:layout_marginBottom="24dp" />
-
+            android:layout_marginTop="0dp"
+            android:src="@drawable/register_banner"/>
         <EditText
             android:id="@+id/edt_email_register"
             android:layout_width="match_parent"
@@ -50,35 +46,41 @@
             android:padding="12dp"
             android:layout_marginTop="16dp" />
 
+        <TextView
+            android:id="@+id/tv_forgotPassword_Register"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:gravity="end"
+            android:text="Forgot password?"
+            android:textColor="@color/white"
+            android:textSize="14sp"/>
+
         <Button
             android:id="@+id/continue_button_register"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/continue_button"
-            android:textColor="@android:color/white"
-            android:backgroundTint="#d40006"
-            android:textStyle="bold"
             android:layout_marginTop="20dp"
-            android:padding="12dp" />
+            android:backgroundTint="#d40006"
+            android:text="Continue"
+            android:textColor="@color/white"
+            android:textSize="18sp"/>
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/login_link"
-            android:textColor="#FF0000"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            android:layout_marginTop="60dp"
-            android:textAlignment="center" />
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:text="Already have an account? "
+            android:textColor="#b30005"
+            android:textSize="14sp" />
         <TextView
             android:id="@+id/tv_login_register"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/signin_text"
-            android:textColor="@android:color/white"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            android:layout_marginTop="4dp"
-            android:textAlignment="center"/>
+            android:gravity="center"
+            android:text="Login now"
+            android:textColor="@color/white"
+            android:textSize="14sp" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
