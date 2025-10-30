@@ -98,10 +98,9 @@
         android:layout_height="56dp"
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="16dp"
-        android:backgroundTint="#D32F2F"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="Scroll to top"
-        android:src="@drawable/ic_arrow_up_white"
+        android:src="@drawable/ic_arrow_up"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
