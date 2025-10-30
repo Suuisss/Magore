@@ -54,8 +54,7 @@
                 android:layout_marginEnd="18dp"
                 android:src="@drawable/ic_bookmark_border"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:tint="#FFC107" />
+                app:layout_constraintTop_toTopOf="parent" />
 
             <!-- Nội dung -->
             <ImageView
@@ -122,7 +121,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:backgroundTint="#D32F2F"
+                android:backgroundTint="#d40006"
                 android:text="Bình luận"
                 android:textAllCaps="false"
                 app:cornerRadius="20dp"
@@ -140,8 +139,7 @@
                 app:layout_constraintBottom_toBottomOf="@+id/btn_comment"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toEndOf="@+id/btn_comment"
-                app:layout_constraintTop_toTopOf="@+id/btn_comment"
-                app:tint="#E91E63" />
+                app:layout_constraintTop_toTopOf="@+id/btn_comment" />
 
             <TextView
                 android:id="@+id/tv_author_label"
@@ -297,7 +295,7 @@
                         android:paddingEnd="12dp"
                         android:paddingBottom="4dp"
                         android:text="Đọc thử"
-                        android:textColor="#E91E63"
+                        android:textColor="#ff575c"
                         android:textSize="12sp"
                         app:layout_constraintStart_toStartOf="@id/tv_chapter1_title"
                         app:layout_constraintTop_toBottomOf="@id/tv_chapter1_title" />
@@ -369,7 +367,7 @@
                         android:paddingEnd="12dp"
                         android:paddingBottom="4dp"
                         android:text="Đọc thử"
-                        android:textColor="#E91E63"
+                        android:textColor="#ff575c"
                         android:textSize="12sp"
                         app:layout_constraintStart_toStartOf="@id/tv_chapter2_title"
                         app:layout_constraintTop_toBottomOf="@id/tv_chapter2_title" />
@@ -440,7 +438,7 @@
                         android:paddingEnd="12dp"
                         android:paddingBottom="4dp"
                         android:text="Đọc thử"
-                        android:textColor="#E91E63"
+                        android:textColor="#ff575c"
                         android:textSize="12sp"
                         app:layout_constraintStart_toStartOf="@id/tv_chapter3_title"
                         app:layout_constraintTop_toBottomOf="@id/tv_chapter3_title" />
@@ -479,7 +477,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Tất cả"
-                android:textColor="#D32F2F"
+                android:textColor="#d40006"
                 android:textSize="16sp"
                 android:textStyle="bold"
                 android:drawableEnd="@drawable/ic_forward"

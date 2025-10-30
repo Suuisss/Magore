@@ -30,8 +30,7 @@
                 android:layout_marginTop="16dp"
                 android:src="@drawable/ic_back"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:tint="@android:color/black" />
+                app:layout_constraintTop_toTopOf="parent" />
 
             <TextView
                 android:id="@+id/tv_title"
@@ -54,8 +53,7 @@
                 android:layout_marginEnd="18dp"
                 android:src="@drawable/ic_bookmark_border"
                 app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent"
-                app:tint="#FFC107" />
+                app:layout_constraintTop_toTopOf="parent" />
 
             <!-- Story Image -->
             <ImageView
@@ -133,7 +131,7 @@
                     android:id="@+id/btn_comment"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:backgroundTint="#D32F2F"
+                    android:backgroundTint="#d40006"
                     android:text="Bình luận"
                     android:textAllCaps="false"
                     app:cornerRadius="20dp" />
@@ -143,8 +141,7 @@
                     android:layout_width="36dp"
                     android:layout_height="36dp"
                     android:layout_marginStart="32dp"
-                    android:src="@drawable/ic_heart_outline"
-                    app:tint="#E91E63" />
+                    android:src="@drawable/ic_heart_outline" />
 
             </LinearLayout>
 
@@ -310,7 +307,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="1dp"
                         android:layout_marginEnd="148dp"
-                        android:backgroundTint="#C62828"
+                        android:backgroundTint="#d40006"
                         android:text="Mua"
                         android:textAllCaps="false"
                         app:cornerRadius="20dp"
@@ -364,7 +361,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="1dp"
                         android:layout_marginEnd="148dp"
-                        android:backgroundTint="#C62828"
+                        android:backgroundTint="#d40006"
                         android:text="Mua"
                         android:textAllCaps="false"
                         app:cornerRadius="20dp"
@@ -416,7 +413,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="1dp"
                         android:layout_marginEnd="148dp"
-                        android:backgroundTint="#C62828"
+                        android:backgroundTint="#d40006"
                         android:text="Mua"
                         android:textAllCaps="false"
                         app:cornerRadius="20dp"
@@ -431,7 +428,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Tất cả"
-                android:textColor="#D32F2F"
+                android:textColor="#d40006"
                 android:textSize="16sp"
                 android:textStyle="bold"
                 android:drawableEnd="@drawable/ic_forward"
