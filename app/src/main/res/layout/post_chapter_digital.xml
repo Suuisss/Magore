@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    android:id="@+id/layout_post_chapter_digital">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="24dp">
+
+        <!-- Thanh tiêu đề -->
+        <RelativeLayout
+            android:id="@+id/header_upload_story_post_chapter_digital"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp">
+
+            <ImageView
+                android:id="@+id/btn_back_post_chapter_digital"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_back"
+                app:tint="#9E2A2A"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true" />
+
+            <TextView
+                android:id="@+id/tv_title_post_chapter_digital"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Đăng tải chương mới"
+                android:textStyle="bold"
+                android:textSize="20sp"
+                android:textColor="#000"
+                android:layout_centerInParent="true" />
+        </RelativeLayout>
+
+        <!-- Nội dung chính -->
+        <LinearLayout
+            android:id="@+id/layout_content_post_chapter_digital"
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp">
+
+            <!-- Tên chương -->
+            <EditText
+                android:id="@+id/edt_chapter_title_post_chapter_digital"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Tên chương truyện"
+                android:background="@drawable/bg_edt_tv"
+                android:padding="12dp" />
+
+            <!-- Nút chọn ảnh -->
+            <Button
+                android:id="@+id/btn_choose_images_post_chapter_digital"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Chọn ảnh truyện"
+                android:textColor="@android:color/white"
+                android:backgroundTint="#d40006"
+                android:layout_marginTop="16dp" />
+
+            <!-- Hiển thị ảnh đã chọn -->
+            <GridView
+                android:id="@+id/grid_images_post_chapter_digital"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:numColumns="3"
+                android:verticalSpacing="8dp"
+                android:horizontalSpacing="8dp"
+                android:layout_marginTop="12dp" />
+
+            <!-- Nút tải lên -->
+            <Button
+                android:id="@+id/btn_upload_chapter_post_chapter_digital"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Tải chương lên"
+                android:textColor="@android:color/white"
+                android:backgroundTint="#d40006"
+                android:layout_marginTop="24dp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

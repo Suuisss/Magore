@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/cart"
+    android:id="@+id/layout_cart"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white">
@@ -36,7 +36,7 @@
 
     <!-- Danh sách giỏ hàng -->
     <ListView
-        android:id="@+id/list_view_gio_hang_cart"
+        android:id="@+id/list_view_cart"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@id/layout_header_cart"
@@ -65,6 +65,7 @@
             android:paddingVertical="6dp">
 
             <TextView
+                android:id="@+id/tv_label_total_cart"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Tổng tiền:"
@@ -93,7 +94,7 @@
             android:text="Thanh toán"
             android:textAllCaps="false"
             android:textSize="18sp"
-            android:backgroundTint="#952929"
+            android:backgroundTint="#d40006"
             android:textColor="@android:color/white"
             android:layout_marginTop="8dp"
             android:layout_gravity="end"/>

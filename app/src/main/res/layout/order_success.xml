@@ -4,11 +4,12 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white">
+    android:background="@color/white"
+    android:id="@+id/layout_order_success">
 
     <!-- Thanh tiêu đề -->
     <RelativeLayout
-        android:id="@+id/header_order"
+        android:id="@+id/header_order_success"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:padding="20dp"
@@ -17,7 +18,7 @@
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
-            android:id="@+id/btn_back_order"
+            android:id="@+id/btn_back_order_success"
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:src="@drawable/ic_back"
@@ -26,7 +27,7 @@
             android:layout_centerVertical="true" />
 
         <TextView
-            android:id="@+id/tv_title_order"
+            android:id="@+id/tv_title_order_success"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Đơn hàng"
@@ -38,7 +39,7 @@
 
     <!-- Nội dung đặt hàng thành công -->
     <LinearLayout
-        android:id="@+id/layout_success"
+        android:id="@+id/layout_success_order_success"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_horizontal"
@@ -48,18 +49,18 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/header_order"
+        app:layout_constraintTop_toBottomOf="@id/header_order_success"
         app:layout_constraintVertical_bias="0.292">
 
         <ImageView
-            android:id="@+id/img_success"
+            android:id="@+id/img_success_order_success"
             android:layout_width="158dp"
             android:layout_height="199dp"
             android:contentDescription="Thành công"
             android:src="@drawable/ic_check_circle" />
 
         <TextView
-            android:id="@+id/tv_success_message"
+            android:id="@+id/tv_success_message_order_success"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"

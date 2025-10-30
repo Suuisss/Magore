@@ -56,7 +56,7 @@
             android:layout_height="wrap_content"
             android:text="@string/continue_button"
             android:textColor="@android:color/white"
-            android:backgroundTint="#FF0000"
+            android:backgroundTint="#d40006"
             android:textStyle="bold"
             android:layout_marginTop="20dp"
             android:padding="12dp" />

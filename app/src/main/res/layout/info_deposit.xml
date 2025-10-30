@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/layout_info_deposit"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#FFFFFF"
     android:orientation="vertical"
-    android:padding="24dp"
-    android:id="@+id/info_deposit">
+    android:padding="24dp">
 
     <!-- Thanh tiêu đề -->
     <RelativeLayout
-        android:id="@+id/header_deposit"
+        android:id="@+id/header_info_deposit"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
         <ImageView
-            android:id="@+id/btn_back_deposit"
+            android:id="@+id/btn_back_info_deposit"
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:layout_alignParentStart="true"
@@ -24,6 +24,7 @@
             app:tint="#9E2A2A" />
 
         <TextView
+            android:id="@+id/tv_title_info_deposit"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
@@ -31,11 +32,12 @@
             android:textColor="#000000"
             android:textSize="22sp"
             android:textStyle="bold"
-            android:padding="5dp"/>
+            android:padding="5dp" />
     </RelativeLayout>
 
     <!-- Thông tin -->
     <TextView
+        android:id="@+id/tv_label_account_name_info_deposit"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="TÊN CHỦ TÀI KHOẢN"
@@ -44,7 +46,7 @@
         android:layout_marginTop="16dp" />
 
     <TextView
-        android:id="@+id/tv_name_info_deposit"
+        android:id="@+id/tv_account_name_info_deposit"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Nguyễn Văn A"
@@ -53,6 +55,7 @@
         android:textColor="#000000" />
 
     <TextView
+        android:id="@+id/tv_label_account_number_info_deposit"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="SỐ TÀI KHOẢN"
@@ -61,7 +64,7 @@
         android:layout_marginTop="8dp" />
 
     <TextView
-        android:id="@+id/tv_number_info_deposit"
+        android:id="@+id/tv_account_number_info_deposit"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="0123456789"
@@ -70,6 +73,7 @@
         android:textColor="#000000" />
 
     <TextView
+        android:id="@+id/tv_label_amount_info_deposit"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="SỐ TIỀN NẠP"
@@ -78,7 +82,7 @@
         android:layout_marginTop="8dp" />
 
     <TextView
-        android:id="@+id/tv_money_info_deposit"
+        android:id="@+id/tv_amount_info_deposit"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="500.000 VNĐ"
@@ -87,6 +91,7 @@
         android:textColor="#000000" />
 
     <TextView
+        android:id="@+id/tv_label_transaction_code_info_deposit"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="MÃ GIAO DỊCH"
@@ -104,6 +109,7 @@
         android:textColor="#000000" />
 
     <TextView
+        android:id="@+id/tv_label_time_info_deposit"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="THỜI GIAN GIAO DỊCH"
@@ -122,12 +128,12 @@
 
     <!-- Nút xác nhận -->
     <Button
-        android:id="@+id/btnXacNhan"
+        android:id="@+id/btn_confirm_info_deposit"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Xác nhận"
         android:textColor="#FFFFFF"
-        android:backgroundTint="#C62828"
+        android:backgroundTint="#d40006"
         android:layout_marginTop="24dp"
         android:paddingVertical="12dp"
         android:layout_marginBottom="12dp" />

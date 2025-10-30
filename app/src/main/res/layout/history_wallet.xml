@@ -2,14 +2,14 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/layout_history_wallet"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
-    android:id="@+id/wallet">
+    android:background="@color/white">
 
     <!-- Thanh tiêu đề -->
     <RelativeLayout
-        android:id="@+id/header_wallet"
+        android:id="@+id/header_history_wallet"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:padding="16dp"
@@ -17,44 +17,47 @@
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
-            android:id="@+id/btn_back_wallet"
+            android:id="@+id/btn_back_history_wallet"
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:src="@drawable/ic_back"
+            app:tint="#9E2A2A"
             android:layout_alignParentStart="true"
-            android:layout_centerVertical="true"
-            app:tint="#9E2A2A" />
+            android:layout_centerVertical="true" />
 
         <TextView
-            android:id="@+id/tv_title_wallet"
+            android:id="@+id/tv_title_history_wallet"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Ví Mangore"
+            android:text="Lịch sử ví"
             android:textStyle="bold"
             android:textSize="22sp"
             android:textColor="#000"
             android:layout_centerInParent="true" />
 
         <ImageView
-            android:id="@+id/btn_info_wallet"
+            android:id="@+id/iv_info_history_wallet"
             android:layout_width="30dp"
             android:layout_height="30dp"
             android:src="@drawable/ic_paper"
+            app:tint="#9E2A2A"
             android:layout_alignParentEnd="true"
-            android:layout_centerVertical="true"
-            app:tint="#9E2A2A" />
+            android:layout_centerVertical="true" />
     </RelativeLayout>
+
+    <!-- Danh sách lịch sử giao dịch -->
     <ListView
-        android:id="@+id/list_wallet"
+        android:id="@+id/list_history_wallet"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        app:layout_constraintTop_toBottomOf="@id/header_wallet"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:paddingHorizontal="16dp"
         android:divider="@android:color/transparent"
         android:dividerHeight="8dp"
-        android:paddingHorizontal="16dp"
         android:scrollbars="vertical"
-        android:layout_marginBottom="50dp"/>
+        android:layout_marginBottom="50dp"
+        app:layout_constraintTop_toBottomOf="@id/header_history_wallet"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>
