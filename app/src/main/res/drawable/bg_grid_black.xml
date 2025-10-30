@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Trạng thái nhấn -->
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#212121" /> <!-- màu đen đậm khi nhấn -->
+            <stroke android:width="1dp" android:color="#424242" /> <!-- viền xám -->
+            <corners android:radius="4dp" />
+        </shape>
+    </item>
+
+    <!-- Trạng thái mặc định -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#80000000" /> <!-- nền đen -->
+            <stroke android:width="1dp" android:color="#333333" /> <!-- viền lưới -->
+            <corners android:radius="4dp" />
+        </shape>
+    </item>
+
+</selector>
