@@ -16,7 +16,6 @@ import com.example.magoze_app.R;
 import com.google.firebase.auth.FirebaseAuth;
 
 public class ForgotPassword extends AppCompatActivity {
-
     private EditText edtEmailForgetPassword;
     private Button btnGuiMailForgetPassword;
     private TextView tvTaoTaiKhoanForgetPassword;

@@ -35,6 +35,5 @@
                 android:textStyle="bold"
                 android:textSize="15sp"
                 android:layout_marginTop="4dp"/>
-
         </LinearLayout>
     </LinearLayout>

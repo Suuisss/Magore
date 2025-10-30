@@ -85,7 +85,6 @@
                 android:background="@android:color/transparent"
                 android:gravity="end"/>
         </LinearLayout>
-
         <!-- Nút thanh toán -->
         <Button
             android:id="@+id/btn_thanh_toan_cart"

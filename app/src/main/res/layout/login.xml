@@ -62,7 +62,6 @@
             android:text="Don’t have an account?"
             android:textColor="#d40006"
             android:textSize="14sp" />
-
         <TextView
             android:id="@+id/tv_CreateAccount_Login"
             android:layout_width="match_parent"
