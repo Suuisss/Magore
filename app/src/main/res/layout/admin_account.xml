@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".admin_account">
+    <FrameLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center">
+            <ImageView
+                android:padding="10dp"
+                android:layout_width="200dp"
+                android:layout_height="200dp"
+                android:src="@drawable/ic_profile"/>
+            <LinearLayout
+                android:paddingTop="20dp"
+                android:id="@+id/ll_library_admin_account"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center">
+                <ImageView
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+
+                    android:src="@drawable/ic_save"/>
+                <TextView
+                    android:layout_width="250dp"
+                    android:textAlignment="center"
+                    android:layout_height="wrap_content"
+                    android:text="Thư viện cá nhân"
+
+                    android:textSize="20dp"/>
+                <ImageView
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+
+                    android:src="@drawable/ic_forward"/>
+            </LinearLayout>
+            <LinearLayout
+                android:paddingTop="20dp"
+                android:id="@+id/ll_wallet_admin_account"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center">
+                <ImageView
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+
+                    android:src="@drawable/ic_wallet"/>
+                <TextView
+                    android:layout_width="250dp"
+                    android:textAlignment="center"
+                    android:layout_height="wrap_content"
+                    android:text="Ví Mangore"
+
+                    android:textSize="20dp"/>
+                <ImageView
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+
+                    android:src="@drawable/ic_forward"/>
+            </LinearLayout>
+            <LinearLayout
+                android:paddingTop="20dp"
+                android:id="@+id/ll_order_admin_account"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center">
+                <ImageView
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+
+                    android:src="@drawable/ic_order"/>
+                <TextView
+                    android:layout_height="wrap_content"
+                    android:text="Giỏ hàng"
+                    android:layout_width="250dp"
+                    android:textAlignment="center"
+
+                    android:textSize="20dp"/>
+                <ImageView
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+
+                    android:src="@drawable/ic_forward"/>
+            </LinearLayout>
+            <LinearLayout
+                android:paddingTop="20dp"
+                android:id="@+id/ll_edit_admin_account"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center">
+                <ImageView
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+
+                    android:src="@drawable/ic_edit"/>
+                <TextView
+                    android:layout_width="250dp"
+                    android:textAlignment="center"
+                    android:layout_height="wrap_content"
+                    android:text="Quản lý"
+                    android:textSize="20dp"/>
+                <ImageView
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+
+                    android:src="@drawable/ic_forward"/>
+            </LinearLayout>
+            <LinearLayout
+                android:paddingTop="20dp"
+                android:id="@+id/ll_output_admin_account"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center">
+                <ImageView
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:src="@drawable/ic_output"/>
+                <TextView
+                    android:layout_width="250dp"
+                    android:textAlignment="center"
+                    android:layout_height="wrap_content"
+                    android:text="Đăng xuất"
+                    android:textSize="20dp"/>
+                <ImageView
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+
+                    android:src="@drawable/ic_forward"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Thanh công cụ cố định ở dưới -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:orientation="horizontal"
+            android:background="#ffffff"
+            android:padding="10dp"
+            android:elevation="8dp">
+
+            <ImageView
+                android:id="@+id/iv_home_personal_library"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:layout_weight="1"
+                android:src="@drawable/ic_home"
+                app:tint="#ffa9ab"/>
+
+            <ImageView
+                android:id="@+id/iv_search_personal_library"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:layout_weight="1"
+                android:src="@drawable/ic_search"
+                app:tint="#ffa9ab" />
+            <ImageView
+                android:id="@+id/iv_order_personal_library"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:layout_weight="1"
+                android:src="@drawable/ic_order"
+                app:tint="#ffa9ab"/>
+            <ImageView
+                android:id="@+id/iv_favorite_personal_library"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:layout_weight="1"
+                app:tint="#ffa9ab"
+                android:src="@drawable/ic_favorite"/>
+            <ImageView
+                android:id="@+id/iv_profile_personal_library"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:layout_weight="1"
+                android:src="@drawable/ic_profile" />
+        </LinearLayout>
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
