@@ -45,15 +45,16 @@
                     android:layout_height="wrap_content"
                     android:text="Lịch sử đọc"
                     android:textSize="15sp"
-                    android:backgroundTint="#ffa9ab"/>
+                    android:backgroundTint="#F6F6F6"
+                    android:textColor="#000"
+                    />
                 <Button
                     android:id="@+id/btn_bought_personal_library"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Đã mua"
                     android:textSize="15sp"
-                    android:backgroundTint="#F6F6F6"
-                    android:textColor="#000"/>
+                    android:backgroundTint="#ffa9ab" />
                 <Button
                     android:id="@+id/btn_collection_personal_library"
                     android:layout_width="wrap_content"
