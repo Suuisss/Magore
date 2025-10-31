@@ -130,7 +130,6 @@
             android:text="Xóa"
             android:textAllCaps="false"
             android:textColor="@android:color/white"
-            android:textSize="19sp"
             app:backgroundTint="#d40006"
             app:cornerRadius="8dp" />
 
