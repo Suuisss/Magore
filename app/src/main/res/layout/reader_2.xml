@@ -91,6 +91,19 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
+    <!-- Nút lật trang -->
+    <ImageButton
+        android:id="@+id/btn_previous_page"
+        android:layout_width="71dp"
+        android:layout_height="638dp"
+        android:layout_marginStart="0dp"
+        android:layout_marginBottom="30dp"
+        android:background="@drawable/bg_grid_black"
+        android:contentDescription="Previous Page"
+        android:src="@drawable/ic_arrow_left_white"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
     <!-- Nút mũi tên lên -->
     <ImageButton
         android:id="@+id/btn_scroll_to_top"
