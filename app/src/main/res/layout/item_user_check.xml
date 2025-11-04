@@ -26,7 +26,7 @@
         android:layout_height="35dp"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:contentDescription="Chỉnh sửa"
-        android:src="@drawable/ic_check"
+        android:src="@drawable/ic_edit"
         android:scaleType="fitCenter" />
 
 </LinearLayout>
