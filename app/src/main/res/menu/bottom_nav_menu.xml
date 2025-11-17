@@ -4,22 +4,22 @@
     <item
         android:id="@+id/nav_home"
         android:icon="@drawable/ic_home"
-        android:title=""
+        android:title="Trang chủ"
         android:iconTint="#d40006"/>
     <item
         android:id="@+id/nav_search"
         android:icon="@drawable/ic_search"
-        android:title="" />
+        android:title="Tìm kiếm" />
     <item
         android:id="@+id/nav_store"
         android:icon="@drawable/ic_cart"
-        android:title="" />
+        android:title="Giỏ hàng" />
     <item
         android:id="@+id/nav_favorite"
         android:icon="@drawable/ic_favorite"
-        android:title="" />
+        android:title="Thư viện" />
     <item
         android:id="@+id/nav_profile"
         android:icon="@drawable/ic_profile"
-        android:title="" />
+        android:title="Tài khoản" />
 </menu>

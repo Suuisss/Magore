@@ -2,11 +2,10 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/layout_post_new_story"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
-    android:id="@+id/layout_post_new_story">
+    android:background="@color/white">
 
     <!-- Thanh tiêu đề -->
     <RelativeLayout
@@ -66,20 +65,8 @@
                 android:layout_height="wrap_content"
                 android:src="@drawable/ic_launcher_background" />
 
-            <Button
-                android:id="@+id/btn_upload_post_new_story"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Tải lên"
-                android:textColor="@color/white"
-                android:backgroundTint="#d40006"
-                android:layout_marginStart="8dp"
-                android:layout_gravity="center"
-                android:layout_marginTop="10dp" />
-
             <!-- Tên truyện -->
             <TextView
-                android:id="@+id/tv_label_name_post_new_story"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Tên truyện"
@@ -97,7 +84,6 @@
 
             <!-- Tác giả -->
             <TextView
-                android:id="@+id/tv_label_author_post_new_story"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Tác giả"
@@ -113,29 +99,43 @@
                 android:padding="12dp"
                 android:layout_marginBottom="16dp" />
 
-            <!-- Thể loại -->
-            <TextView
-                android:id="@+id/tv_label_genre_post_new_story"
+            <!-- Thể loại (SỬA ĐỔI) -->
+            <RelativeLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Thể loại"
-                android:textStyle="bold"
-                android:textColor="#000" />
-
-            <EditText
-                android:id="@+id/et_genre_post_new_story"
+                android:layout_height="wrap_content">
+                <TextView
+                    android:id="@+id/tv_label_genre_post_new_story"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Thể loại"
+                    android:textStyle="bold"
+                    android:textColor="#000" />
+                <TextView
+                    android:id="@+id/tv_edit_genres"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Chỉnh sửa"
+                    android:textColor="#d40006"
+                    android:layout_alignParentEnd="true"/>
+            </RelativeLayout>
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/genre_container"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Chọn thể loại"
+                android:layout_height="wrap_content"                
                 android:background="@drawable/bg_edt_tv"
-                android:padding="12dp"
-                android:focusable="false"
-                android:clickable="true"
-                android:layout_marginBottom="16dp" />
+                android:padding="8dp">
+                <androidx.constraintlayout.helper.widget.Flow
+                    android:id="@+id/flow_genres_post_new_story"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app.layout_constraintEnd_toEndOf="parent"
+                    app:flow_wrapMode="chain" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
 
             <!-- Giới thiệu -->
             <TextView
-                android:id="@+id/tv_label_intro_post_new_story"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Giới thiệu"
@@ -153,80 +153,7 @@
                 android:padding="12dp"
                 android:layout_marginBottom="16dp" />
 
-            <!-- Giá bán -->
-            <TextView
-                android:id="@+id/tv_label_price_post_new_story"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Giá bán"
-                android:textStyle="bold"
-                android:textColor="#000" />
-
-            <LinearLayout
-                android:id="@+id/layout_price_post_new_story"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginBottom="16dp">
-
-                <EditText
-                    android:id="@+id/et_price_post_new_story"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:hint="Nhập giá bán"
-                    android:inputType="numberDecimal"
-                    android:background="@drawable/bg_edt_tv"
-                    android:padding="12dp" />
-
-                <TextView
-                    android:id="@+id/tv_currency_post_new_story"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="VND"
-                    android:textColor="#000"
-                    android:layout_marginStart="8dp"
-                    android:layout_gravity="center_vertical" />
-            </LinearLayout>
-
-            <!-- Số lượng phát hành -->
-            <TextView
-                android:id="@+id/tv_label_quantity_post_new_story"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Số lượng phát hành"
-                android:textStyle="bold"
-                android:textColor="#000" />
-
-            <EditText
-                android:id="@+id/et_quantity_post_new_story"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Nhập số lượng phát hành"
-                android:inputType="number"
-                android:background="@drawable/bg_edt_tv"
-                android:padding="12dp"
-                android:layout_marginBottom="16dp" />
-
-            <!-- Ngày phát hành -->
-            <TextView
-                android:id="@+id/tv_label_release_date_post_new_story"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Ngày phát hành"
-                android:textStyle="bold"
-                android:textColor="#000" />
-
-            <EditText
-                android:id="@+id/et_release_date_post_new_story"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Nhập ngày phát hành"
-                android:background="@drawable/bg_edt_tv"
-                android:padding="12dp"
-                android:drawableEnd="@drawable/ic_calender"
-                android:focusable="false"
-                android:layout_marginBottom="24dp" />
+            <!-- ... các view còn lại ... -->
 
             <!-- Nút Đăng tải -->
             <Button
@@ -234,11 +161,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Đăng tải"
-                android:textAllCaps="false"
                 android:textColor="@color/white"
                 android:backgroundTint="#d40006"
-                android:paddingVertical="10dp"
-                android:textSize="16sp" />
+                android:layout_marginTop="24dp" />
         </LinearLayout>
     </ScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

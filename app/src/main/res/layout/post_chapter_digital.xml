@@ -56,6 +56,17 @@
                 android:background="@drawable/bg_edt_tv"
                 android:padding="12dp" />
 
+            <!-- Giá bán (THÊM MỚI) -->
+            <EditText
+                android:id="@+id/edt_price_post_chapter_digital"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:hint="Giá bán (M)"
+                android:inputType="number"
+                android:background="@drawable/bg_edt_tv"
+                android:padding="12dp" />
+
             <!-- Nút chọn ảnh -->
             <Button
                 android:id="@+id/btn_choose_images_post_chapter_digital"

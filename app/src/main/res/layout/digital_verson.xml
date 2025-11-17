@@ -6,7 +6,7 @@
     android:orientation="vertical"
     android:padding="16dp"
     android:background="@color/white"
-    android:id="@+id/layout_digital_version">
+    android:id="@+id/digital_version">
 
     <!-- Thanh tiêu đề -->
     <RelativeLayout

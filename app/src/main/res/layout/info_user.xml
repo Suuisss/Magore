@@ -58,13 +58,13 @@
                 android:orientation="vertical"
                 android:paddingBottom="16dp">
 
-                <ImageView
+                <de.hdodenhof.circleimageview.CircleImageView
                     android:id="@+id/iv_avatar_info_user"
                     android:layout_width="120dp"
                     android:layout_height="120dp"
                     android:src="@drawable/ic_profile"
-                    android:contentDescription="Ảnh đại diện"
-                    android:padding="8dp"/>
+                    app:civ_border_width="2dp"
+                    app:civ_border_color="#C32222" />
 
                 <TextView
                     android:id="@+id/tv_change_avatar_info_user"

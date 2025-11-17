@@ -44,18 +44,16 @@
         android:layout_height="wrap_content"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:paddingTop="40dp"
+        android:padding="24dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/header_order_success"
-        app:layout_constraintVertical_bias="0.292">
+        app:layout_constraintTop_toBottomOf="@id/header_order_success">
 
         <ImageView
             android:id="@+id/img_success_order_success"
-            android:layout_width="158dp"
-            android:layout_height="199dp"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
             android:contentDescription="Thành công"
             android:src="@drawable/ic_check_circle" />
 
@@ -63,11 +61,28 @@
             android:id="@+id/tv_success_message_order_success"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="24dp"
             android:text="Đặt hàng thành công!"
             android:textColor="#228026"
-            android:textSize="20sp"
+            android:textSize="22sp"
             android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btn_view_order"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="32dp"
+            android:text="Xem đơn hàng"
+            android:backgroundTint="#d40006"/>
+
+        <Button
+            android:id="@+id/btn_continue_shopping"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Tiếp tục mua sắm"/>
+            
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
