@@ -215,5 +215,4 @@
             app:backgroundTint="#d40006"
             app:cornerRadius="8dp" />
     </LinearLayout>
-
 </androidx.constraintlayout.widget.ConstraintLayout>
