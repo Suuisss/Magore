@@ -9,6 +9,7 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.magoze_app.R;
+import com.example.magoze_app.adapter.TransactionAdapter;
 import com.example.magoze_app.model.Transaction;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
@@ -19,7 +20,6 @@ import com.google.firebase.firestore.QueryDocumentSnapshot;
 import java.util.ArrayList;
 import java.util.List;
 
-// SỬA ĐỔI: Chuyển từ Fragment sang AppCompatActivity
 public class HistoryWallet extends AppCompatActivity {
 
     private ListView listHistory;
@@ -33,7 +33,7 @@ public class HistoryWallet extends AppCompatActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.history_wallet); // SỬA ĐỔI: Dùng setContentView
+        setContentView(R.layout.history_wallet);
 
         listHistory = findViewById(R.id.list_history_wallet);
         btnBack = findViewById(R.id.btn_back_history_wallet);
@@ -41,7 +41,6 @@ public class HistoryWallet extends AppCompatActivity {
         db = FirebaseFirestore.getInstance();
         mAuth = FirebaseAuth.getInstance();
 
-        // SỬA ĐỔI: Dùng finish() để quay lại màn hình trước đó (Wallet)
         btnBack.setOnClickListener(v -> finish());
 
         setupListView();
@@ -50,7 +49,7 @@ public class HistoryWallet extends AppCompatActivity {
 
     private void setupListView() {
         transactionList = new ArrayList<>();
-        adapter = new TransactionAdapter(this, transactionList); // SỬA ĐỔI: Dùng 'this' cho context
+        adapter = new TransactionAdapter(this, transactionList);
         listHistory.setAdapter(adapter);
     }
 

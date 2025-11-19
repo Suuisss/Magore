@@ -217,7 +217,7 @@
                 android:paddingBottom="8dp">
 
                 <ImageView
-                    android:id="@+id/iv_chapter2_all"
+                    android:id="@+id/iv_chapter3_all"
                     android:layout_width="80dp"
                     android:layout_height="80dp"
                     android:scaleType="centerCrop"
@@ -226,18 +226,18 @@
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
-                    android:id="@+id/tv_chapter2_title_all"
+                    android:id="@+id/tv_chapter3_title_all"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
                     android:text="Chap 3"
                     android:textColor="@android:color/black"
                     android:textSize="16sp"
-                    app:layout_constraintStart_toEndOf="@id/iv_chapter2_all"
-                    app:layout_constraintTop_toTopOf="@id/iv_chapter2_all" />
+                    app:layout_constraintStart_toEndOf="@id/iv_chapter3_all"
+                    app:layout_constraintTop_toTopOf="@id/iv_chapter3_all" />
 
                 <TextView
-                    android:id="@+id/btn_chapter2_trial_all"
+                    android:id="@+id/btn_chapter3_trial_all"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
@@ -249,8 +249,8 @@
                     android:text="Đọc thử"
                     android:textColor="#ff575c"
                     android:textSize="12sp"
-                    app:layout_constraintStart_toStartOf="@id/tv_chapter2_title_all"
-                    app:layout_constraintTop_toBottomOf="@id/tv_chapter2_title_all" />
+                    app:layout_constraintStart_toStartOf="@id/tv_chapter3_title_all"
+                    app:layout_constraintTop_toBottomOf="@id/tv_chapter3_title_all" />
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -261,9 +261,9 @@
                     android:orientation="horizontal"
                     android:paddingStart="12dp"
                     android:paddingEnd="12dp"
-                    app:layout_constraintBottom_toBottomOf="@id/btn_chapter2_trial_all"
-                    app:layout_constraintStart_toEndOf="@id/btn_chapter2_trial_all"
-                    app:layout_constraintTop_toTopOf="@id/btn_chapter2_trial_all">
+                    app:layout_constraintBottom_toBottomOf="@id/btn_chapter3_trial_all"
+                    app:layout_constraintStart_toEndOf="@id/btn_chapter3_trial_all"
+                    app:layout_constraintTop_toTopOf="@id/btn_chapter3_trial_all">
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -288,7 +288,7 @@
                 android:paddingBottom="8dp">
 
                 <ImageView
-                    android:id="@+id/iv_chapter2_all"
+                    android:id="@+id/iv_chapter4_all"
                     android:layout_width="80dp"
                     android:layout_height="80dp"
                     android:scaleType="centerCrop"
@@ -297,18 +297,18 @@
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
-                    android:id="@+id/tv_chapter2_title_all"
+                    android:id="@+id/tv_chapter4_title_all"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
                     android:text="Chap 4"
                     android:textColor="@android:color/black"
                     android:textSize="16sp"
-                    app:layout_constraintStart_toEndOf="@id/iv_chapter2_all"
-                    app:layout_constraintTop_toTopOf="@id/iv_chapter2_all" />
+                    app:layout_constraintStart_toEndOf="@id/iv_chapter4_all"
+                    app:layout_constraintTop_toTopOf="@id/iv_chapter4_all" />
 
                 <TextView
-                    android:id="@+id/btn_chapter2_trial_all"
+                    android:id="@+id/btn_chapter4_trial_all"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
@@ -320,8 +320,8 @@
                     android:text="Đọc thử"
                     android:textColor="#ff575c"
                     android:textSize="12sp"
-                    app:layout_constraintStart_toStartOf="@id/tv_chapter2_title_all"
-                    app:layout_constraintTop_toBottomOf="@id/tv_chapter2_title_all" />
+                    app:layout_constraintStart_toStartOf="@id/tv_chapter4_title_all"
+                    app:layout_constraintTop_toBottomOf="@id/tv_chapter4_title_all" />
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -332,9 +332,9 @@
                     android:orientation="horizontal"
                     android:paddingStart="12dp"
                     android:paddingEnd="12dp"
-                    app:layout_constraintBottom_toBottomOf="@id/btn_chapter2_trial_all"
-                    app:layout_constraintStart_toEndOf="@id/btn_chapter2_trial_all"
-                    app:layout_constraintTop_toTopOf="@id/btn_chapter2_trial_all">
+                    app:layout_constraintBottom_toBottomOf="@id/btn_chapter4_trial_all"
+                    app:layout_constraintStart_toEndOf="@id/btn_chapter4_trial_all"
+                    app:layout_constraintTop_toTopOf="@id/btn_chapter4_trial_all">
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -359,7 +359,7 @@
                 android:paddingBottom="8dp">
 
                 <ImageView
-                    android:id="@+id/iv_chapter2_all"
+                    android:id="@+id/iv_chapter5_all"
                     android:layout_width="80dp"
                     android:layout_height="80dp"
                     android:scaleType="centerCrop"
@@ -368,18 +368,18 @@
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
-                    android:id="@+id/tv_chapter2_title_all"
+                    android:id="@+id/tv_chapter5_title_all"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
                     android:text="Chap 5"
                     android:textColor="@android:color/black"
                     android:textSize="16sp"
-                    app:layout_constraintStart_toEndOf="@id/iv_chapter2_all"
-                    app:layout_constraintTop_toTopOf="@id/iv_chapter2_all" />
+                    app:layout_constraintStart_toEndOf="@id/iv_chapter5_all"
+                    app:layout_constraintTop_toTopOf="@id/iv_chapter5_all" />
 
                 <TextView
-                    android:id="@+id/btn_chapter2_trial_all"
+                    android:id="@+id/btn_chapter5_trial_all"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
@@ -391,8 +391,8 @@
                     android:text="Đọc thử"
                     android:textColor="#ff575c"
                     android:textSize="12sp"
-                    app:layout_constraintStart_toStartOf="@id/tv_chapter2_title_all"
-                    app:layout_constraintTop_toBottomOf="@id/tv_chapter2_title_all" />
+                    app:layout_constraintStart_toStartOf="@id/tv_chapter5_title_all"
+                    app:layout_constraintTop_toBottomOf="@id/tv_chapter5_title_all" />
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -403,9 +403,9 @@
                     android:orientation="horizontal"
                     android:paddingStart="12dp"
                     android:paddingEnd="12dp"
-                    app:layout_constraintBottom_toBottomOf="@id/btn_chapter2_trial_all"
-                    app:layout_constraintStart_toEndOf="@id/btn_chapter2_trial_all"
-                    app:layout_constraintTop_toTopOf="@id/btn_chapter2_trial_all">
+                    app:layout_constraintBottom_toBottomOf="@id/btn_chapter5_trial_all"
+                    app:layout_constraintStart_toEndOf="@id/btn_chapter5_trial_all"
+                    app:layout_constraintTop_toTopOf="@id/btn_chapter5_trial_all">
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -430,7 +430,7 @@
                 android:paddingBottom="8dp">
 
                 <ImageView
-                    android:id="@+id/iv_chapter2_all"
+                    android:id="@+id/iv_chapter6_all"
                     android:layout_width="80dp"
                     android:layout_height="80dp"
                     android:scaleType="centerCrop"
@@ -439,18 +439,18 @@
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
-                    android:id="@+id/tv_chapter2_title_all"
+                    android:id="@+id/tv_chapter6_title_all"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
                     android:text="Chap 6"
                     android:textColor="@android:color/black"
                     android:textSize="16sp"
-                    app:layout_constraintStart_toEndOf="@id/iv_chapter2_all"
-                    app:layout_constraintTop_toTopOf="@id/iv_chapter2_all" />
+                    app:layout_constraintStart_toEndOf="@id/iv_chapter6_all"
+                    app:layout_constraintTop_toTopOf="@id/iv_chapter6_all" />
 
                 <TextView
-                    android:id="@+id/btn_chapter2_trial_all"
+                    android:id="@+id/btn_chapter6_trial_all"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
@@ -462,8 +462,8 @@
                     android:text="Đọc thử"
                     android:textColor="#ff575c"
                     android:textSize="12sp"
-                    app:layout_constraintStart_toStartOf="@id/tv_chapter2_title_all"
-                    app:layout_constraintTop_toBottomOf="@id/tv_chapter2_title_all" />
+                    app:layout_constraintStart_toStartOf="@id/tv_chapter6_title_all"
+                    app:layout_constraintTop_toBottomOf="@id/tv_chapter6_title_all" />
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -474,9 +474,9 @@
                     android:orientation="horizontal"
                     android:paddingStart="12dp"
                     android:paddingEnd="12dp"
-                    app:layout_constraintBottom_toBottomOf="@id/btn_chapter2_trial_all"
-                    app:layout_constraintStart_toEndOf="@id/btn_chapter2_trial_all"
-                    app:layout_constraintTop_toTopOf="@id/btn_chapter2_trial_all">
+                    app:layout_constraintBottom_toBottomOf="@id/btn_chapter6_trial_all"
+                    app:layout_constraintStart_toEndOf="@id/btn_chapter6_trial_all"
+                    app:layout_constraintTop_toTopOf="@id/btn_chapter6_trial_all">
 
                     <TextView
                         android:layout_width="wrap_content"

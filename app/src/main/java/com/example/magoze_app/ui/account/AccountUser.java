@@ -2,12 +2,11 @@ package com.example.magoze_app.ui.account;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
+import android.util.Log;
 import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -24,13 +23,13 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentReference;
-import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 
 import de.hdodenhof.circleimageview.CircleImageView;
 
-// SỬA ĐỔI: Chuyển sang AppCompatActivity
 public class AccountUser extends AppCompatActivity {
+
+    private static final String TAG = "AccountUser";
 
     private TextView tvUsername;
     private CircleImageView ivAvatar;
@@ -39,7 +38,7 @@ public class AccountUser extends AppCompatActivity {
     private FirebaseFirestore db;
 
     @Override
-    protected void onCreate(@Nullable Bundle savedInstanceState) {
+    protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.account_user);
 
@@ -59,37 +58,41 @@ public class AccountUser extends AppCompatActivity {
 
     private void setupNavigation() {
         ImageButton btnEditAccountUser = findViewById(R.id.btn_edit_account_user);
-        View layoutLibrary = findViewById(R.id.layout_library_account_user);
-        View layoutWallet = findViewById(R.id.layout_wallet_account_user);
-        View layoutOrder = findViewById(R.id.layout_order_account_user);
-        View layoutLogout = findViewById(R.id.layout_logout_account_user);
+        findViewById(R.id.layout_library_account_user).setOnClickListener(v ->
+                startActivity(new Intent(AccountUser.this, PersonalLibraryHistory.class))
+        );
+        findViewById(R.id.layout_wallet_account_user).setOnClickListener(v ->
+                startActivity(new Intent(AccountUser.this, Wallet.class))
+        );
+        findViewById(R.id.layout_order_account_user).setOnClickListener(v ->
+                startActivity(new Intent(AccountUser.this, OrderInDelivery.class))
+        );
+        findViewById(R.id.layout_logout_account_user).setOnClickListener(v -> showLogoutDialog());
 
-        btnEditAccountUser.setOnClickListener(v -> navigateTo(InfoUser.class));
-        layoutLibrary.setOnClickListener(v -> navigateTo(PersonalLibraryHistory.class));
-        layoutOrder.setOnClickListener(v -> navigateTo(OrderInDelivery.class));
-        layoutLogout.setOnClickListener(v -> showLogoutDialog());
-        layoutWallet.setOnClickListener(v -> navigateTo(Wallet.class));
+        btnEditAccountUser.setOnClickListener(v ->
+                startActivity(new Intent(AccountUser.this, InfoUser.class))
+        );
 
-        bottomNavigationView.setSelectedItemId(R.id.nav_profile);
-        bottomNavigationView.setOnItemSelectedListener(item -> {
-            int itemId = item.getItemId();
-            if (itemId == R.id.nav_home) {
-                navigateTo(Home.class);
+        if (bottomNavigationView != null) {
+            bottomNavigationView.setSelectedItemId(R.id.nav_profile);
+            bottomNavigationView.setOnItemSelectedListener(item -> {
+                int itemId = item.getItemId();
+                if (itemId == R.id.nav_home) {
+                    startActivity(new Intent(AccountUser.this, Home.class));
+                    finish();
+                } else if (itemId == R.id.nav_search) {
+                    startActivity(new Intent(AccountUser.this, HomeSearch.class));
+                    finish();
+                } else if (itemId == R.id.nav_store) {
+                    startActivity(new Intent(AccountUser.this, Order.class));
+                    finish();
+                } else if (itemId == R.id.nav_favorite) {
+                    startActivity(new Intent(AccountUser.this, PersonalLibraryHistory.class));
+                    finish();
+                }
                 return true;
-            } else if (itemId == R.id.nav_search) {
-                navigateTo(HomeSearch.class);
-                return true;
-            } else if (itemId == R.id.nav_store) {
-                navigateTo(Order.class);
-                return true;
-            } else if (itemId == R.id.nav_favorite) {
-                navigateTo(PersonalLibraryHistory.class);
-                return true;
-            } else if (itemId == R.id.nav_profile) {
-                return true;
-            }
-            return false;
-        });
+            });
+        }
     }
 
     private void showLogoutDialog() {
@@ -98,7 +101,7 @@ public class AccountUser extends AppCompatActivity {
                 .setMessage("Bạn có chắc chắn muốn đăng xuất?")
                 .setPositiveButton("Đồng ý", (dialog, which) -> {
                     mAuth.signOut();
-                    Intent intent = new Intent(this, Login.class);
+                    Intent intent = new Intent(AccountUser.this, Login.class);
                     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                     startActivity(intent);
                 })
@@ -108,32 +111,41 @@ public class AccountUser extends AppCompatActivity {
 
     private void loadUserProfile() {
         FirebaseUser currentUser = mAuth.getCurrentUser();
-        if (currentUser != null) {
-            DocumentReference userRef = db.collection("users").document(currentUser.getUid());
-            userRef.get().addOnCompleteListener(task -> {
-                if (task.isSuccessful()) {
-                    DocumentSnapshot document = task.getResult();
-                    if (document != null && document.exists()) {
-                        tvUsername.setText(document.getString("username"));
-                        String avatarUrl = document.getString("avatarUrl");
-                        if (avatarUrl != null && !avatarUrl.isEmpty()) {
-                            Glide.with(this).load(avatarUrl).into(ivAvatar);
-                        }
-                    }
-                }
-            });
-        } else {
-            // Người dùng chưa đăng nhập, quay về trang Login
-            Intent intent = new Intent(this, Login.class);
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            startActivity(intent);
+        if (currentUser == null) {
+            Log.w(TAG, "User chưa đăng nhập, chuyển sang Login");
+            startLoginActivity();
+            return;
         }
+
+        String email = currentUser.getEmail();
+        tvUsername.setText(email != null ? email : "Người dùng Magoze");
+
+        String uid = currentUser.getUid();
+
+        // Nếu bạn vẫn muốn load avatar từ Firestore thì giữ đoạn này
+        DocumentReference userRef = db.collection("users").document(uid);
+        userRef.get().addOnSuccessListener(document -> {
+            if (document != null && document.exists()) {
+                String avatarUrl = document.getString("avatarUrl");
+                if (avatarUrl != null && !avatarUrl.isEmpty()) {
+                    Glide.with(this).load(avatarUrl).into(ivAvatar);
+                } else {
+                    ivAvatar.setImageResource(R.drawable.ic_profile);
+                }
+            } else {
+                ivAvatar.setImageResource(R.drawable.ic_profile);
+            }
+        }).addOnFailureListener(e -> {
+            Log.e(TAG, "Lỗi tải avatar: ", e);
+            ivAvatar.setImageResource(R.drawable.ic_profile);
+        });
     }
 
-    private void navigateTo(Class<?> activityClass) {
-        Intent intent = new Intent(this, activityClass);
-        intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
+
+    private void startLoginActivity() {
+        Intent intent = new Intent(AccountUser.this, Login.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
-        overridePendingTransition(0, 0); // Tắt hiệu ứng chuyển cảnh
+        finish();
     }
 }

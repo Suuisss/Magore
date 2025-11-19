@@ -16,7 +16,6 @@ import com.google.firebase.auth.EmailAuthProvider;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
-// SỬA ĐỔI: Chuyển từ Fragment sang AppCompatActivity
 public class ChangePasswordWallet extends AppCompatActivity {
 
     private EditText etOldPassword, etNewPassword, etConfirmNewPassword;
@@ -31,25 +30,29 @@ public class ChangePasswordWallet extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.change_password_wallet);
 
-        // Khởi tạo views
+        // Ánh xạ views
         etOldPassword = findViewById(R.id.et_old_password_change_password_wallet);
         etNewPassword = findViewById(R.id.et_new_password_change_password_wallet);
         etConfirmNewPassword = findViewById(R.id.et_confirm_new_password_change_password_wallet);
+
         ivToggleOldPassword = findViewById(R.id.iv_toggle_old_password_change_password_wallet);
         ivToggleNewPassword = findViewById(R.id.iv_toggle_new_password_change_password_wallet);
         ivToggleConfirmNewPassword = findViewById(R.id.iv_toggle_confirm_new_password_change_password_wallet);
+
         btnConfirm = findViewById(R.id.btn_confirm_change_password_wallet);
         btnBack = findViewById(R.id.btn_back_change_password_wallet);
 
         mAuth = FirebaseAuth.getInstance();
 
-        // Thiết lập sự kiện
-        btnBack.setOnClickListener(v -> finish()); // SỬA ĐỔI: Dùng finish() để quay lại
+        // Back button
+        btnBack.setOnClickListener(v -> finish());
 
+        // Toggle mật khẩu
         setupPasswordToggle(etOldPassword, ivToggleOldPassword);
         setupPasswordToggle(etNewPassword, ivToggleNewPassword);
         setupPasswordToggle(etConfirmNewPassword, ivToggleConfirmNewPassword);
 
+        // Confirm change password
         btnConfirm.setOnClickListener(v -> changePassword());
     }
 
@@ -98,7 +101,7 @@ public class ChangePasswordWallet extends AppCompatActivity {
                 user.updatePassword(newPassword).addOnCompleteListener(updateTask -> {
                     if (updateTask.isSuccessful()) {
                         Toast.makeText(this, "Đổi mật khẩu thành công", Toast.LENGTH_SHORT).show();
-                        finish(); // SỬA ĐỔI: Dùng finish() để quay lại
+                        finish();
                     } else {
                         Toast.makeText(this, "Lỗi: " + updateTask.getException().getMessage(), Toast.LENGTH_SHORT).show();
                     }

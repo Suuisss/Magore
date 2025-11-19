@@ -1,4 +1,4 @@
-package com.example.magoze_app.ui.order;
+package com.example.magoze_app.adapter;
 
 import android.content.Context;
 import android.view.LayoutInflater;

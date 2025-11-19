@@ -1,12 +1,11 @@
 package com.example.magoze_app.ui.admin.story;
 
 import android.app.Activity;
-import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.MediaStore;
-import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -15,24 +14,18 @@ import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.constraintlayout.helper.widget.Flow;
-import androidx.constraintlayout.widget.ConstraintLayout;
 
 import com.example.magoze_app.R;
-import com.example.magoze_app.model.Genre; // Cần import Genre
+import com.example.magoze_app.model.Genre;
 import com.google.android.material.chip.Chip;
 import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.StorageReference;
 
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -40,13 +33,10 @@ import java.util.UUID;
 
 public class PostNewStory extends AppCompatActivity {
 
-    // Views
     private EditText etName, etAuthor, etIntro;
     private ImageView ivCover, ivBack;
     private Button btnSubmit;
     private TextView tvEditGenres;
-    private Flow flowGenres;
-    private ConstraintLayout genreContainer;
 
     // Firebase
     private FirebaseFirestore db;
@@ -77,29 +67,24 @@ public class PostNewStory extends AppCompatActivity {
             });
 
     @Override
-    protected void onCreate(@Nullable Bundle savedInstanceState) {
+    protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.post_new_story);
 
-        initViews();
         db = FirebaseFirestore.getInstance();
         storage = FirebaseStorage.getInstance();
         mAuth = FirebaseAuth.getInstance();
 
-        loadAllGenres();
-        setupListeners();
-    }
-
-    private void initViews() {
         etName = findViewById(R.id.et_name_post_new_story);
         etAuthor = findViewById(R.id.et_author_post_new_story);
         etIntro = findViewById(R.id.et_intro_post_new_story);
         ivCover = findViewById(R.id.iv_cover_post_new_story);
         ivBack = findViewById(R.id.iv_back_post_new_story);
         btnSubmit = findViewById(R.id.btn_submit_post_new_story);
-        tvEditGenres = findViewById(R.id.tv_edit_genres); // Nút chỉnh sửa mới
-        flowGenres = findViewById(R.id.flow_genres_post_new_story);
-        genreContainer = findViewById(R.id.genre_container); // Layout chứa Flow
+        tvEditGenres = findViewById(R.id.tv_edit_genres);
+
+        loadAllGenres();
+        setupListeners();
     }
 
     private void setupListeners() {
@@ -120,14 +105,14 @@ public class PostNewStory extends AppCompatActivity {
     }
 
     private void updateGenreFlow() {
+        // Xóa chip cũ
         for (Chip chip : currentChipViews) {
-            genreContainer.removeView(chip);
+            ((ViewGroup) chip.getParent()).removeView(chip);
         }
         currentChipViews.clear();
 
-        int[] newChipIds = new int[selectedGenreIds.size()];
-        for (int i = 0; i < selectedGenreIds.size(); i++) {
-            String genreId = selectedGenreIds.get(i);
+        // Tạo chip mới
+        for (String genreId : selectedGenreIds) {
             String genreName = findGenreNameById(genreId);
             if (genreName != null) {
                 Chip chip = new Chip(this);
@@ -137,20 +122,15 @@ public class PostNewStory extends AppCompatActivity {
                     selectedGenreIds.remove(genreId);
                     updateGenreFlow();
                 });
-                chip.setId(View.generateViewId());
-                genreContainer.addView(chip);
-                newChipIds[i] = chip.getId();
                 currentChipViews.add(chip);
+                ((ViewGroup) findViewById(R.id.genre_container)).addView(chip);
             }
         }
-        flowGenres.setReferencedIds(newChipIds);
     }
 
     private String findGenreNameById(String genreId) {
         for (Genre genre : allGenres) {
-            if (genre.getId().equals(genreId)) {
-                return genre.getName();
-            }
+            if (genre.getId().equals(genreId)) return genre.getName();
         }
         return null;
     }
@@ -167,10 +147,61 @@ public class PostNewStory extends AppCompatActivity {
     }
 
     private void uploadStory() {
-        // ... (phần code upload giữ nguyên) ...
+        String name = etName.getText().toString().trim();
+        String author = etAuthor.getText().toString().trim();
+        String intro = etIntro.getText().toString().trim();
+
+        if (name.isEmpty() || author.isEmpty() || intro.isEmpty() || imageUri == null || selectedGenreIds.isEmpty()) {
+            Toast.makeText(this, "Vui lòng điền đầy đủ thông tin, chọn ảnh bìa và thể loại.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        btnSubmit.setEnabled(false);
+        Toast.makeText(this, "Đang đăng truyện...", Toast.LENGTH_LONG).show();
+
+        String storyId = UUID.randomUUID().toString();
+        StorageReference storageRef = storage.getReference().child("stories/" + storyId + "/cover.jpg");
+
+        storageRef.putFile(imageUri)
+                .addOnSuccessListener(taskSnapshot -> storageRef.getDownloadUrl().addOnSuccessListener(uri -> {
+                    saveStoryToFirestore(storyId, name, author, intro, uri.toString());
+                }))
+                .addOnFailureListener(e -> {
+                    Toast.makeText(this, "Lỗi tải ảnh lên: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    btnSubmit.setEnabled(true);
+                });
     }
 
-    private void saveStoryToFirestore(String storyId, String name, String author, String description, String imageUrl, String price, String quantity) {
-        // ... (phần code save giữ nguyên) ...
+    private void saveStoryToFirestore(String storyId, String name, String author, String description, String imageUrl) {
+        String uid = mAuth.getCurrentUser() != null ? mAuth.getCurrentUser().getUid() : null;
+        if (uid == null) {
+            Toast.makeText(this, "Lỗi: Người dùng chưa đăng nhập.", Toast.LENGTH_SHORT).show();
+            btnSubmit.setEnabled(true);
+            return;
+        }
+
+        Map<String, Object> story = new HashMap<>();
+        story.put("id", storyId);
+        story.put("title", name);
+        story.put("author", author);
+        story.put("description", description);
+        story.put("coverUrl", imageUrl);
+        story.put("genres", selectedGenreIds);
+        story.put("uid", uid);
+        story.put("createdAt", com.google.firebase.firestore.FieldValue.serverTimestamp());
+        story.put("updatedAt", com.google.firebase.firestore.FieldValue.serverTimestamp());
+        story.put("views", 0);
+        story.put("likes", 0);
+        story.put("rating", 0.0);
+
+        db.collection("stories").document(storyId).set(story)
+                .addOnSuccessListener(aVoid -> {
+                    Toast.makeText(this, "Đăng truyện thành công!", Toast.LENGTH_SHORT).show();
+                    finish();
+                })
+                .addOnFailureListener(e -> {
+                    Toast.makeText(this, "Lỗi lưu truyện: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    btnSubmit.setEnabled(true);
+                });
     }
 }

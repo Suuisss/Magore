@@ -23,7 +23,8 @@
             android:hint="Nhập Email"
             android:background="@drawable/edt_red_border"
             android:padding="15dp"
-            android:layout_marginTop="50dp"/>
+            android:layout_marginTop="50dp"
+            android:textColor="@color/black"/>
         <EditText
             android:id="@+id/edt_password_login"
             android:layout_width="match_parent"
@@ -32,10 +33,11 @@
             android:inputType="textPassword"
             android:background="@drawable/edt_red_border"
             android:padding="15dp"
-            android:layout_marginTop="10dp"/>
+            android:layout_marginTop="10dp"
+            android:textColor="@color/black"/>
 
         <TextView
-            android:id="@+id/tv_forgotPassword_Login"
+            android:id="@+id/tv_forgot_password_login"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
@@ -45,7 +47,7 @@
             android:textSize="14sp"/>
 
         <Button
-            android:id="@+id/btn_Continue_Login"
+            android:id="@+id/btn_continue_login"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
@@ -63,7 +65,7 @@
             android:textColor="#d40006"
             android:textSize="14sp" />
         <TextView
-            android:id="@+id/tv_CreateAccount_Login"
+            android:id="@+id/tv_create_account_login"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"

@@ -1,4 +1,4 @@
-package com.example.magoze_app.ui.admin.manage;
+package com.example.magoze_app.adapter;
 
 import android.content.Context;
 import android.view.LayoutInflater;
@@ -6,19 +6,23 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.TextView;
+
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
 import com.bumptech.glide.Glide;
 import com.example.magoze_app.R;
 import com.example.magoze_app.model.User;
+
 import java.util.List;
+
 import de.hdodenhof.circleimageview.CircleImageView;
 
 public class UserAdapter extends RecyclerView.Adapter<UserAdapter.UserViewHolder> {
 
-    private Context context;
+    private final Context context;
     private List<User> userList;
-    private OnEditClickListener listener;
+    private final OnEditClickListener listener;
 
     public interface OnEditClickListener {
         void onEditClick(User user);
@@ -39,8 +43,7 @@ public class UserAdapter extends RecyclerView.Adapter<UserAdapter.UserViewHolder
 
     @Override
     public void onBindViewHolder(@NonNull UserViewHolder holder, int position) {
-        User user = userList.get(position);
-        holder.bind(user, listener);
+        holder.bind(userList.get(position), listener);
     }
 
     @Override
@@ -54,9 +57,10 @@ public class UserAdapter extends RecyclerView.Adapter<UserAdapter.UserViewHolder
     }
 
     static class UserViewHolder extends RecyclerView.ViewHolder {
-        private CircleImageView ivAvatar;
-        private TextView tvUsername, tvEmail;
-        private Button btnEdit;
+
+        private final CircleImageView ivAvatar;
+        private final TextView tvUsername, tvEmail;
+        private final Button btnEdit;
 
         public UserViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -71,9 +75,12 @@ public class UserAdapter extends RecyclerView.Adapter<UserAdapter.UserViewHolder
             tvEmail.setText(user.getEmail());
 
             if (user.getAvatarUrl() != null && !user.getAvatarUrl().isEmpty()) {
-                Glide.with(itemView.getContext()).load(user.getAvatarUrl()).into(ivAvatar);
+                Glide.with(itemView.getContext())
+                        .load(user.getAvatarUrl())
+                        .placeholder(R.drawable.ic_profile)
+                        .into(ivAvatar);
             } else {
-                ivAvatar.setImageResource(R.drawable.ic_profile); // Ảnh mặc định
+                ivAvatar.setImageResource(R.drawable.ic_profile);
             }
 
             btnEdit.setOnClickListener(v -> listener.onEditClick(user));

@@ -11,21 +11,73 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Magoze_App">
-        <activity
-            android:name=".story_after_post"
-            android:exported="false" />
+
+        <!-- Main launcher -->
         <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Account -->
+        <activity android:name=".ui.account.AccountUser" />
+        <activity android:name=".ui.account.InfoUser" />
+
+        <!-- Admin Manage -->
+        <activity android:name=".ui.admin.manage.AdminAccountManage" />
+        <activity android:name=".ui.admin.manage.AdminAccountMangaManage" />
+        <activity android:name=".ui.admin.manage.FormUserEdit" />
+        <activity android:name=".ui.admin.manage.ListLockAccounts" />
+        <activity android:name=".ui.admin.manage.UserManagement" />
+        <activity android:name=".ui.admin.manage.UserManagementDashboard" />
+
+        <!-- Admin Story -->
+        <activity android:name=".ui.admin.story.ChapterDetail" />
+        <activity android:name=".ui.admin.story.ChooseGenre" />
+        <activity android:name=".ui.admin.story.DigitalVersion" />
+        <activity android:name=".ui.admin.story.EditChapter" />
+        <activity android:name=".ui.admin.story.PhysicalVersion" />
+        <activity android:name=".ui.admin.story.PostChapterDigital" />
+        <activity android:name=".ui.admin.story.PostChapterPhysical" />
+        <activity android:name=".ui.admin.story.PostNewStory" />
+        <activity android:name=".ui.admin.story.StoryAfterPost" />
+        <activity android:name=".ui.admin.story.UpdateInfoGenre" />
+        <activity android:name=".ui.admin.story.UpdateInfoStory" />
+
+        <!-- Auth Activities -->
         <activity android:name=".ui.auth.Login" />
         <activity android:name=".ui.auth.Register" />
         <activity android:name=".ui.auth.ForgotPassword" />
+
+        <!-- Cart -->
+        <activity android:name=".ui.cart.Cart" />
+
+        <!-- Home -->
+        <activity android:name=".ui.home.Home" />
+        <activity android:name=".ui.home.HomeSearch" />
+
+        <!-- Library -->
+        <activity android:name=".ui.library.PersonalLibraryHistory" />
+
+        <!-- Order -->
+        <activity android:name=".ui.order.Order" />
+        <activity android:name=".ui.order.OrderInDelivery" />
+        <activity android:name=".ui.order.OrderSuccess" />
+        <activity android:name=".ui.order.Payment" />
+
+        <!-- Wallet Activities -->
+        <activity android:name=".ui.wallet.ChangePasswordWallet" />
+        <activity android:name=".ui.wallet.CreateWallet" />
+        <activity android:name=".ui.wallet.Deposit" />
+        <activity android:name=".ui.wallet.HistoryWallet" />
+        <activity android:name=".ui.wallet.InfoDeposit" />
+        <activity android:name=".ui.wallet.PasswordDepositDialog" />
+        <activity android:name=".ui.wallet.PasswordWallet" />
+        <activity android:name=".ui.wallet.Wallet" />
+
     </application>
 
 </manifest>

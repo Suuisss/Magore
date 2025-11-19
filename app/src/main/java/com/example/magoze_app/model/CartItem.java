@@ -1,39 +1,72 @@
 package com.example.magoze_app.model;
 
-import java.io.Serializable;
+public class CartItem {
 
-public class CartItem implements Serializable {
-    private String productId;
+    private String id;
     private String name;
     private double price;
-    private int quantity;
     private String imageUrl;
-    private boolean isSelected;
+    private int quantity;
+    private boolean selected;
 
     public CartItem() {}
 
-    public CartItem(String productId, String name, double price, int quantity, String imageUrl) {
-        this.productId = productId;
+    public CartItem(String id, String name, double price, String imageUrl,
+                    int quantity, boolean selected) {
+        this.id = id;
         this.name = name;
         this.price = price;
-        this.quantity = quantity;
         this.imageUrl = imageUrl;
-        this.isSelected = true;
+        this.quantity = quantity;
+        this.selected = selected;
     }
 
-    // Getters
-    public String getProductId() { return productId; }
-    public String getName() { return name; }
-    public double getPrice() { return price; }
-    public int getQuantity() { return quantity; }
-    public String getImageUrl() { return imageUrl; }
-    public boolean isSelected() { return isSelected; }
+    // Getter & Setter
+    public String getId() {
+        return id;
+    }
 
-    // Setters
-    public void setProductId(String productId) { this.productId = productId; }
-    public void setName(String name) { this.name = name; }
-    public void setPrice(double price) { this.price = price; }
-    public void setQuantity(int quantity) { this.quantity = quantity; }
-    public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
-    public void setSelected(boolean selected) { isSelected = selected; }
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public double getPrice() {
+        return price;
+    }
+
+    public void setPrice(double price) {
+        this.price = price;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl) {
+        this.imageUrl = imageUrl;
+    }
+
+    public int getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
+    }
+
+    public boolean isSelected() {
+        return selected;
+    }
+
+    public void setSelected(boolean selected) {
+        this.selected = selected;
+    }
 }

@@ -2,92 +2,71 @@ package com.example.magoze_app.ui.home;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.Toast;
 
-import androidx.annotation.Nullable;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.magoze_app.R;
+import com.example.magoze_app.databinding.HomeBinding;
 import com.example.magoze_app.ui.account.AccountUser;
+import com.example.magoze_app.ui.auth.Login;
+import com.example.magoze_app.ui.cart.Cart;
 import com.example.magoze_app.ui.library.PersonalLibraryHistory;
 import com.example.magoze_app.ui.order.Order;
-import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.firebase.auth.FirebaseAuth;
 
 public class Home extends AppCompatActivity {
 
-    private RecyclerView topCarouselRecyclerView, bestSellerRecyclerView, newWorksRecyclerView, recommendedWorksRecyclerView, notificationListView;
-    private BottomNavigationView bottomNavigationView;
+    private HomeBinding binding;
+    private FirebaseAuth mAuth;
 
     @Override
-    protected void onCreate(@Nullable Bundle savedInstanceState) {
+    protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.home);
+        binding = HomeBinding.inflate(getLayoutInflater());
+        setContentView(binding.getRoot());
 
-        initViews();
-        setupNavigation();
-        setupRecyclerViews();
-        loadAllData();
-    }
+        mAuth = FirebaseAuth.getInstance();
 
-    private void initViews() {
-        bottomNavigationView = findViewById(R.id.bottom_navigation);
-    }
+        // TODO: Load data for RecyclerViews
 
-    private void setupNavigation() {
-        if (bottomNavigationView == null) return;
+        setupBottomNavigation();
 
-        bottomNavigationView.setSelectedItemId(R.id.nav_home);
+     }
 
-        bottomNavigationView.setOnItemSelectedListener(item -> {
+    private void setupBottomNavigation() {
+        // Đảm bảo ID này tồn tại trong home.xml
+        binding.bottomNavigation.setSelectedItemId(R.id.nav_home);
+        binding.bottomNavigation.setOnItemSelectedListener(item -> {
             int itemId = item.getItemId();
             if (itemId == R.id.nav_home) {
-                return true;
+                return true; // Đã ở Home
             } else if (itemId == R.id.nav_search) {
-                navigateToActivity(HomeSearch.class);
+                startActivity(new Intent(Home.this, HomeSearch.class));
+                overridePendingTransition(0, 0);
                 return true;
             } else if (itemId == R.id.nav_store) {
-                navigateToActivity(Order.class);
+                startActivity(new Intent(Home.this, Order.class));
+                overridePendingTransition(0, 0);
                 return true;
             } else if (itemId == R.id.nav_favorite) {
-                navigateToActivity(PersonalLibraryHistory.class);
+                startActivity(new Intent(Home.this, PersonalLibraryHistory.class));
+                overridePendingTransition(0, 0);
                 return true;
             } else if (itemId == R.id.nav_profile) {
-                navigateToActivity(AccountUser.class);
+                startActivity(new Intent(Home.this, AccountUser.class));
+                overridePendingTransition(0, 0);
                 return true;
             }
             return false;
         });
     }
 
-    private void navigateToActivity(Class<?> activityClass) {
-        Intent intent = new Intent(this, activityClass);
-        intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
+    private void logout() {
+        mAuth.signOut();
+        Intent intent = new Intent(Home.this, Login.class);
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
-        overridePendingTransition(0, 0);
-    }
-
-    // SỬA ĐỔI: Thêm kiểm tra null để đảm bảo an toàn
-    private void setupRecyclerViews() {
-        if (topCarouselRecyclerView != null) {
-            topCarouselRecyclerView.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
-        }
-        if (bestSellerRecyclerView != null) {
-            bestSellerRecyclerView.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
-        }
-        if (newWorksRecyclerView != null) {
-            newWorksRecyclerView.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
-        }
-        if (recommendedWorksRecyclerView != null) {
-            recommendedWorksRecyclerView.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
-        }
-        if (notificationListView != null) {
-            notificationListView.setLayoutManager(new LinearLayoutManager(this));
-        }
-    }
-
-    private void loadAllData() {
-        // Bạn có thể bắt đầu tải dữ liệu cho các RecyclerView ở đây
+        finish();
     }
 }
