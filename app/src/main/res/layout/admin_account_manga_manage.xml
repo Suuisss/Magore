@@ -4,8 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:context=".admin_account_manga_manage">
+    android:layout_height="match_parent">
     <FrameLayout
         xmlns:android="http://schemas.android.com/apk/res/android"
         android:layout_width="match_parent"
@@ -19,7 +18,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
                 <ImageView
-                    android:id="@+id/iv_ic_back_personal_library"
+                    android:id="@+id/iv_back"
                     android:paddingLeft="20dp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -34,7 +33,7 @@
                     android:gravity="center"/>
             </LinearLayout>
             <LinearLayout
-                android:paddingBottom="200dp"
+                android:paddingBottom="400dp"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:orientation="vertical">
@@ -46,14 +45,12 @@
                     android:gravity="center">
                     <TextView
                         android:layout_width="300dp"
-                        android:textSize="30dp"
+                        android:textSize="25dp"
                         android:layout_height="wrap_content"
-                        android:text="Danh sách truyện"
-                        />
+                        android:text="Danh sách truyện" />
                     <ImageView
                         android:layout_width="30dp"
                         android:layout_height="30dp"
-
                         android:src="@drawable/ic_forward"/>
                 </LinearLayout>
                 <LinearLayout
@@ -64,7 +61,7 @@
                     android:gravity="center">
                     <TextView
                         android:layout_width="300dp"
-                        android:textSize="30dp"
+                        android:textSize="25dp"
                         android:layout_height="wrap_content"
                         android:text="Đăng tải truyện mới" />
                     <ImageView
@@ -82,8 +79,7 @@
                         android:layout_height="wrap_content"
                         android:text="Thiết lập giá bán"
                         android:layout_width="300dp"
-                        android:textSize="30dp"
-                        />
+                        android:textSize="25dp" />
                     <ImageView
                         android:layout_width="30dp"
                         android:layout_height="30dp"
@@ -97,7 +93,7 @@
                     android:gravity="center">
                     <TextView
                         android:layout_width="300dp"
-                        android:textSize="30dp"
+                        android:textSize="25dp"
                         android:layout_height="wrap_content"
                         android:text="Đặt ngày phát hành" />
                     <ImageView
@@ -109,52 +105,16 @@
 
         </LinearLayout>
 
-        <!-- Thanh công cụ cố định ở dưới -->
-        <LinearLayout
+        <!-- Thanh điều hướng dưới -->
+        <com.google.android.material.bottomnavigation.BottomNavigationView
+            android:id="@+id/bottom_navigation"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@android:color/white"
             android:layout_gravity="bottom"
-            android:orientation="horizontal"
-            android:background="#ffffff"
-            android:padding="10dp"
-            android:elevation="8dp">
-
-            <ImageView
-                android:id="@+id/iv_home_personal_library"
-                android:layout_width="0dp"
-                android:layout_height="50dp"
-                android:layout_weight="1"
-                android:src="@drawable/ic_home"
-                app:tint="#ffa9ab"/>
-
-            <ImageView
-                android:id="@+id/iv_search_personal_library"
-                android:layout_width="0dp"
-                android:layout_height="50dp"
-                android:layout_weight="1"
-                android:src="@drawable/ic_search"
-                app:tint="#ffa9ab" />
-            <ImageView
-                android:id="@+id/iv_order_personal_library"
-                android:layout_width="0dp"
-                android:layout_height="50dp"
-                android:layout_weight="1"
-                android:src="@drawable/ic_order"
-                app:tint="#ffa9ab"/>
-            <ImageView
-                android:id="@+id/iv_favorite_personal_library"
-                android:layout_width="0dp"
-                android:layout_height="50dp"
-                android:layout_weight="1"
-                app:tint="#ffa9ab"
-                android:src="@drawable/ic_favorite"/>
-            <ImageView
-                android:id="@+id/iv_profile_personal_library"
-                android:layout_width="0dp"
-                android:layout_height="50dp"
-                android:layout_weight="1"
-                android:src="@drawable/ic_profile" />
-        </LinearLayout>
+            app:itemIconSize="26dp"
+            app:itemIconTint="#9E2A2A"
+            app:menu="@menu/bottom_nav_menu"/>
     </FrameLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

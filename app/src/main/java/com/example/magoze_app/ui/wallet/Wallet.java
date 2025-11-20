@@ -2,7 +2,6 @@ package com.example.magoze_app.ui.wallet;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.Toast;
@@ -14,7 +13,7 @@ import com.example.magoze_app.R;
 import com.example.magoze_app.ui.account.AccountUser;
 import com.example.magoze_app.ui.home.Home;
 import com.example.magoze_app.ui.home.HomeSearch;
-import com.example.magoze_app.ui.library.PersonalLibraryHistory;
+import com.example.magoze_app.ui.library.PersonalLibrary;
 import com.example.magoze_app.ui.order.Order;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.firebase.auth.FirebaseAuth;
@@ -71,7 +70,7 @@ public class Wallet extends AppCompatActivity {
                 navigateToActivity(Order.class);
                 return true;
             } else if (itemId == R.id.nav_favorite) {
-                navigateToActivity(PersonalLibraryHistory.class);
+                navigateToActivity(PersonalLibrary.class);
                 return true;
             } else if (itemId == R.id.nav_profile) {
                 navigateToActivity(AccountUser.class);

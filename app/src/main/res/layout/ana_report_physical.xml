@@ -3,11 +3,12 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    tools:context=".ana_report_physical">
-    <FrameLayout
+    android:layout_height="match_parent">
+    
+    <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent">
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -17,7 +18,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
                 <ImageView
-                    android:id="@+id/iv_ic_back_personal_library"
+                    android:id="@+id/iv_back"
                     android:paddingLeft="20dp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -168,9 +169,23 @@
                     android:textColor="#000"
                     android:textSize="15sp" />
             </LinearLayout>
+            
+            <!-- Danh sách tăng trưởng -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Chi tiết tăng trưởng"
+                android:textSize="20sp"
+                android:padding="16dp"
+                android:textStyle="bold"/>
+                
+            <ListView
+                android:id="@+id/lv_growth_list"
+                android:layout_width="match_parent"
+                android:layout_height="400dp"
+                android:padding="16dp" />
 
         </LinearLayout>
-
-    </FrameLayout>
+    </ScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

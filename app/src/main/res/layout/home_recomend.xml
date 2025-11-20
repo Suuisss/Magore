@@ -17,7 +17,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
                 <ImageView
-                    android:id="@+id/iv_ic_back_personal_library_collection_detail"
+                    android:id="@+id/iv_back"
                     android:paddingLeft="20dp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -37,53 +37,6 @@
                 android:layout_height="wrap_content"/>
         </LinearLayout>
 
-
-        <!-- Thanh công cụ cố định ở dưới -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_gravity="bottom"
-            android:orientation="horizontal"
-            android:background="#ffffff"
-            android:padding="10dp"
-            android:elevation="8dp">
-
-            <ImageView
-                android:id="@+id/iv_home_personal_library"
-                android:layout_width="0dp"
-                android:layout_height="50dp"
-                android:layout_weight="1"
-                android:src="@drawable/ic_home"/>
-
-            <ImageView
-                android:id="@+id/iv_search_personal_library"
-                android:layout_width="0dp"
-                android:layout_height="50dp"
-                android:layout_weight="1"
-                android:src="@drawable/ic_search"
-                app:tint="#ffa9ab" />
-            <ImageView
-                android:id="@+id/iv_order_personal_library"
-                android:layout_width="0dp"
-                android:layout_height="50dp"
-                android:layout_weight="1"
-                android:src="@drawable/ic_order"
-                app:tint="#ffa9ab"/>
-            <ImageView
-                android:id="@+id/iv_favorite_personal_library"
-                android:layout_width="0dp"
-                android:layout_height="50dp"
-                android:layout_weight="1"
-                android:src="@drawable/ic_favorite"
-                app:tint="#ffa9ab"/>
-            <ImageView
-                android:id="@+id/iv_profile_personal_library"
-                android:layout_width="0dp"
-                android:layout_height="50dp"
-                android:layout_weight="1"
-                android:src="@drawable/ic_profile"
-                app:tint="#ffa9ab"/>
-        </LinearLayout>
     </FrameLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

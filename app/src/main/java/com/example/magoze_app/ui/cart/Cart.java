@@ -21,8 +21,7 @@ import com.example.magoze_app.ui.home.HomeSearch;
 import com.example.magoze_app.R;
 import com.example.magoze_app.ui.account.AccountUser;
 import com.example.magoze_app.model.CartItem;
-import com.example.magoze_app.ui.library.PersonalLibraryHistory;
-import com.example.magoze_app.ui.order.Order;
+import com.example.magoze_app.ui.library.PersonalLibrary;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
@@ -89,7 +88,7 @@ public class Cart extends Fragment implements CartAdapter.CartAdapterListener {
             } else if (itemId == R.id.nav_store) {
                 return true;
             } else if (itemId == R.id.nav_favorite) {
-                navigateTo(PersonalLibraryHistory.class);
+                navigateTo(PersonalLibrary.class);
                 return true;
             } else if (itemId == R.id.nav_profile) {
                 navigateTo(AccountUser.class);

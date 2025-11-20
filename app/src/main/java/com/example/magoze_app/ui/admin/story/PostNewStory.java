@@ -1,7 +1,6 @@
 package com.example.magoze_app.ui.admin.story;
 
 import android.app.Activity;
-import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -21,7 +20,7 @@ import androidx.constraintlayout.helper.widget.Flow;
 import androidx.constraintlayout.widget.ConstraintLayout;
 
 import com.example.magoze_app.R;
-import com.example.magoze_app.model.Genre; // Cần import Genre
+import com.example.magoze_app.model.Genre;
 import com.google.android.material.chip.Chip;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FieldValue;
@@ -30,9 +29,7 @@ import com.google.firebase.firestore.QueryDocumentSnapshot;
 import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.StorageReference;
 
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -97,9 +94,9 @@ public class PostNewStory extends AppCompatActivity {
         ivCover = findViewById(R.id.iv_cover_post_new_story);
         ivBack = findViewById(R.id.iv_back_post_new_story);
         btnSubmit = findViewById(R.id.btn_submit_post_new_story);
-        tvEditGenres = findViewById(R.id.tv_edit_genres); // Nút chỉnh sửa mới
+        tvEditGenres = findViewById(R.id.tv_edit_genres);
         flowGenres = findViewById(R.id.flow_genres_post_new_story);
-        genreContainer = findViewById(R.id.genre_container); // Layout chứa Flow
+        genreContainer = findViewById(R.id.genre_container);
     }
 
     private void setupListeners() {
@@ -167,10 +164,64 @@ public class PostNewStory extends AppCompatActivity {
     }
 
     private void uploadStory() {
-        // ... (phần code upload giữ nguyên) ...
+        String name = etName.getText().toString().trim();
+        String author = etAuthor.getText().toString().trim();
+        String intro = etIntro.getText().toString().trim();
+
+        if (name.isEmpty() || author.isEmpty() || intro.isEmpty()) {
+            Toast.makeText(this, "Vui lòng nhập đầy đủ thông tin", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        if (imageUri == null) {
+            Toast.makeText(this, "Vui lòng chọn ảnh bìa", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        btnSubmit.setEnabled(false);
+        Toast.makeText(this, "Đang đăng truyện...", Toast.LENGTH_SHORT).show();
+
+        // 1. Upload ảnh lên Storage
+        String fileName = UUID.randomUUID().toString();
+        StorageReference storageRef = storage.getReference().child("story_covers/" + fileName);
+
+        storageRef.putFile(imageUri)
+                .addOnSuccessListener(taskSnapshot -> {
+                    // 2. Lấy URL ảnh
+                    storageRef.getDownloadUrl().addOnSuccessListener(uri -> {
+                        String imageUrl = uri.toString();
+                        // 3. Lưu vào Firestore
+                        saveStoryToFirestore(name, author, intro, imageUrl);
+                    });
+                })
+                .addOnFailureListener(e -> {
+                    Toast.makeText(this, "Lỗi khi tải ảnh: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    btnSubmit.setEnabled(true);
+                });
     }
 
-    private void saveStoryToFirestore(String storyId, String name, String author, String description, String imageUrl, String price, String quantity) {
-        // ... (phần code save giữ nguyên) ...
+    private void saveStoryToFirestore(String name, String author, String description, String imageUrl) {
+        Map<String, Object> story = new HashMap<>();
+        story.put("name", name);
+        story.put("author", author);
+        story.put("description", description);
+        story.put("image_url", imageUrl);
+        story.put("genre_ids", selectedGenreIds);
+        story.put("created_at", FieldValue.serverTimestamp());
+        story.put("view_count", 0);
+        story.put("rating", 0.0);
+        
+        // QUAN TRỌNG: Đánh dấu truyện này hiển thị trên Banner
+        story.put("show_in_banner", true); 
+
+        db.collection("stories").add(story)
+                .addOnSuccessListener(documentReference -> {
+                    Toast.makeText(this, "Đăng truyện thành công!", Toast.LENGTH_SHORT).show();
+                    finish(); // Đóng activity sau khi thành công
+                })
+                .addOnFailureListener(e -> {
+                    Toast.makeText(this, "Lỗi khi lưu dữ liệu: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    btnSubmit.setEnabled(true);
+                });
     }
 }
