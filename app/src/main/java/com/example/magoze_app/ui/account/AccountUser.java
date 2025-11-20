@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageButton;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
@@ -15,7 +16,7 @@ import com.example.magoze_app.R;
 import com.example.magoze_app.ui.auth.Login;
 import com.example.magoze_app.ui.home.Home;
 import com.example.magoze_app.ui.home.HomeSearch;
-import com.example.magoze_app.ui.library.PersonalLibrary;
+import com.example.magoze_app.ui.library.PersonalLibraryHistory;
 import com.example.magoze_app.ui.order.Order;
 import com.example.magoze_app.ui.order.OrderInDelivery;
 import com.example.magoze_app.ui.wallet.Wallet;
@@ -28,6 +29,7 @@ import com.google.firebase.firestore.FirebaseFirestore;
 
 import de.hdodenhof.circleimageview.CircleImageView;
 
+// SỬA ĐỔI: Chuyển sang AppCompatActivity
 public class AccountUser extends AppCompatActivity {
 
     private TextView tvUsername;
@@ -62,51 +64,32 @@ public class AccountUser extends AppCompatActivity {
         View layoutOrder = findViewById(R.id.layout_order_account_user);
         View layoutLogout = findViewById(R.id.layout_logout_account_user);
 
-        // Nút edit profile
-        btnEditAccountUser.setOnClickListener(v -> {
-            Intent intent = new Intent(AccountUser.this, InfoUser.class);
-            startActivity(intent);
-        });
-
-        // Các mục menu chính
-        layoutLibrary.setOnClickListener(v -> navigateTo(PersonalLibrary.class));
-        layoutWallet.setOnClickListener(v -> navigateTo(Wallet.class));
+        btnEditAccountUser.setOnClickListener(v -> navigateTo(InfoUser.class));
+        layoutLibrary.setOnClickListener(v -> navigateTo(PersonalLibraryHistory.class));
         layoutOrder.setOnClickListener(v -> navigateTo(OrderInDelivery.class));
         layoutLogout.setOnClickListener(v -> showLogoutDialog());
-        
-        // Các nút mũi tên (forward buttons)
-        View btnForwardLibrary = findViewById(R.id.btn_forward_library_account_user);
-        if (btnForwardLibrary != null) btnForwardLibrary.setOnClickListener(v -> navigateTo(PersonalLibrary.class));
-        
-        View btnForwardWallet = findViewById(R.id.btn_forward_wallet_account_user);
-        if (btnForwardWallet != null) btnForwardWallet.setOnClickListener(v -> navigateTo(Wallet.class));
-        
-        View btnForwardOrder = findViewById(R.id.btn_forward_order_account_user);
-        if (btnForwardOrder != null) btnForwardOrder.setOnClickListener(v -> navigateTo(OrderInDelivery.class));
+        layoutWallet.setOnClickListener(v -> navigateTo(Wallet.class));
 
-        // Bottom Navigation
-        if (bottomNavigationView != null) {
-            bottomNavigationView.setSelectedItemId(R.id.nav_profile);
-            bottomNavigationView.setOnItemSelectedListener(item -> {
-                int itemId = item.getItemId();
-                if (itemId == R.id.nav_home) {
-                    navigateTo(Home.class);
-                    return true;
-                } else if (itemId == R.id.nav_search) {
-                    navigateTo(HomeSearch.class);
-                    return true;
-                } else if (itemId == R.id.nav_store) {
-                    navigateTo(Order.class);
-                    return true;
-                } else if (itemId == R.id.nav_favorite) {
-                    navigateTo(PersonalLibrary.class);
-                    return true;
-                } else if (itemId == R.id.nav_profile) {
-                    return true;
-                }
-                return false;
-            });
-        }
+        bottomNavigationView.setSelectedItemId(R.id.nav_profile);
+        bottomNavigationView.setOnItemSelectedListener(item -> {
+            int itemId = item.getItemId();
+            if (itemId == R.id.nav_home) {
+                navigateTo(Home.class);
+                return true;
+            } else if (itemId == R.id.nav_search) {
+                navigateTo(HomeSearch.class);
+                return true;
+            } else if (itemId == R.id.nav_store) {
+                navigateTo(Order.class);
+                return true;
+            } else if (itemId == R.id.nav_favorite) {
+                navigateTo(PersonalLibraryHistory.class);
+                return true;
+            } else if (itemId == R.id.nav_profile) {
+                return true;
+            }
+            return false;
+        });
     }
 
     private void showLogoutDialog() {
@@ -131,18 +114,7 @@ public class AccountUser extends AppCompatActivity {
                 if (task.isSuccessful()) {
                     DocumentSnapshot document = task.getResult();
                     if (document != null && document.exists()) {
-                        // Ưu tiên lấy fullName, nếu không có thì lấy username
-                        String fullName = document.getString("fullName");
-                        if (fullName == null || fullName.isEmpty()) {
-                            fullName = document.getString("username");
-                        }
-                        // Nếu vẫn null thì để mặc định
-                        if (fullName == null || fullName.isEmpty()) {
-                            fullName = "Người dùng";
-                        }
-                        
-                        tvUsername.setText(fullName);
-
+                        tvUsername.setText(document.getString("username"));
                         String avatarUrl = document.getString("avatarUrl");
                         if (avatarUrl != null && !avatarUrl.isEmpty()) {
                             Glide.with(this).load(avatarUrl).into(ivAvatar);
@@ -151,6 +123,7 @@ public class AccountUser extends AppCompatActivity {
                 }
             });
         } else {
+            // Người dùng chưa đăng nhập, quay về trang Login
             Intent intent = new Intent(this, Login.class);
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
@@ -161,6 +134,6 @@ public class AccountUser extends AppCompatActivity {
         Intent intent = new Intent(this, activityClass);
         intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
         startActivity(intent);
-        overridePendingTransition(0, 0);
+        overridePendingTransition(0, 0); // Tắt hiệu ứng chuyển cảnh
     }
 }

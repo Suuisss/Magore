@@ -1,4 +1,4 @@
-package com.example.magoze_app.ui.admin.story;
+package com.example.magoze_app.adapter;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -12,27 +12,32 @@ import com.example.magoze_app.R;
 import com.example.magoze_app.model.Chapter;
 
 import java.util.List;
-import java.util.Locale;
 
 public class ChapterAdapter extends RecyclerView.Adapter<ChapterAdapter.ChapterViewHolder> {
 
-    private List<Chapter> chapterList;
+    private final List<Chapter> chapterList;
+    private final OnChapterClickListener listener;
 
-    public ChapterAdapter(List<Chapter> chapterList) {
+    public interface OnChapterClickListener {
+        void onChapterClick(Chapter chapter);
+    }
+
+    public ChapterAdapter(List<Chapter> chapterList, OnChapterClickListener listener) {
         this.chapterList = chapterList;
+        this.listener = listener;
     }
 
     @NonNull
     @Override
     public ChapterViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_chapter_digital, parent, false);
+        View view = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.item_chapter, parent, false);
         return new ChapterViewHolder(view);
     }
 
     @Override
     public void onBindViewHolder(@NonNull ChapterViewHolder holder, int position) {
-        Chapter chapter = chapterList.get(position);
-        holder.bind(chapter);
+        holder.bind(chapterList.get(position), listener);
     }
 
     @Override
@@ -41,19 +46,24 @@ public class ChapterAdapter extends RecyclerView.Adapter<ChapterAdapter.ChapterV
     }
 
     static class ChapterViewHolder extends RecyclerView.ViewHolder {
-        private TextView tvChapterNumber, tvChapterTitle, tvChapterPrice;
+        private final TextView tvChapterTitle;
+        private final TextView tvChapterNumber;
 
         public ChapterViewHolder(@NonNull View itemView) {
             super(itemView);
-            tvChapterNumber = itemView.findViewById(R.id.tv_chapter_number);
             tvChapterTitle = itemView.findViewById(R.id.tv_chapter_title);
-            tvChapterPrice = itemView.findViewById(R.id.tv_chapter_price);
+            tvChapterNumber = itemView.findViewById(R.id.tv_chapter_number);
         }
 
-        public void bind(Chapter chapter) {
-            tvChapterNumber.setText(String.format(Locale.getDefault(), "Chương %d", chapter.getChapterNumber()));
+        public void bind(Chapter chapter, OnChapterClickListener listener) {
             tvChapterTitle.setText(chapter.getTitle());
-            tvChapterPrice.setText(String.format(Locale.getDefault(), "%.0f M", chapter.getPrice()));
+            tvChapterNumber.setText("Chương " + chapter.getChapterNumber());
+
+            itemView.setOnClickListener(v -> {
+                if (listener != null) {
+                    listener.onChapterClick(chapter);
+                }
+            });
         }
     }
 }

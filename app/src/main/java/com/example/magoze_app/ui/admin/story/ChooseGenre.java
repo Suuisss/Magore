@@ -1,6 +1,5 @@
 package com.example.magoze_app.ui.admin.story;
 
-import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -9,7 +8,6 @@ import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.Toast;
 
-import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.constraintlayout.helper.widget.Flow;
 import androidx.constraintlayout.widget.ConstraintLayout;
@@ -25,8 +23,8 @@ import java.util.List;
 
 public class ChooseGenre extends AppCompatActivity {
 
-    public static final String EXTRA_PRE_SELECTED_IDS = "PRE_SELECTED_IDS";
-    public static final String EXTRA_SELECTED_GENRE_IDS = "SELECTED_GENRE_IDS";
+    public static final String EXTRA_SELECTED_GENRE_IDS = "selected_genre_ids";
+    public static final String EXTRA_PRE_SELECTED_IDS = "pre_selected_ids";
 
     private EditText edtSearch;
     private Flow flowGenres;
@@ -40,29 +38,26 @@ public class ChooseGenre extends AppCompatActivity {
     private List<Chip> currentChipViews = new ArrayList<>();
 
     @Override
-    protected void onCreate(@Nullable Bundle savedInstanceState) {
+    protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.choose_genre);
 
-        ArrayList<String> preSelectedIds = getIntent().getStringArrayListExtra(EXTRA_PRE_SELECTED_IDS);
-        if (preSelectedIds == null) {
-            preSelectedIds = new ArrayList<>();
-        }
-        selectedGenreIds.addAll(preSelectedIds);
-
-        initViews();
-        db = FirebaseFirestore.getInstance();
-
-        loadGenres();
-        setupListeners();
-    }
-
-    private void initViews() {
         edtSearch = findViewById(R.id.edt_search_choose_genre);
         flowGenres = findViewById(R.id.flow_genres_choose_genre);
         btnConfirm = findViewById(R.id.btn_add_choose_genre);
         btnBack = findViewById(R.id.btn_back_choose_genre);
         parentLayout = findViewById(R.id.layout_choose_genre);
+
+        db = FirebaseFirestore.getInstance();
+
+        // Lấy danh sách pre-selected nếu có
+        ArrayList<String> preSelectedIds = getIntent().getStringArrayListExtra(EXTRA_PRE_SELECTED_IDS);
+        if (preSelectedIds != null) {
+            selectedGenreIds.addAll(preSelectedIds);
+        }
+
+        loadGenres();
+        setupListeners();
     }
 
     private void setupListeners() {
@@ -97,7 +92,13 @@ public class ChooseGenre extends AppCompatActivity {
             String genreId = selectedGenreIds.get(i);
             String genreName = findGenreNameById(genreId);
             if (genreName != null) {
-                Chip chip = createGenreChip(genreName, genreId);
+                Chip chip = new Chip(this);
+                chip.setText(genreName);
+                chip.setCloseIconVisible(true);
+                chip.setOnCloseIconClickListener(v -> {
+                    selectedGenreIds.remove(genreId);
+                    updateGenreFlow();
+                });
                 chip.setId(View.generateViewId());
                 parentLayout.addView(chip);
                 newChipIds[i] = chip.getId();
@@ -109,28 +110,15 @@ public class ChooseGenre extends AppCompatActivity {
 
     private String findGenreNameById(String genreId) {
         for (Genre genre : allGenres) {
-            if (genre.getId().equals(genreId)) {
-                return genre.getName();
-            }
+            if (genre.getId().equals(genreId)) return genre.getName();
         }
         return null;
     }
 
-    private Chip createGenreChip(String name, final String id) {
-        Chip chip = new Chip(this);
-        chip.setText(name);
-        chip.setCloseIconVisible(true);
-        chip.setOnCloseIconClickListener(v -> {
-            selectedGenreIds.remove(id);
-            updateGenreFlow();
-        });
-        return chip;
-    }
-
     private void sendResultBack() {
-        Intent resultIntent = new Intent();
-        resultIntent.putStringArrayListExtra(EXTRA_SELECTED_GENRE_IDS, selectedGenreIds);
-        setResult(Activity.RESULT_OK, resultIntent);
+        Intent result = new Intent();
+        result.putStringArrayListExtra(EXTRA_SELECTED_GENRE_IDS, selectedGenreIds);
+        setResult(RESULT_OK, result);
         finish();
     }
 }

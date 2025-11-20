@@ -1,6 +1,5 @@
 package com.example.magoze_app.ui.order;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -13,6 +12,7 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.magoze_app.R;
+import com.example.magoze_app.adapter.OrderItemAdapter;
 import com.example.magoze_app.model.CartItem;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
@@ -21,7 +21,6 @@ import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.WriteBatch;
 
-import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Locale;
@@ -45,7 +44,7 @@ public class Order extends AppCompatActivity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.order);
+        setContentView(R.layout.order); // giữ layout cũ
 
         itemsToOrder = (ArrayList<CartItem>) getIntent().getSerializableExtra("items");
         if (itemsToOrder == null || itemsToOrder.isEmpty()) {
@@ -86,13 +85,15 @@ public class Order extends AppCompatActivity {
         FirebaseUser currentUser = mAuth.getCurrentUser();
         if (currentUser == null) return;
 
-        db.collection("users").document(currentUser.getUid()).get().addOnSuccessListener(doc -> {
-            if (doc.exists()) {
-                tvUserName.setText(doc.getString("fullName"));
-                tvUserPhone.setText(doc.getString("phone"));
-                tvUserAddress.setText(doc.getString("address"));
-            }
-        });
+        db.collection("users").document(currentUser.getUid())
+                .get()
+                .addOnSuccessListener(doc -> {
+                    if (doc.exists()) {
+                        tvUserName.setText(doc.getString("fullName"));
+                        tvUserPhone.setText(doc.getString("phone"));
+                        tvUserAddress.setText(doc.getString("address"));
+                    }
+                });
     }
 
     private void setupOrderItems() {
@@ -105,8 +106,8 @@ public class Order extends AppCompatActivity {
         for (CartItem item : itemsToOrder) {
             subtotal += item.getPrice() * item.getQuantity();
         }
-        
-        double discountValue = 0; // Logic mã giảm giá sẽ được thêm ở đây
+
+        double discountValue = 0;
 
         tvSubtotal.setText(String.format(Locale.GERMANY, "%,.0fđ", subtotal));
         tvDiscount.setText(String.format(Locale.GERMANY, "-%,.0fđ", discountValue));
@@ -136,18 +137,21 @@ public class Order extends AppCompatActivity {
         orderData.put("createdAt", FieldValue.serverTimestamp());
         batch.set(orderRef, orderData);
 
+        // Xóa item trong giỏ
         for (CartItem item : itemsToOrder) {
-            if (item.getProductId() != null) {
-                DocumentReference itemInCartRef = db.collection("carts").document(currentUser.getUid()).collection("items").document(item.getProductId());
+            if (item.getId() != null) {
+                DocumentReference itemInCartRef =
+                        db.collection("carts")
+                                .document(currentUser.getUid())
+                                .collection("items")
+                                .document(item.getId());
+
                 batch.delete(itemInCartRef);
             }
         }
 
         batch.commit().addOnSuccessListener(aVoid -> {
             Toast.makeText(this, "Đặt hàng thành công!", Toast.LENGTH_LONG).show();
-            Intent intent = new Intent(Order.this, OrderSuccess.class);
-            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
-            startActivity(intent);
             finish();
         }).addOnFailureListener(e -> {
             Toast.makeText(this, "Đặt hàng thất bại: " + e.getMessage(), Toast.LENGTH_LONG).show();

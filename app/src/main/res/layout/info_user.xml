@@ -66,14 +66,6 @@
                     app:civ_border_width="2dp"
                     app:civ_border_color="#C32222" />
 
-                <TextView
-                    android:id="@+id/tv_change_avatar_info_user"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Thay đổi ảnh"
-                    android:textColor="#B30000"
-                    android:textSize="14sp"
-                    android:paddingTop="8dp" />
             </LinearLayout>
 
             <!-- Tiêu đề -->
@@ -98,8 +90,9 @@
                     android:id="@+id/et_fullname_info_user"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="@drawable/bg_edt_tv"
                     android:inputType="textPersonName"
-                    android:background="@drawable/bg_edt_tv"/>
+                    android:textColor="@color/black"/>
             </com.google.android.material.textfield.TextInputLayout>
 
             <!-- Email -->
@@ -115,7 +108,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="textEmailAddress"
-                    android:background="@drawable/bg_edt_tv"/>
+                    android:background="@drawable/bg_edt_tv"
+                    android:textColor="@color/black"/>
             </com.google.android.material.textfield.TextInputLayout>
 
             <!-- Mật khẩu -->
@@ -132,39 +126,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="textPassword"
-                    android:background="@drawable/bg_edt_tv"/>
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <!-- Số điện thoại -->
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/til_phone_info_user"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Số điện thoại"
-                android:layout_marginTop="8dp">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/et_phone_info_user"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="phone"
-                    android:background="@drawable/bg_edt_tv"/>
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <!-- Địa chỉ -->
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/til_address_info_user"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="Địa chỉ"
-                android:layout_marginTop="8dp">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/et_address_info_user"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="textPostalAddress"
-                    android:background="@drawable/bg_edt_tv"/>
+                    android:background="@drawable/bg_edt_tv"
+                    android:textColor="@color/black"/>
             </com.google.android.material.textfield.TextInputLayout>
 
             <!-- Nút lưu -->

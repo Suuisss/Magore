@@ -114,7 +114,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        tools:listitem="@layout/item_screen_check"
+        tools:listitem="@layout/item_discount_code"
         tools:itemCount="3"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,14 +1,10 @@
 package com.example.magoze_app.ui.wallet;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.text.Editable;
-import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.util.Log;
-import android.view.LayoutInflater;
-import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -20,7 +16,6 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.magoze_app.R;
-import com.google.android.gms.tasks.Task;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentReference;
@@ -49,6 +44,8 @@ public class InfoDeposit extends AppCompatActivity {
     private FirebaseFunctions mFunctions;
 
     private String amountStr;
+    private String accountName;
+    private String accountNumber;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -59,12 +56,6 @@ public class InfoDeposit extends AppCompatActivity {
         mAuth = FirebaseAuth.getInstance();
         mFunctions = FirebaseFunctions.getInstance();
 
-        initViews();
-        getIntentDataAndDisplay();
-        setupListeners();
-    }
-
-    private void initViews() {
         tvAccountName = findViewById(R.id.tv_account_name_info_deposit);
         tvAccountNumber = findViewById(R.id.tv_account_number_info_deposit);
         tvAmount = findViewById(R.id.tv_amount_info_deposit);
@@ -72,20 +63,26 @@ public class InfoDeposit extends AppCompatActivity {
         tvTime = findViewById(R.id.tv_time_info_deposit);
         btnConfirm = findViewById(R.id.btn_confirm_info_deposit);
         btnBack = findViewById(R.id.btn_back_info_deposit);
+
+        getIntentData();
+        displayData();
+
+        btnBack.setOnClickListener(v -> finish());
+        btnConfirm.setOnClickListener(v -> showConfirmPasswordDialog());
     }
 
-    private void getIntentDataAndDisplay() {
-        Intent intent = getIntent();
-        String accountName = intent.getStringExtra("ACCOUNT_NAME");
-        String accountNumber = intent.getStringExtra("ACCOUNT_NUMBER");
-        amountStr = intent.getStringExtra("AMOUNT");
+    private void getIntentData() {
+        accountName = getIntent().getStringExtra("ACCOUNT_NAME");
+        accountNumber = getIntent().getStringExtra("ACCOUNT_NUMBER");
+        amountStr = getIntent().getStringExtra("AMOUNT");
+    }
 
+    private void displayData() {
         tvAccountName.setText(accountName);
         tvAccountNumber.setText(accountNumber);
         double amountValue = Double.parseDouble(amountStr);
         tvAmount.setText(String.format(Locale.GERMANY, "%,.0f VNĐ", amountValue));
 
-        // Tạo mã giao dịch và thời gian tạm thời
         String transactionCode = "MGD" + System.currentTimeMillis();
         tvTransactionCode.setText(transactionCode);
 
@@ -93,36 +90,28 @@ public class InfoDeposit extends AppCompatActivity {
         tvTime.setText(sdf.format(new Date()));
     }
 
-    private void setupListeners() {
-        btnBack.setOnClickListener(v -> finish());
-        btnConfirm.setOnClickListener(v -> showConfirmPasswordDialog());
-    }
-
     private void showConfirmPasswordDialog() {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_password_deposit_wallet, null);
-        builder.setView(dialogView);
-
+        builder.setView(getLayoutInflater().inflate(R.layout.dialog_password_deposit_wallet, null));
         final AlertDialog dialog = builder.create();
+        dialog.show();
 
         EditText[] pinFields = {
-                dialogView.findViewById(R.id.et_pin1_dialog_password_deposit_wallet),
-                dialogView.findViewById(R.id.et_pin2_dialog_password_deposit_wallet),
-                dialogView.findViewById(R.id.et_pin3_dialog_password_deposit_wallet),
-                dialogView.findViewById(R.id.et_pin4_dialog_password_deposit_wallet),
-                dialogView.findViewById(R.id.et_pin5_dialog_password_deposit_wallet),
-                dialogView.findViewById(R.id.et_pin6_dialog_password_deposit_wallet)
+                dialog.findViewById(R.id.et_pin1_dialog_password_deposit_wallet),
+                dialog.findViewById(R.id.et_pin2_dialog_password_deposit_wallet),
+                dialog.findViewById(R.id.et_pin3_dialog_password_deposit_wallet),
+                dialog.findViewById(R.id.et_pin4_dialog_password_deposit_wallet),
+                dialog.findViewById(R.id.et_pin5_dialog_password_deposit_wallet),
+                dialog.findViewById(R.id.et_pin6_dialog_password_deposit_wallet)
         };
-        Button btnDialogConfirm = dialogView.findViewById(R.id.btn_confirm_dialog_password_deposit_wallet);
-        TextView tvTimeRemaining = dialogView.findViewById(R.id.tv_time_remaining_dialog_password_deposit_wallet);
+        Button btnDialogConfirm = dialog.findViewById(R.id.btn_confirm_dialog_password_deposit_wallet);
+        TextView tvTimeRemaining = dialog.findViewById(R.id.tv_time_remaining_dialog_password_deposit_wallet);
 
         setupPinAutoFocus(pinFields);
 
         btnDialogConfirm.setOnClickListener(v -> {
             StringBuilder pin = new StringBuilder();
-            for (EditText field : pinFields) {
-                pin.append(field.getText().toString());
-            }
+            for (EditText field : pinFields) pin.append(field.getText().toString());
             if (pin.length() == 6) {
                 processDeposit(pin.toString());
                 dialog.dismiss();
@@ -141,19 +130,16 @@ public class InfoDeposit extends AppCompatActivity {
                 if (dialog.isShowing()) dialog.dismiss();
             }
         }.start();
-
-        dialog.show();
     }
 
     private void setupPinAutoFocus(EditText[] pinFields) {
         for (int i = 0; i < pinFields.length; i++) {
             final int currentIndex = i;
-            pinFields[currentIndex].addTextChangedListener(new TextWatcher() {
+            pinFields[i].addTextChangedListener(new TextWatcher() {
                 public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
                 public void onTextChanged(CharSequence s, int start, int before, int count) {
-                    if (s.length() == 1 && currentIndex < pinFields.length - 1) {
+                    if (s.length() == 1 && currentIndex < pinFields.length - 1)
                         pinFields[currentIndex + 1].requestFocus();
-                    }
                 }
                 public void afterTextChanged(Editable s) {}
             });
@@ -184,10 +170,8 @@ public class InfoDeposit extends AppCompatActivity {
         double amount = Double.parseDouble(amountStr);
 
         db.runTransaction(transaction -> {
-            // 1. Cộng tiền vào ví người dùng
             transaction.update(userDocRef, "walletBalance", FieldValue.increment(amount));
 
-            // 2. Tạo bản ghi lịch sử giao dịch
             DocumentReference newTransactionRef = userDocRef.collection("transactions").document();
             Map<String, Object> transactionData = new HashMap<>();
             transactionData.put("type", "deposit");
@@ -195,14 +179,14 @@ public class InfoDeposit extends AppCompatActivity {
             transactionData.put("amount", amount);
             transactionData.put("timestamp", FieldValue.serverTimestamp());
             transaction.set(newTransactionRef, transactionData);
-            
+
             return null;
         }).addOnSuccessListener(aVoid -> {
-            Toast.makeText(InfoDeposit.this, "Nạp tiền thành công!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Nạp tiền thành công!", Toast.LENGTH_SHORT).show();
             sendDepositConfirmationEmail(mAuth.getCurrentUser().getEmail(), amount);
-            finish(); // Quay về màn hình trước đó
+            finish();
         }).addOnFailureListener(e -> {
-            Toast.makeText(InfoDeposit.this, "Giao dịch thất bại: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Giao dịch thất bại: " + e.getMessage(), Toast.LENGTH_SHORT).show();
         });
     }
 

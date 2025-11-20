@@ -84,7 +84,8 @@
                 android:layout_weight="1"
                 android:layout_marginStart="12dp"
                 android:text="Thư viện cá nhân"
-                android:textSize="16sp" />
+                android:textSize="16sp"
+                android:textColor="@color/black"/>
 
             <ImageButton
                 android:id="@+id/btn_forward_library_account_user"
@@ -116,7 +117,8 @@
                 android:layout_weight="1"
                 android:layout_marginStart="12dp"
                 android:text="Ví Mangore"
-                android:textSize="16sp" />
+                android:textSize="16sp"
+                android:textColor="@color/black" />
 
             <ImageButton
                 android:id="@+id/btn_forward_wallet_account_user"
@@ -148,7 +150,8 @@
                 android:layout_weight="1"
                 android:layout_marginStart="12dp"
                 android:text="Đơn hàng"
-                android:textSize="16sp" />
+                android:textSize="16sp"
+                android:textColor="@color/black" />
 
             <ImageButton
                 android:id="@+id/btn_forward_order_account_user"
@@ -181,7 +184,8 @@
                 android:layout_weight="1"
                 android:layout_marginStart="12dp"
                 android:text="Đăng xuất"
-                android:textSize="16sp" />
+                android:textSize="16sp"
+                android:textColor="@color/black" />
         </LinearLayout>
     </LinearLayout>
 

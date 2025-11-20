@@ -6,9 +6,18 @@ public class Chapter {
     private String title;
     private double price;
 
+    // Constructor mặc định (Firebase cần)
     public Chapter() {}
 
-    // Getters and Setters
+    // Constructor đầy đủ
+    public Chapter(String id, int chapterNumber, String title, double price) {
+        this.id = id;
+        this.chapterNumber = chapterNumber;
+        this.title = title;
+        this.price = price;
+    }
+
+    // Getters và Setters
     public String getId() {
         return id;
     }
@@ -39,5 +48,16 @@ public class Chapter {
 
     public void setPrice(double price) {
         this.price = price;
+    }
+
+    // toString() để debug dễ dàng
+    @Override
+    public String toString() {
+        return "Chapter{" +
+                "id='" + id + '\'' +
+                ", chapterNumber=" + chapterNumber +
+                ", title='" + title + '\'' +
+                ", price=" + price +
+                '}';
     }
 }

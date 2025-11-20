@@ -129,7 +129,7 @@
                 android:paddingBottom="8dp">
 
                 <ImageView
-                    android:id="@+id/iv_tap1"
+                    android:id="@+id/iv_tap2"
                     android:layout_width="80dp"
                     android:layout_height="80dp"
                     android:scaleType="centerCrop"
@@ -138,7 +138,7 @@
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
-                    android:id="@+id/tv_tap1_title"
+                    android:id="@+id/tv_tap2_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
@@ -146,22 +146,22 @@
                     android:text="Tập 2"
                     android:textColor="@android:color/black"
                     android:textSize="18sp"
-                    app:layout_constraintStart_toEndOf="@id/iv_tap1"
-                    app:layout_constraintTop_toTopOf="@id/iv_tap1" />
+                    app:layout_constraintStart_toEndOf="@id/iv_tap2"
+                    app:layout_constraintTop_toTopOf="@id/iv_tap2" />
 
                 <TextView
-                    android:id="@+id/tv_tap1_remaining_label"
+                    android:id="@+id/tv_tap2_remaining_label"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:text="Số tập còn lại:"
                     android:textColor="@android:color/black"
                     android:textSize="13sp"
-                    app:layout_constraintStart_toStartOf="@id/tv_tap1_title"
-                    app:layout_constraintTop_toBottomOf="@id/tv_tap1_title" />
+                    app:layout_constraintStart_toStartOf="@id/tv_tap2_title"
+                    app:layout_constraintTop_toBottomOf="@id/tv_tap2_title" />
 
                 <Button
-                    android:id="@+id/btn_buy_tap1"
+                    android:id="@+id/btn_buy_tap2"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="1dp"
@@ -171,7 +171,7 @@
                     android:textAllCaps="false"
                     app:cornerRadius="20dp"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/tv_tap1_remaining_label" />
+                    app:layout_constraintTop_toBottomOf="@id/tv_tap2_remaining_label" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -183,7 +183,7 @@
                 android:paddingBottom="8dp">
 
                 <ImageView
-                    android:id="@+id/iv_tap1"
+                    android:id="@+id/iv_tap3"
                     android:layout_width="80dp"
                     android:layout_height="80dp"
                     android:scaleType="centerCrop"
@@ -192,7 +192,7 @@
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
-                    android:id="@+id/tv_tap1_title"
+                    android:id="@+id/tv_tap3_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
@@ -200,22 +200,22 @@
                     android:text="Tập 3"
                     android:textColor="@android:color/black"
                     android:textSize="18sp"
-                    app:layout_constraintStart_toEndOf="@id/iv_tap1"
-                    app:layout_constraintTop_toTopOf="@id/iv_tap1" />
+                    app:layout_constraintStart_toEndOf="@id/iv_tap3"
+                    app:layout_constraintTop_toTopOf="@id/iv_tap3" />
 
                 <TextView
-                    android:id="@+id/tv_tap1_remaining_label"
+                    android:id="@+id/tv_tap3_remaining_label"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:text="Số tập còn lại:"
                     android:textColor="@android:color/black"
                     android:textSize="13sp"
-                    app:layout_constraintStart_toStartOf="@id/tv_tap1_title"
-                    app:layout_constraintTop_toBottomOf="@id/tv_tap1_title" />
+                    app:layout_constraintStart_toStartOf="@id/tv_tap3_title"
+                    app:layout_constraintTop_toBottomOf="@id/tv_tap3_title" />
 
                 <Button
-                    android:id="@+id/btn_buy_tap1"
+                    android:id="@+id/btn_buy_tap3"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="1dp"
@@ -225,7 +225,7 @@
                     android:textAllCaps="false"
                     app:cornerRadius="20dp"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/tv_tap1_remaining_label" />
+                    app:layout_constraintTop_toBottomOf="@id/tv_tap3_remaining_label" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -237,7 +237,7 @@
                 android:paddingBottom="8dp">
 
                 <ImageView
-                    android:id="@+id/iv_tap1"
+                    android:id="@+id/iv_tap4"
                     android:layout_width="80dp"
                     android:layout_height="80dp"
                     android:scaleType="centerCrop"
@@ -246,7 +246,7 @@
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
-                    android:id="@+id/tv_tap1_title"
+                    android:id="@+id/tv_tap4_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
@@ -254,22 +254,22 @@
                     android:text="Tập 4"
                     android:textColor="@android:color/black"
                     android:textSize="18sp"
-                    app:layout_constraintStart_toEndOf="@id/iv_tap1"
-                    app:layout_constraintTop_toTopOf="@id/iv_tap1" />
+                    app:layout_constraintStart_toEndOf="@id/iv_tap4"
+                    app:layout_constraintTop_toTopOf="@id/iv_tap4" />
 
                 <TextView
-                    android:id="@+id/tv_tap1_remaining_label"
+                    android:id="@+id/tv_tap4_remaining_label"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:text="Số tập còn lại:"
                     android:textColor="@android:color/black"
                     android:textSize="13sp"
-                    app:layout_constraintStart_toStartOf="@id/tv_tap1_title"
-                    app:layout_constraintTop_toBottomOf="@id/tv_tap1_title" />
+                    app:layout_constraintStart_toStartOf="@id/tv_tap4_title"
+                    app:layout_constraintTop_toBottomOf="@id/tv_tap4_title" />
 
                 <Button
-                    android:id="@+id/btn_buy_tap1"
+                    android:id="@+id/btn_buy_tap4"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="1dp"
@@ -279,7 +279,7 @@
                     android:textAllCaps="false"
                     app:cornerRadius="20dp"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/tv_tap1_remaining_label" />
+                    app:layout_constraintTop_toBottomOf="@id/tv_tap4_remaining_label" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -291,7 +291,7 @@
                 android:paddingBottom="8dp">
 
                 <ImageView
-                    android:id="@+id/iv_tap1"
+                    android:id="@+id/iv_tap5"
                     android:layout_width="80dp"
                     android:layout_height="80dp"
                     android:scaleType="centerCrop"
@@ -300,7 +300,7 @@
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
-                    android:id="@+id/tv_tap1_title"
+                    android:id="@+id/tv_tap5_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
@@ -308,22 +308,22 @@
                     android:text="Tập 5"
                     android:textColor="@android:color/black"
                     android:textSize="18sp"
-                    app:layout_constraintStart_toEndOf="@id/iv_tap1"
-                    app:layout_constraintTop_toTopOf="@id/iv_tap1" />
+                    app:layout_constraintStart_toEndOf="@id/iv_tap5"
+                    app:layout_constraintTop_toTopOf="@id/iv_tap5" />
 
                 <TextView
-                    android:id="@+id/tv_tap1_remaining_label"
+                    android:id="@+id/tv_tap5_remaining_label"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:text="Số tập còn lại:"
                     android:textColor="@android:color/black"
                     android:textSize="13sp"
-                    app:layout_constraintStart_toStartOf="@id/tv_tap1_title"
-                    app:layout_constraintTop_toBottomOf="@id/tv_tap1_title" />
+                    app:layout_constraintStart_toStartOf="@id/tv_tap5_title"
+                    app:layout_constraintTop_toBottomOf="@id/tv_tap5_title" />
 
                 <Button
-                    android:id="@+id/btn_buy_tap1"
+                    android:id="@+id/btn_buy_tap5"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="1dp"
@@ -333,7 +333,7 @@
                     android:textAllCaps="false"
                     app:cornerRadius="20dp"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/tv_tap1_remaining_label" />
+                    app:layout_constraintTop_toBottomOf="@id/tv_tap5_remaining_label" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -345,7 +345,7 @@
                 android:paddingBottom="8dp">
 
                 <ImageView
-                    android:id="@+id/iv_tap1"
+                    android:id="@+id/iv_tap6"
                     android:layout_width="80dp"
                     android:layout_height="80dp"
                     android:scaleType="centerCrop"
@@ -354,7 +354,7 @@
                     app:layout_constraintTop_toTopOf="parent" />
 
                 <TextView
-                    android:id="@+id/tv_tap1_title"
+                    android:id="@+id/tv_tap6_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="16dp"
@@ -362,22 +362,22 @@
                     android:text="Tập 6"
                     android:textColor="@android:color/black"
                     android:textSize="18sp"
-                    app:layout_constraintStart_toEndOf="@id/iv_tap1"
-                    app:layout_constraintTop_toTopOf="@id/iv_tap1" />
+                    app:layout_constraintStart_toEndOf="@id/iv_tap6"
+                    app:layout_constraintTop_toTopOf="@id/iv_tap6" />
 
                 <TextView
-                    android:id="@+id/tv_tap1_remaining_label"
+                    android:id="@+id/tv_tap6_remaining_label"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:text="Số tập còn lại:"
                     android:textColor="@android:color/black"
                     android:textSize="13sp"
-                    app:layout_constraintStart_toStartOf="@id/tv_tap1_title"
-                    app:layout_constraintTop_toBottomOf="@id/tv_tap1_title" />
+                    app:layout_constraintStart_toStartOf="@id/tv_tap6_title"
+                    app:layout_constraintTop_toBottomOf="@id/tv_tap6_title" />
 
                 <Button
-                    android:id="@+id/btn_buy_tap1"
+                    android:id="@+id/btn_buy_tap6"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="1dp"
@@ -387,7 +387,7 @@
                     android:textAllCaps="false"
                     app:cornerRadius="20dp"
                     app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toBottomOf="@id/tv_tap1_remaining_label" />
+                    app:layout_constraintTop_toBottomOf="@id/tv_tap6_remaining_label" />
 
             </androidx.constraintlayout.widget.ConstraintLayout>
         </LinearLayout>

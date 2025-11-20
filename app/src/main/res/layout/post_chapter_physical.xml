@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF"
-    android:id="@+id/layout_post_chapter_physical">
+    android:background="#FFFFFF">
 
     <LinearLayout
         android:orientation="vertical"
@@ -14,7 +13,6 @@
 
         <!-- 🔹 Thanh tiêu đề -->
         <RelativeLayout
-            android:id="@+id/header_upload_story_post_chapter_physical"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:padding="16dp">
@@ -41,7 +39,6 @@
 
         <!-- 🔹 Nội dung -->
         <LinearLayout
-            android:id="@+id/layout_content_post_chapter_physical"
             android:orientation="vertical"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -113,4 +110,4 @@
         </LinearLayout>
 
     </LinearLayout>
-</ScrollView>
+</FrameLayout>

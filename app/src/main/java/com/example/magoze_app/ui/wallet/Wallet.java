@@ -13,7 +13,7 @@ import com.example.magoze_app.R;
 import com.example.magoze_app.ui.account.AccountUser;
 import com.example.magoze_app.ui.home.Home;
 import com.example.magoze_app.ui.home.HomeSearch;
-import com.example.magoze_app.ui.library.PersonalLibrary;
+import com.example.magoze_app.ui.library.PersonalLibraryHistory;
 import com.example.magoze_app.ui.order.Order;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.firebase.auth.FirebaseAuth;
@@ -51,33 +51,29 @@ public class Wallet extends AppCompatActivity {
     }
 
     private void setupNavigation() {
-        btnBack.setOnClickListener(v -> finish()); 
+        btnBack.setOnClickListener(v -> finish());
 
         findViewById(R.id.btn_deposit_wallet).setOnClickListener(v -> navigateToActivity(Deposit.class));
         findViewById(R.id.btn_password_wallet).setOnClickListener(v -> navigateToActivity(PasswordWallet.class));
         findViewById(R.id.btn_history_wallet).setOnClickListener(v -> navigateToActivity(HistoryWallet.class));
 
-        if (bottomNavigationView == null) return;
-        bottomNavigationView.setOnItemSelectedListener(item -> {
-            int itemId = item.getItemId();
-            if (itemId == R.id.nav_home) {
-                navigateToActivity(Home.class);
+        if (bottomNavigationView != null) {
+            bottomNavigationView.setOnItemSelectedListener(item -> {
+                int itemId = item.getItemId();
+                if (itemId == R.id.nav_home) {
+                    navigateToActivity(Home.class);
+                } else if (itemId == R.id.nav_search) {
+                    navigateToActivity(HomeSearch.class);
+                } else if (itemId == R.id.nav_store) {
+                    navigateToActivity(Order.class);
+                } else if (itemId == R.id.nav_favorite) {
+                    navigateToActivity(PersonalLibraryHistory.class);
+                } else if (itemId == R.id.nav_profile) {
+                    navigateToActivity(AccountUser.class);
+                }
                 return true;
-            } else if (itemId == R.id.nav_search) {
-                navigateToActivity(HomeSearch.class);
-                return true;
-            } else if (itemId == R.id.nav_store) {
-                navigateToActivity(Order.class);
-                return true;
-            } else if (itemId == R.id.nav_favorite) {
-                navigateToActivity(PersonalLibrary.class);
-                return true;
-            } else if (itemId == R.id.nav_profile) {
-                navigateToActivity(AccountUser.class);
-                return true;
-            }
-            return false;
-        });
+            });
+        }
     }
 
     private void loadWalletBalance() {
@@ -87,13 +83,14 @@ public class Wallet extends AppCompatActivity {
             return;
         }
 
-        db.collection("users").document(currentUser.getUid()).get().addOnSuccessListener(document -> {
-            if (document.exists() && document.contains("walletBalance")) {
-                btnBalance.setText(String.format(Locale.GERMANY, "%,.0fđ", document.getDouble("walletBalance")));
-            } else {
-                btnBalance.setText("0đ");
-            }
-        });
+        db.collection("users").document(currentUser.getUid()).get()
+                .addOnSuccessListener(document -> {
+                    if (document.exists() && document.contains("walletBalance")) {
+                        btnBalance.setText(String.format(Locale.GERMANY, "%,.0fđ", document.getDouble("walletBalance")));
+                    } else {
+                        btnBalance.setText("0đ");
+                    }
+                });
     }
 
     private void navigateToActivity(Class<?> activityClass) {

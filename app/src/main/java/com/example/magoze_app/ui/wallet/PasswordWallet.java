@@ -1,10 +1,9 @@
 package com.example.magoze_app.ui.wallet;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
-import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -20,7 +19,6 @@ import com.google.firebase.firestore.FirebaseFirestore;
 public class PasswordWallet extends AppCompatActivity {
 
     private TextView tvEmail, tvPassword;
-    private ImageView ivBack;
     private RelativeLayout rlPasswordContainer;
     private Button btnAction;
 
@@ -34,15 +32,11 @@ public class PasswordWallet extends AppCompatActivity {
 
         tvEmail = findViewById(R.id.tv_value_email_password_wallet);
         tvPassword = findViewById(R.id.tv_value_password_password_wallet);
-        ivBack = findViewById(R.id.iv_back_password_wallet);
         rlPasswordContainer = findViewById(R.id.rl_password_container_password_wallet);
         btnAction = findViewById(R.id.btn_change_password_password_wallet);
-        // SỬA ĐỔI: Bỏ findViewById cho ivTogglePassword
 
         db = FirebaseFirestore.getInstance();
         mAuth = FirebaseAuth.getInstance();
-
-        ivBack.setOnClickListener(v -> finish());
 
         checkWalletStatus();
     }
@@ -51,40 +45,44 @@ public class PasswordWallet extends AppCompatActivity {
         FirebaseUser currentUser = mAuth.getCurrentUser();
         if (currentUser == null) {
             Toast.makeText(this, "Vui lòng đăng nhập", Toast.LENGTH_SHORT).show();
-            finish();
             return;
         }
 
         tvEmail.setText(currentUser.getEmail());
 
-        db.collection("users").document(currentUser.getUid()).get().addOnSuccessListener(document -> {
-            boolean walletExists = document.contains("walletPassword");
+        db.collection("users").document(currentUser.getUid()).get()
+                .addOnSuccessListener(document -> {
+                    boolean walletExists = document.contains("walletPassword");
 
-            if (walletExists) {
-                setupForExistingWallet();
-            } else {
-                setupForNewWallet();
-            }
-        }).addOnFailureListener(e -> {
-            Toast.makeText(this, "Lỗi khi kiểm tra thông tin ví", Toast.LENGTH_SHORT).show();
-        });
+                    if (walletExists) {
+                        setupForExistingWallet();
+                    } else {
+                        setupForNewWallet();
+                    }
+                })
+                .addOnFailureListener(e -> {
+                    Toast.makeText(this, "Lỗi khi kiểm tra thông tin ví", Toast.LENGTH_SHORT).show();
+                });
     }
 
     private void setupForExistingWallet() {
-        rlPasswordContainer.setVisibility(View.VISIBLE);
+        rlPasswordContainer.setVisibility(RelativeLayout.VISIBLE);
         btnAction.setText("Đổi mật khẩu");
         tvPassword.setText("••••••");
 
         btnAction.setOnClickListener(v -> {
+            // Mở ChangePasswordWallet Activity bằng Intent
             Intent intent = new Intent(this, ChangePasswordWallet.class);
             startActivity(intent);
         });
     }
 
     private void setupForNewWallet() {
-        rlPasswordContainer.setVisibility(View.GONE);
+        rlPasswordContainer.setVisibility(RelativeLayout.GONE);
         btnAction.setText("Tạo ví Magoze");
+
         btnAction.setOnClickListener(v -> {
+            // Mở CreateWallet Activity bằng Intent
             Intent intent = new Intent(this, CreateWallet.class);
             startActivity(intent);
         });

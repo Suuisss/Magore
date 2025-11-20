@@ -1,6 +1,5 @@
 package com.example.magoze_app.ui.wallet;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.widget.Button;
@@ -10,7 +9,6 @@ import android.widget.Toast;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.example.magoze_app.MainActivity; // Import MainActivity
 import com.example.magoze_app.R;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.firebase.auth.FirebaseAuth;
@@ -39,27 +37,15 @@ public class CreateWallet extends AppCompatActivity {
         db = FirebaseFirestore.getInstance();
         mAuth = FirebaseAuth.getInstance();
 
-        initViews();
-        setupListeners();
-    }
-
-    private void initViews() {
         etWalletPassword = findViewById(R.id.et_wallet_password);
         etConfirmWalletPassword = findViewById(R.id.et_confirm_wallet_password);
         btnCreateWallet = findViewById(R.id.btn_create_wallet);
         btnBack = findViewById(R.id.btn_back_create_wallet);
-    }
 
-    private void setupListeners() {
-        // SỬA ĐỔI: Chuyển thẳng về trang chính (nơi chứa AccountUser)
-        btnBack.setOnClickListener(v -> {
-            Intent intent = new Intent(CreateWallet.this, MainActivity.class);
-            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-            // Bạn có thể thêm extra để MainActivity biết cần chọn tab AccountUser
-            // intent.putExtra("NAVIGATE_TO", "PROFILE"); 
-            startActivity(intent);
-            finish();
-        });
+        // Back button
+        btnBack.setOnClickListener(v -> finish());
+
+        // Create wallet button
         btnCreateWallet.setOnClickListener(v -> createWallet());
     }
 
@@ -72,7 +58,6 @@ public class CreateWallet extends AppCompatActivity {
             return;
         }
 
-        // Kiểm tra mật khẩu phải là 6 chữ số
         if (!password.matches("\\d{6}")) {
             Toast.makeText(this, "Mật khẩu phải là 6 chữ số.", Toast.LENGTH_SHORT).show();
             return;
@@ -89,27 +74,21 @@ public class CreateWallet extends AppCompatActivity {
             return;
         }
 
-        // Mã hóa mật khẩu bằng jBCrypt
+        // Mã hóa mật khẩu
         String hashedPassword = BCrypt.hashpw(password, BCrypt.gensalt());
 
-        // Tạo dữ liệu ví
         Map<String, Object> walletData = new HashMap<>();
         walletData.put("walletBalance", 0);
         walletData.put("walletPassword", hashedPassword);
 
-        // Lưu vào Firestore
         db.collection("users").document(currentUser.getUid())
                 .update(walletData)
                 .addOnSuccessListener(aVoid -> {
-                    Toast.makeText(CreateWallet.this, "Tạo ví thành công!", Toast.LENGTH_SHORT).show();
-                    // Chuyển đến màn hình PasswordWallet
-                    Intent intent = new Intent(CreateWallet.this, PasswordWallet.class);
-                    intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
-                    startActivity(intent);
-                    finish();
+                    Toast.makeText(this, "Tạo ví thành công!", Toast.LENGTH_SHORT).show();
+                    finish(); // Đóng Activity sau khi tạo ví thành công
                 })
                 .addOnFailureListener(e -> {
-                    Toast.makeText(CreateWallet.this, "Lỗi: Không thể tạo ví.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, "Lỗi: Không thể tạo ví.", Toast.LENGTH_SHORT).show();
                 });
     }
 }

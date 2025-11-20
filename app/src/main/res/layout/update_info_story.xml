@@ -2,13 +2,12 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/layout_update_info_story"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
-    android:id="@+id/layout_update_info_story">
+    android:background="@color/white">
 
-    <!-- Thanh tiêu đề -->
+    <!-- Header -->
     <RelativeLayout
         android:id="@+id/header_update_info_story"
         android:layout_width="match_parent"
@@ -21,7 +20,7 @@
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:src="@drawable/ic_back"
-            app:tint="#9E2A2A"
+            android:tint="#9E2A2A"
             android:layout_alignParentStart="true"
             android:layout_centerVertical="true"/>
 
@@ -36,7 +35,7 @@
             android:layout_centerInParent="true"/>
     </RelativeLayout>
 
-    <!-- Nội dung -->
+    <!-- Scroll Content -->
     <ScrollView
         android:id="@+id/scroll_content_update_info_story"
         android:layout_width="match_parent"
@@ -53,7 +52,6 @@
 
             <!-- Ảnh bìa -->
             <TextView
-                android:id="@+id/tv_label_cover_update_info_story"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Ảnh bìa"
@@ -63,8 +61,11 @@
             <ImageView
                 android:id="@+id/img_cover_update_info_story"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:src="@drawable/ic_launcher_background"/>
+                android:layout_height="200dp"
+                android:scaleType="centerCrop"
+                android:adjustViewBounds="true"
+                android:src="@drawable/ic_launcher_background"
+                android:layout_marginTop="8dp"/>
 
             <Button
                 android:id="@+id/btn_upload_update_info_story"
@@ -73,18 +74,19 @@
                 android:text="Tải lên"
                 android:textColor="@color/white"
                 android:backgroundTint="#d40006"
-                android:layout_marginStart="8dp"
-                android:layout_gravity="center"
-                android:layout_marginTop="10dp"/>
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="10dp"
+                android:paddingVertical="8dp"
+                android:paddingHorizontal="16dp"/>
 
             <!-- Tên truyện -->
             <TextView
-                android:id="@+id/tv_label_name_update_info_story"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Tên truyện"
                 android:textStyle="bold"
-                android:textColor="#000"/>
+                android:textColor="#000"
+                android:layout_marginTop="16dp"/>
 
             <EditText
                 android:id="@+id/edt_ten_truyen_update_info_story"
@@ -92,17 +94,16 @@
                 android:layout_height="wrap_content"
                 android:hint="Nhập tên của truyện"
                 android:background="@drawable/bg_edt_tv"
-                android:padding="12dp"
-                android:layout_marginBottom="16dp"/>
+                android:padding="12dp"/>
 
             <!-- Tác giả -->
             <TextView
-                android:id="@+id/tv_label_author_update_info_story"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Tác giả"
                 android:textStyle="bold"
-                android:textColor="#000"/>
+                android:textColor="#000"
+                android:layout_marginTop="16dp"/>
 
             <EditText
                 android:id="@+id/edt_tac_gia_update_info_story"
@@ -110,17 +111,16 @@
                 android:layout_height="wrap_content"
                 android:hint="Nhập tên tác giả"
                 android:background="@drawable/bg_edt_tv"
-                android:padding="12dp"
-                android:layout_marginBottom="16dp"/>
+                android:padding="12dp"/>
 
             <!-- Thể loại -->
             <TextView
-                android:id="@+id/tv_label_genre_update_info_story"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Thể loại"
                 android:textStyle="bold"
-                android:textColor="#000"/>
+                android:textColor="#000"
+                android:layout_marginTop="16dp"/>
 
             <EditText
                 android:id="@+id/edt_the_loai_update_info_story"
@@ -130,18 +130,16 @@
                 android:background="@drawable/bg_edt_tv"
                 android:padding="12dp"
                 android:focusable="false"
-                android:clickable="true"
-                android:layout_marginBottom="16dp"
-                android:drawableEnd="@drawable/bg_edt_tv"/>
+                android:clickable="true"/>
 
             <!-- Giới thiệu -->
             <TextView
-                android:id="@+id/tv_label_description_update_info_story"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Giới thiệu"
                 android:textStyle="bold"
-                android:textColor="#000"/>
+                android:textColor="#000"
+                android:layout_marginTop="16dp"/>
 
             <EditText
                 android:id="@+id/edt_gioi_thieu_update_info_story"
@@ -151,24 +149,21 @@
                 android:background="@drawable/bg_edt_tv"
                 android:minLines="3"
                 android:gravity="top"
-                android:padding="12dp"
-                android:layout_marginBottom="16dp"/>
+                android:padding="12dp"/>
 
             <!-- Giá bán -->
             <TextView
-                android:id="@+id/tv_label_price_update_info_story"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Giá bán"
                 android:textStyle="bold"
-                android:textColor="#000"/>
+                android:textColor="#000"
+                android:layout_marginTop="16dp"/>
 
             <LinearLayout
-                android:id="@+id/layout_price_update_info_story"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_marginBottom="16dp">
+                android:orientation="horizontal">
 
                 <EditText
                     android:id="@+id/edt_gia_ban_update_info_story"
@@ -181,23 +176,22 @@
                     android:padding="12dp"/>
 
                 <TextView
-                    android:id="@+id/tv_currency_update_info_story"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="VND"
                     android:textColor="#000"
-                    android:layout_marginStart="8dp"
-                    android:layout_gravity="center_vertical"/>
+                    android:layout_gravity="center_vertical"
+                    android:layout_marginStart="8dp"/>
             </LinearLayout>
 
-            <!-- Số lượng phát hành -->
+            <!-- Số lượng -->
             <TextView
-                android:id="@+id/tv_label_quantity_update_info_story"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Số lượng phát hành"
                 android:textStyle="bold"
-                android:textColor="#000"/>
+                android:textColor="#000"
+                android:layout_marginTop="16dp"/>
 
             <EditText
                 android:id="@+id/edt_so_luong_update_info_story"
@@ -206,30 +200,29 @@
                 android:hint="Nhập số lượng phát hành"
                 android:inputType="number"
                 android:background="@drawable/bg_edt_tv"
-                android:padding="12dp"
-                android:layout_marginBottom="16dp"/>
+                android:padding="12dp"/>
 
             <!-- Ngày phát hành -->
             <TextView
-                android:id="@+id/tv_label_release_date_update_info_story"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Ngày phát hành"
                 android:textStyle="bold"
-                android:textColor="#000"/>
+                android:textColor="#000"
+                android:layout_marginTop="16dp"/>
 
             <EditText
                 android:id="@+id/edt_ngay_phat_hanh_update_info_story"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Nhập ngày phát hành"
+                android:hint="Chọn ngày phát hành"
                 android:background="@drawable/bg_edt_tv"
                 android:padding="12dp"
-                android:drawableEnd="@drawable/ic_calender"
                 android:focusable="false"
-                android:layout_marginBottom="24dp"/>
+                android:clickable="true"
+                android:drawableEnd="@drawable/ic_calender"/>
 
-            <!-- Nút Đăng tải -->
+            <!-- Nút Lưu -->
             <Button
                 android:id="@+id/btn_dang_tai_update_info_story"
                 android:layout_width="match_parent"
@@ -238,6 +231,7 @@
                 android:textAllCaps="false"
                 android:textColor="@color/white"
                 android:backgroundTint="#d40006"
+                android:layout_marginTop="24dp"
                 android:paddingVertical="10dp"
                 android:textSize="16sp"/>
         </LinearLayout>

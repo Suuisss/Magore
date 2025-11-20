@@ -5,7 +5,6 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.MediaStore;
-import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -13,7 +12,6 @@ import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.magoze_app.R;
@@ -28,6 +26,8 @@ import java.util.Map;
 import java.util.UUID;
 
 public class PostChapterPhysical extends AppCompatActivity {
+
+    public static final String EXTRA_STORY_ID = "STORY_ID";
 
     // Views
     private EditText edtChapterTitle, edtPrice, edtStock;
@@ -47,30 +47,15 @@ public class PostChapterPhysical extends AppCompatActivity {
                 if (result.getResultCode() == Activity.RESULT_OK && result.getData() != null && result.getData().getData() != null) {
                     imageUri = result.getData().getData();
                     imgChapterCover.setImageURI(imageUri);
-                    imgChapterCover.setVisibility(View.VISIBLE); // Hiển thị ảnh sau khi chọn
+                    imgChapterCover.setVisibility(android.view.View.VISIBLE);
                 }
             });
 
     @Override
-    protected void onCreate(@Nullable Bundle savedInstanceState) {
+    protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.post_chapter_physical);
 
-        storyId = getIntent().getStringExtra("STORY_ID");
-        if (storyId == null) {
-            Toast.makeText(this, "Lỗi: Không có ID truyện", Toast.LENGTH_SHORT).show();
-            finish();
-            return;
-        }
-
-        initViews();
-        db = FirebaseFirestore.getInstance();
-        storage = FirebaseStorage.getInstance();
-
-        setupListeners();
-    }
-
-    private void initViews() {
         edtChapterTitle = findViewById(R.id.edt_chapter_title_post_chapter_physical);
         edtPrice = findViewById(R.id.edt_price_post_chapter_physical);
         edtStock = findViewById(R.id.edt_stock_post_chapter_physical);
@@ -78,10 +63,18 @@ public class PostChapterPhysical extends AppCompatActivity {
         btnChooseImage = findViewById(R.id.btn_choose_image_post_chapter_physical);
         btnUpload = findViewById(R.id.btn_upload_chapter_post_chapter_physical);
         btnBack = findViewById(R.id.btn_back_post_chapter_physical);
-    }
 
-    private void setupListeners() {
-        btnBack.setOnClickListener(v -> finish()); // Yêu cầu 1: Nhấn quay lại thì về PhysicalVersion
+        storyId = getIntent().getStringExtra(EXTRA_STORY_ID);
+        if (storyId == null) {
+            Toast.makeText(this, "Lỗi: Không có ID truyện", Toast.LENGTH_SHORT).show();
+            finish();
+            return;
+        }
+
+        db = FirebaseFirestore.getInstance();
+        storage = FirebaseStorage.getInstance();
+
+        btnBack.setOnClickListener(v -> finish());
         btnChooseImage.setOnClickListener(v -> openImagePicker());
         btnUpload.setOnClickListener(v -> uploadVolume());
     }
@@ -104,11 +97,12 @@ public class PostChapterPhysical extends AppCompatActivity {
         btnUpload.setEnabled(false);
         Toast.makeText(this, "Đang tải lên...", Toast.LENGTH_LONG).show();
 
-        // Yêu cầu 2: Tải lên 1 ảnh
-        StorageReference storageRef = storage.getReference().child("stories").child(storyId).child("physicalChapters").child(UUID.randomUUID().toString());
+        StorageReference storageRef = storage.getReference()
+                .child("stories").child(storyId)
+                .child("physicalChapters").child(UUID.randomUUID().toString());
+
         storageRef.putFile(imageUri)
                 .addOnSuccessListener(taskSnapshot -> storageRef.getDownloadUrl().addOnSuccessListener(uri -> {
-                    // Sau khi có URL, lưu thông tin vào Firestore
                     saveVolumeToFirestore(chapterTitle, priceStr, stockStr, uri.toString());
                 }))
                 .addOnFailureListener(e -> {
@@ -133,7 +127,7 @@ public class PostChapterPhysical extends AppCompatActivity {
 
             chaptersRef.add(chapterData).addOnSuccessListener(documentReference -> {
                 Toast.makeText(this, "Đăng tập mới thành công!", Toast.LENGTH_SHORT).show();
-                finish(); // Yêu cầu 3: Lưu xong thì quay về PhysicalVersion
+                finish();
             }).addOnFailureListener(e -> {
                 Toast.makeText(this, "Lỗi lưu thông tin: " + e.getMessage(), Toast.LENGTH_SHORT).show();
                 btnUpload.setEnabled(true);

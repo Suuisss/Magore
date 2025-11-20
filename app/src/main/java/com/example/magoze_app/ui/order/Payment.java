@@ -15,8 +15,6 @@ import com.example.magoze_app.R;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
-
-// SỬA ĐỔI: Chuyển từ Fragment sang AppCompatActivity
 public class Payment extends AppCompatActivity {
 
     public static final String EXTRA_SELECTED_METHOD = "SELECTED_METHOD";

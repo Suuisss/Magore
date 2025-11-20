@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@android:color/white"
-    tools:context=".ui.admin.DiscountCodeScreenActivity">
+    tools:context=".ui.admin.code.DiscountCodeScreen">
 
     <!-- Thanh tiêu đề -->
     <com.google.android.material.appbar.AppBarLayout
@@ -53,6 +53,7 @@
                 style="@style/FormLabel"
                 android:text="Tên mã giảm giá" />
             <EditText
+                android:id="@+id/edt_ten_ma"
                 style="@style/FormInput"
                 android:hint="Nhập tên mã giảm giá" />
 
@@ -61,6 +62,7 @@
                 style="@style/FormLabel"
                 android:text="Loại giảm giá" />
             <EditText
+                android:id="@+id/edt_loai_giam"
                 style="@style/FormInput"
                 android:hint="Nhập loại giảm giá" />
 
@@ -80,7 +82,9 @@
                         style="@style/FormLabel"
                         android:text="Giá trị giảm" />
                     <EditText
+                        android:id="@+id/edt_gia_tri"
                         style="@style/FormInput"
+                        android:inputType="numberDecimal"
                         android:hint="Nhập giá trị %"
                         tools:ignore="HardcodedText" />
                 </LinearLayout>
@@ -95,6 +99,7 @@
                         style="@style/FormLabel"
                         android:text="Số lượng mã" />
                     <EditText
+                        android:id="@+id/edt_so_luong"
                         style="@style/FormInput"
                         android:inputType="number"
                         android:hint="Nhập số lượng" />
@@ -106,6 +111,7 @@
                 style="@style/FormLabel"
                 android:text="Điều kiện áp dụng" />
             <EditText
+                android:id="@+id/edt_dieu_kien"
                 style="@style/FormInput"
                 android:hint="Nhập điều kiện áp dụng" />
 
@@ -125,8 +131,10 @@
                         style="@style/FormLabel"
                         android:text="Ngày bắt đầu" />
                     <EditText
+                        android:id="@+id/edt_ngay_bat_dau"
                         style="@style/FormInputWithIcon"
                         android:hint="dd/mm/yyyy"
+                        android:focusable="false"
                         android:drawableEnd="@drawable/ic_date"
                         android:drawablePadding="8dp" />
                 </LinearLayout>
@@ -141,8 +149,10 @@
                         style="@style/FormLabel"
                         android:text="Ngày kết thúc" />
                     <EditText
+                        android:id="@+id/edt_ngay_ket_thuc"
                         style="@style/FormInputWithIcon"
                         android:hint="dd/mm/yyyy"
+                        android:focusable="false"
                         android:drawableEnd="@drawable/ic_date"
                         android:drawablePadding="8dp" />
                 </LinearLayout>
@@ -205,5 +215,4 @@
             app:backgroundTint="#d40006"
             app:cornerRadius="8dp" />
     </LinearLayout>
-
 </androidx.constraintlayout.widget.ConstraintLayout>
