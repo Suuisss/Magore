@@ -1,72 +1,34 @@
 package com.example.magoze_app.model;
 
-public class CartItem {
+import java.io.Serializable;
 
-    private String id;
+public class CartItem implements Serializable {
+    private String storyId;
+    private String volumeId;
     private String name;
+    private String coverUrl;
     private double price;
-    private String imageUrl;
     private int quantity;
-    private boolean selected;
+    private boolean isSelected = true;
 
+    // Sửa ở đây: Thêm hàm khởi tạo rỗng mà Firestore yêu cầu
     public CartItem() {}
 
-    public CartItem(String id, String name, double price, String imageUrl,
-                    int quantity, boolean selected) {
-        this.id = id;
-        this.name = name;
-        this.price = price;
-        this.imageUrl = imageUrl;
-        this.quantity = quantity;
-        this.selected = selected;
-    }
+    // Getters
+    public String getStoryId() { return storyId; }
+    public String getVolumeId() { return volumeId; }
+    public String getName() { return name; }
+    public String getCoverUrl() { return coverUrl; }
+    public double getPrice() { return price; }
+    public int getQuantity() { return quantity; }
+    public boolean isSelected() { return isSelected; }
 
-    // Getter & Setter
-    public String getId() {
-        return id;
-    }
-
-    public void setId(String id) {
-        this.id = id;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
-    }
-
-    public double getPrice() {
-        return price;
-    }
-
-    public void setPrice(double price) {
-        this.price = price;
-    }
-
-    public String getImageUrl() {
-        return imageUrl;
-    }
-
-    public void setImageUrl(String imageUrl) {
-        this.imageUrl = imageUrl;
-    }
-
-    public int getQuantity() {
-        return quantity;
-    }
-
-    public void setQuantity(int quantity) {
-        this.quantity = quantity;
-    }
-
-    public boolean isSelected() {
-        return selected;
-    }
-
-    public void setSelected(boolean selected) {
-        this.selected = selected;
-    }
+    // Setters
+    public void setStoryId(String storyId) { this.storyId = storyId; }
+    public void setVolumeId(String volumeId) { this.volumeId = volumeId; }
+    public void setName(String name) { this.name = name; }
+    public void setCoverUrl(String coverUrl) { this.coverUrl = coverUrl; }
+    public void setPrice(double price) { this.price = price; }
+    public void setQuantity(int quantity) { this.quantity = quantity; }
+    public void setSelected(boolean selected) { isSelected = selected; }
 }

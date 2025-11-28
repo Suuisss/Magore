@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <!-- Header -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp">
+
+            <ImageView
+                android:id="@+id/btn_back_update_chapter_physical"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_back"
+                app:tint="#9E2A2A"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Cập nhật thông tin tập"
+                android:textStyle="bold"
+                android:textSize="20sp"
+                android:textColor="#000"
+                android:layout_centerInParent="true" />
+        </RelativeLayout>
+        
+        <!-- Ảnh bìa tập -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Ảnh bìa tập" 
+            android:textStyle="bold"/>
+        <ImageView
+            android:id="@+id/iv_cover_update_chapter_physical"
+            android:layout_width="150dp"
+            android:layout_height="220dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="8dp"
+            android:scaleType="centerCrop"
+            android:background="#F0F0F0"
+            android:src="@drawable/ic_launcher_background"/>
+
+        <!-- Số thứ tự tập -->
+        <EditText
+            android:id="@+id/edt_volume_number_update_chapter_physical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:hint="Số thứ tự tập (VD: 1)"
+            android:inputType="number"
+            android:background="@drawable/bg_edt_tv"
+            android:padding="12dp"/>
+
+        <!-- Tên tập -->
+        <EditText
+            android:id="@+id/edt_volume_title_update_chapter_physical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="Tên tập (VD: Tập 1 - Bản giới hạn)"
+            android:background="@drawable/bg_edt_tv"
+            android:padding="12dp"/>
+
+        <!-- Giá tiền -->
+        <EditText
+            android:id="@+id/edt_volume_price_update_chapter_physical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="Giá bán (VNĐ)"
+            android:inputType="number"
+            android:background="@drawable/bg_edt_tv"
+            android:padding="12dp"/>
+
+        <!-- Tồn kho -->
+        <EditText
+            android:id="@+id/edt_volume_stock_update_chapter_physical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:hint="Số lượng tồn kho"
+            android:inputType="number"
+            android:background="@drawable/bg_edt_tv"
+            android:padding="12dp"/>
+
+        <!-- Nút đăng -->
+        <Button
+            android:id="@+id/btn_update_volume_update_chapter_physical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Lưu thay đổi"
+            android:textColor="@android:color/white"
+            android:backgroundTint="#d40006"
+            android:layout_marginTop="24dp"/>
+            
+    </LinearLayout>
+</ScrollView>

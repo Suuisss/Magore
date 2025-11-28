@@ -20,62 +20,40 @@ import java.util.Locale;
 
 public class TransactionAdapter extends ArrayAdapter<Transaction> {
 
-    private final SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault());
-
-    public TransactionAdapter(@NonNull Context context, @NonNull List<Transaction> transactions) {
-        super(context, 0, transactions);
+    public TransactionAdapter(@NonNull Context context, @NonNull List<Transaction> objects) {
+        super(context, 0, objects);
     }
 
     @NonNull
     @Override
     public View getView(int position, @Nullable View convertView, @NonNull ViewGroup parent) {
-        ViewHolder holder;
         if (convertView == null) {
             convertView = LayoutInflater.from(getContext()).inflate(R.layout.item_transaction, parent, false);
-            holder = new ViewHolder(convertView);
-            convertView.setTag(holder);
-        } else {
-            holder = (ViewHolder) convertView.getTag();
         }
 
         Transaction transaction = getItem(position);
+
+        TextView tvType = convertView.findViewById(R.id.tv_transaction_type);
+        TextView tvDetail = convertView.findViewById(R.id.tv_transaction_detail);
+        TextView tvTimestamp = convertView.findViewById(R.id.tv_transaction_timestamp);
+        TextView tvAmount = convertView.findViewById(R.id.tv_transaction_amount);
+
         if (transaction != null) {
-            holder.bind(transaction);
+            tvType.setText(transaction.getType());
+            tvDetail.setText(transaction.getDetail());
+
+            SimpleDateFormat sdf = new SimpleDateFormat("HH:mm dd/MM/yyyy", Locale.getDefault());
+            tvTimestamp.setText(sdf.format(transaction.getTimestamp()));
+
+            if (transaction.getAmount() >= 0) {
+                tvAmount.setText(String.format(Locale.GERMANY, "+%,.0fđ", transaction.getAmount()));
+                tvAmount.setTextColor(Color.GREEN);
+            } else {
+                tvAmount.setText(String.format(Locale.GERMANY, "%,.0fđ", transaction.getAmount()));
+                tvAmount.setTextColor(Color.RED);
+            }
         }
 
         return convertView;
-    }
-
-    private class ViewHolder {
-        TextView tvDescription;
-        TextView tvDate;
-        TextView tvAmount;
-
-        ViewHolder(View view) {
-            tvDescription = view.findViewById(R.id.tv_transaction_description);
-            tvDate = view.findViewById(R.id.tv_transaction_date);
-            tvAmount = view.findViewById(R.id.tv_transaction_amount);
-        }
-
-        void bind(Transaction transaction) {
-            tvDescription.setText(transaction.getDescription());
-
-            if (transaction.getTimestamp() != null) {
-                tvDate.setText(sdf.format(transaction.getTimestamp().toDate()));
-            } else {
-                tvDate.setText("-");
-            }
-
-            double amount = transaction.getAmount();
-            String formattedAmount = String.format(Locale.GERMANY, "%,.0fđ", Math.abs(amount));
-
-            if (amount >= 0) {
-                tvAmount.setText("+" + formattedAmount);
-                tvAmount.setTextColor(Color.parseColor("#4CAF50")); // xanh
-            } else {
-                tvAmount.setText("-" + formattedAmount);
-                tvAmount.setTextColor(Color.parseColor("#F44336")); // đỏ
-            }
-        }
     }
 }

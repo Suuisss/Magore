@@ -125,6 +125,19 @@
         android:background="@drawable/bg_edt_tv"
         android:padding="12dp"
         android:textColor="#000000" />
+        
+    <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:hint="Nhập mật khẩu để xác nhận">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/et_password_confirm_deposit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="textPassword"/>
+    </com.google.android.material.textfield.TextInputLayout>
 
     <!-- Nút xác nhận -->
     <Button

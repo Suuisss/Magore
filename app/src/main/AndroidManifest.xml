@@ -6,13 +6,16 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+
+
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
-        android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="Magore"
         android:supportsRtl="true"
         android:theme="@style/Theme.Magoze_App">
 
@@ -32,13 +35,22 @@
         <activity android:name=".ui.auth.ForgotPassword" />
 
         <!-- Admin -->
-        <activity android:name=".ui.admin.manage.AccountAdmin" />
         <activity android:name=".ui.admin.manage.AdminAccountManage" />
         <activity android:name=".ui.admin.manage.AdminAccountMangaManage" />
-        <activity android:name=".ui.admin.manage.AdminAccountMangaManageList" />
+        <activity android:name=".ui.admin.story.AdminAccountMangaManageList" />
+        <activity android:name=".ui.admin.manage.UserManagement" />
+        <activity android:name=".ui.admin.manage.UserManagementList" />
+        <activity android:name=".ui.admin.manage.ListLockAccounts" />
+        <activity android:name=".ui.admin.manage.FormUserEdit" />
+        <activity android:name=".ui.admin.banner.BannerManage" />
+        <activity android:name=".ui.admin.order.OrderManage" />
+        
         <activity android:name=".ui.admin.story.PostNewStory" />
-        <activity android:name=".ui.admin.story.ChooseGenre" />
         <activity android:name=".ui.admin.report.Ana_report" />
+        <activity android:name=".ui.admin.story.UpdateInfoStory" />
+        <activity android:name=".ui.admin.story.EditStory" />
+
+        <activity android:name=".ui.admin.notification.NotificationActivity" />
         
         <!-- Admin Report Details -->
         <activity android:name=".ui.admin.report.AnaReportTotalDetail" />
@@ -47,15 +59,36 @@
         <activity android:name=".ui.admin.report.AnaReportSell" />
         <activity android:name=".ui.admin.report.AnaReportCmt" />
 
-        <!-- Home & User -->
+        <!-- Home & User & Story -->
+        <activity android:name=".ui.cart.Cart" />
         <activity android:name=".ui.home.Home" />
         <activity android:name=".ui.home.HomeSearch" />
+        <activity android:name=".ui.home.HomeListMangaActivity" />
+        
         <activity android:name=".ui.account.AccountUser" />
         <activity android:name=".ui.account.InfoUser" />
+        
         <activity android:name=".ui.library.PersonalLibrary" />
         <activity android:name=".ui.order.Order" />
         <activity android:name=".ui.order.OrderStatus" />
+        <activity android:name=".ui.order.Payment" />
+        
         <activity android:name=".ui.wallet.Wallet" />
+        <activity android:name=".ui.wallet.Deposit" />
+        <activity android:name=".ui.wallet.InfoDeposit" />
+        <activity android:name=".ui.wallet.HistoryWallet" />
+        
+        <activity android:name=".ui.story_detail.StoryDetail" />
+        <activity android:name=".ui.story_detail.CommentList" />
+        <activity android:name=".ui.story_detail.WriteComment" />
+        <activity android:name=".ui.story_detail.ChapterDetail" />
+        <activity android:name=".ui.story_detail.ChapterSetting" />
+        <activity android:name=".ui.admin.story.ChapterManageDetail" />
+        <activity android:name=".ui.admin.story.PostChapterDigital" />
+        <activity android:name=".ui.admin.story.PostChapterPhysical" />
+        <activity android:name=".ui.admin.story.ListChapterDigital" />
+        <activity android:name=".ui.admin.story.ListChapterPhysical" />
+        <activity android:name=".ui.admin.story.UpdateChapterPhysical" />
 
     </application>
 

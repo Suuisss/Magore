@@ -3,7 +3,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
     
     <ScrollView
         android:layout_width="match_parent"
@@ -14,9 +15,11 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:gravity="center">
+            
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:paddingTop="20dp">
                 <ImageView
                     android:id="@+id/iv_back"
                     android:paddingLeft="20dp"
@@ -32,6 +35,7 @@
                     android:textSize="25sp"
                     android:gravity="center"/>
             </LinearLayout>
+            
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -49,115 +53,43 @@
                     <TextView
                         android:id="@+id/tv_total_ana_report_detail"
                         android:text="0"
-                        android:textSize="50dp"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"/>
-                    <TextView
-                        android:textSize="50dp"
-                        android:text=" VND"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"/>
-                </LinearLayout>
-
-            </LinearLayout>
-
-            <!-- Biểu đồ-->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-                <!-- Theo ngày-->
-                <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-                    xmlns:tools="http://schemas.android.com/tools"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:orientation="vertical"
-                    android:padding="16dp"
-                    android:visibility="visible">
-                    <!-- tools:context=".MainActivity"-->
-                    <TextView
-                        android:text="Biểu đồ tăng trưởng"
-                        android:textSize="20sp"
+                        android:textSize="30dp"
                         android:textStyle="bold"
-                        android:layout_gravity="center"
-                        android:padding="8dp"
+                        android:textColor="#4CAF50"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"/>
-                    <com.github.mikephil.charting.charts.LineChart
-                        android:id="@+id/lineChart_day"
-                        android:layout_width="match_parent"
-                        android:layout_height="350dp" />
-                </LinearLayout>
-                <!-- Theo tháng-->
-                <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-                    xmlns:tools="http://schemas.android.com/tools"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:orientation="vertical"
-                    android:padding="16dp"
-                    android:visibility="gone">
-                    <!-- tools:context=".MainActivity"-->
-                    <TextView
-                        android:text="Biểu đồ tăng trưởng"
-                        android:textSize="20sp"
-                        android:textStyle="bold"
-                        android:layout_gravity="center"
-                        android:padding="8dp"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"/>
-                    <com.github.mikephil.charting.charts.LineChart
-                        android:id="@+id/lineChart_month"
-                        android:layout_width="match_parent"
-                        android:layout_height="350dp" />
-                </LinearLayout>
-                <!-- Theo năm-->
-                <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-                    xmlns:tools="http://schemas.android.com/tools"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:orientation="vertical"
-                    android:padding="16dp"
-                    android:visibility="gone">
-                    <!-- tools:context=".MainActivity"-->
-                    <TextView
-                        android:text="Biểu đồ tăng trưởng"
-                        android:textSize="20sp"
-                        android:textStyle="bold"
-                        android:layout_gravity="center"
-                        android:padding="8dp"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"/>
-                    <com.github.mikephil.charting.charts.LineChart
-                        android:id="@+id/lineChart_year"
-                        android:layout_width="match_parent"
-                        android:layout_height="350dp" />
                 </LinearLayout>
             </LinearLayout>
 
+            <!-- Các nút lọc thời gian -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_gravity="bottom"
+                android:gravity="center"
                 android:orientation="horizontal"
-                android:padding="20dp">
+                android:padding="10dp">
 
                 <Button
                     android:id="@+id/btn_history_personal_library"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:backgroundTint="#ffa9ab"
+                    android:layout_marginEnd="5dp"
+                    android:backgroundTint="#F6F6F6"
+                    android:textColor="#000"
                     android:text="Ngày"
-                    android:textSize="15sp" />
+                    android:textSize="14sp" />
 
                 <Button
                     android:id="@+id/btn_bought_personal_library"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:backgroundTint="#F6F6F6"
+                    android:layout_marginEnd="5dp"
+                    android:backgroundTint="#ffa9ab"
                     android:text="Tháng"
-                    android:textColor="#000"
-                    android:textSize="15sp" />
+                    android:textColor="#fff"
+                    android:textSize="14sp" />
 
                 <Button
                     android:id="@+id/btn_collection_personal_library"
@@ -165,24 +97,46 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:backgroundTint="#F6F6F6"
-                    android:text="Năm"
                     android:textColor="#000"
-                    android:textSize="15sp" />
+                    android:text="Năm"
+                    android:textSize="14sp" />
             </LinearLayout>
             
+            <!-- Biểu đồ ẩn (Giữ lại ID để tránh lỗi code) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+                <com.github.mikephil.charting.charts.LineChart
+                    android:id="@+id/lineChart_day"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp" />
+                <com.github.mikephil.charting.charts.LineChart
+                    android:id="@+id/lineChart_month"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp" />
+                <com.github.mikephil.charting.charts.LineChart
+                    android:id="@+id/lineChart_year"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp" />
+            </LinearLayout>
+
             <!-- Danh sách tăng trưởng -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Chi tiết tăng trưởng"
+                android:text="Top truyện bán chạy"
                 android:textSize="20sp"
                 android:padding="16dp"
                 android:textStyle="bold"/>
                 
+            <!-- ListView cần height cụ thể hoặc tính toán trong ScrollView -->
             <ListView
                 android:id="@+id/lv_growth_list"
                 android:layout_width="match_parent"
                 android:layout_height="400dp"
+                android:nestedScrollingEnabled="true"
                 android:padding="16dp" />
 
         </LinearLayout>

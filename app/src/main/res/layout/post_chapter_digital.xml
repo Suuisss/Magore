@@ -50,6 +50,34 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:padding="16dp">
+                
+                <!-- Ảnh bìa chương -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Ảnh bìa chương (tùy chọn)" 
+                    android:textStyle="bold"/>
+                <ImageView
+                    android:id="@+id/iv_cover_post_chapter_digital"
+                    android:layout_width="150dp"
+                    android:layout_height="220dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginBottom="16dp"
+                    android:scaleType="centerCrop"
+                    android:background="#F0F0F0"
+                    android:src="@drawable/ic_launcher_background"/>
+
+                <!-- Số thứ tự chương -->
+                <EditText
+                    android:id="@+id/edt_chapter_number_post_chapter_digital"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Số thứ tự chương (VD: 1, 2...)"
+                    android:inputType="numberDecimal"
+                    android:background="@drawable/bg_edt_tv"
+                    android:padding="12dp"
+                    android:layout_marginBottom="12dp"/>
 
                 <!-- Tên chương -->
                 <EditText
@@ -60,12 +88,23 @@
                     android:background="@drawable/bg_edt_tv"
                     android:padding="12dp" />
 
+                <!-- Giá tiền -->
+                <EditText
+                    android:id="@+id/edt_chapter_price_post_chapter_digital"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:hint="Giá xu (0 để miễn phí)"
+                    android:inputType="number"
+                    android:background="@drawable/bg_edt_tv"
+                    android:padding="12dp" />
+
                 <!-- Nút chọn nhiều ảnh -->
                 <Button
                     android:id="@+id/btn_choose_images_post_chapter_digital"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Chọn ảnh cho chương"
+                    android:text="Chọn ảnh nội dung chương"
                     android:textColor="@android:color/white"
                     android:backgroundTint="#d40006"
                     android:layout_marginTop="16dp" />

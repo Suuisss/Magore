@@ -16,7 +16,6 @@
         android:layout_width="80dp"
         android:layout_height="100dp"
         android:layout_marginStart="8dp"
-        android:src="@drawable/ic_launcher_background"
         android:scaleType="centerCrop" />
 
     <LinearLayout
@@ -30,14 +29,12 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:id="@+id/tv_ten_item_cart"
-            android:text="Tên truyện"
             android:textStyle="bold"
-            android:textSize="20sp" />
+            android:textSize="18sp" />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:id="@+id/tv_gia_item_cart"
-            android:text="0đ"
             android:textStyle="bold"
             android:textSize="15sp"
             android:layout_marginTop="4dp"/>
@@ -46,7 +43,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:layout_marginTop="4dp"
+            android.layout_marginTop="4dp"
             android:layout_gravity="end">
 
             <ImageButton
@@ -59,14 +56,12 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:id="@+id/tv_so_luong_item_cart"
-                android:text="1"
                 android:layout_marginHorizontal="8dp"
                 android:textSize="16sp"
                 android:layout_gravity="center_vertical" />
 
             <ImageButton
                 android:id="@+id/btn_cong"
-                android:text="+"
                 android:minWidth="30dp"
                 android:layout_width="30dp"
                 android:layout_height="36dp"

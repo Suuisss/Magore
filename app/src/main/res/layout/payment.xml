@@ -1,64 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
-    android:id="@+id/layout_payment">
+    android:orientation="vertical"
+    android:background="@color/white">
 
-    <!-- Thanh tiêu đề -->
-    <RelativeLayout
-        android:id="@+id/header_payment"
+    <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:padding="20dp"
-        android:gravity="center_vertical"
-        android:background="@color/white"
-        app:layout_constraintTop_toTopOf="parent">
+        android:background="@color/white">
 
-        <ImageView
-            android:id="@+id/btn_back_payment"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
-            android:src="@drawable/ic_back"
-            android:contentDescription="Quay lại"
-            android:layout_alignParentStart="true"
-            android:layout_centerVertical="true" />
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar_payment"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:navigationIcon="@drawable/ic_back">
 
-        <TextView
-            android:id="@+id/tv_title_payment"
-            android:layout_width="wrap_content"
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Chọn phương thức thanh toán"
+                android:textColor="@color/black"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+        </androidx.appcompat.widget.Toolbar>
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <RadioGroup
+        android:id="@+id/rg_payment_methods"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <RadioButton
+            android:id="@+id/rb_magoze_wallet"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Thanh toán"
-            android:textStyle="bold"
-            android:textSize="22sp"
-            android:textColor="#000000"
-            android:layout_centerInParent="true" />
-    </RelativeLayout>
+            android:text="Ví Magoze"
+            android:checked="true"/>
 
-    <!-- Thanh toán khi nhận hàng -->
-    <TextView
-        android:id="@+id/tv_receive_payment_payment"
+        <RadioButton
+            android:id="@+id/rb_cod"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Thanh toán khi nhận hàng (COD)" />
+
+    </RadioGroup>
+
+    <Button
+        android:id="@+id/btn_confirm_payment"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Thanh toán khi nhận hàng"
-        android:padding="16dp"
-        android:textStyle="bold"
-        android:textSize="18sp"
-        app:layout_constraintTop_toBottomOf="@id/header_payment"
-        app:layout_constraintStart_toStartOf="parent" />
+        android:layout_margin="16dp"
+        android:text="Xác nhận"
+        android:backgroundTint="#d40006"/>
 
-    <!-- Ví Mangore -->
-    <TextView
-        android:id="@+id/tv_wallet_payment_payment"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Ví Mangore"
-        android:textSize="18sp"
-        android:padding="16dp"
-        android:textStyle="bold"
-        app:layout_constraintTop_toBottomOf="@id/tv_receive_payment_payment"
-        app:layout_constraintStart_toStartOf="parent" />
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>

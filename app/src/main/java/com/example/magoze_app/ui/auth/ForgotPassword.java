@@ -10,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.magoze_app.R;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.FirebaseFirestore;
 
 public class ForgotPassword extends AppCompatActivity {
 
@@ -17,6 +18,7 @@ public class ForgotPassword extends AppCompatActivity {
     private Button btnSend;
     private TextView tvLogin;
     private FirebaseAuth firebaseAuth;
+    private FirebaseFirestore db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -24,6 +26,7 @@ public class ForgotPassword extends AppCompatActivity {
         setContentView(R.layout.forget_password);
 
         firebaseAuth = FirebaseAuth.getInstance();
+        db = FirebaseFirestore.getInstance();
 
         edtEmail = findViewById(R.id.edt_email_forget_password);
         btnSend = findViewById(R.id.btn_xac_nhan_gui_mail_forget_password);
@@ -31,7 +34,7 @@ public class ForgotPassword extends AppCompatActivity {
 
         btnSend.setOnClickListener(v -> sendResetEmail());
         tvLogin.setOnClickListener(v -> {
-            startActivity(new Intent(ForgotPassword.this, Login.class));
+            startActivity(new Intent(ForgotPassword.this, Register.class));
             finish();
         });
     }
@@ -43,13 +46,26 @@ public class ForgotPassword extends AppCompatActivity {
             return;
         }
 
-        firebaseAuth.sendPasswordResetEmail(email)
-                .addOnSuccessListener(aVoid -> {
-                    Toast.makeText(this, "Đã gửi email đặt lại mật khẩu!", Toast.LENGTH_LONG).show();
-                    finish();
+        // Bước 1: Kiểm tra xem tài khoản có tồn tại trong Firestore không
+        db.collection("users").document(email).get()
+                .addOnSuccessListener(documentSnapshot -> {
+                    if (documentSnapshot.exists()) {
+                        // Bước 2: Nếu tồn tại, gửi email reset
+                        firebaseAuth.sendPasswordResetEmail(email)
+                                .addOnSuccessListener(aVoid -> {
+                                    Toast.makeText(this, "Đã gửi email đặt lại mật khẩu!", Toast.LENGTH_LONG).show();
+                                    finish();
+                                })
+                                .addOnFailureListener(e ->
+                                        Toast.makeText(this, "Gửi thất bại: " + e.getMessage(), Toast.LENGTH_LONG).show()
+                                );
+                    } else {
+                        // Nếu không tồn tại, báo lỗi
+                        Toast.makeText(this, "Tài khoản không tồn tại.", Toast.LENGTH_SHORT).show();
+                    }
                 })
-                .addOnFailureListener(e ->
-                        Toast.makeText(this, "Gửi thất bại: " + e.getMessage(), Toast.LENGTH_LONG).show()
-                );
+                .addOnFailureListener(e -> {
+                    Toast.makeText(this, "Lỗi kiểm tra email: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                });
     }
 }

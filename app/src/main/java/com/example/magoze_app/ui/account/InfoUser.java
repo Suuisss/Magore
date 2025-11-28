@@ -1,57 +1,40 @@
 package com.example.magoze_app.ui.account;
 
-import android.app.Activity;
+import android.app.ProgressDialog;
 import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
-import android.provider.MediaStore;
+import android.text.InputType;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ImageView;
-import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.bumptech.glide.Glide;
 import com.example.magoze_app.R;
 import com.example.magoze_app.ui.auth.Login;
 import com.google.android.material.textfield.TextInputEditText;
+import com.google.firebase.auth.AuthCredential;
+import com.google.firebase.auth.EmailAuthProvider;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.storage.FirebaseStorage;
-import com.google.firebase.storage.StorageReference;
 
 import java.util.HashMap;
 import java.util.Map;
 
-import de.hdodenhof.circleimageview.CircleImageView;
-
 public class InfoUser extends AppCompatActivity {
 
-    private CircleImageView ivAvatar;
-    private TextInputEditText etFullname, etEmail, etPassword;
+    private TextInputEditText etFullname, etEmail, etPhone, etAddress;
     private Button btnSave;
     private ImageView btnBack;
 
     private FirebaseAuth mAuth;
     private FirebaseFirestore db;
-    private FirebaseStorage storage;
-
-    private Uri newImageUri;
-    private String existingImageUrl;
-
-    private final ActivityResultLauncher<Intent> imagePickerLauncher = registerForActivityResult(
-            new ActivityResultContracts.StartActivityForResult(),
-            result -> {
-                if (result.getResultCode() == Activity.RESULT_OK && result.getData() != null && result.getData().getData() != null) {
-                    newImageUri = result.getData().getData();
-                    Glide.with(this).load(newImageUri).into(ivAvatar);
-                }
-            });
+    private ProgressDialog progressDialog;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -67,100 +50,119 @@ public class InfoUser extends AppCompatActivity {
     private void initFirebase() {
         mAuth = FirebaseAuth.getInstance();
         db = FirebaseFirestore.getInstance();
-        storage = FirebaseStorage.getInstance();
     }
 
     private void initViews() {
-        ivAvatar = findViewById(R.id.iv_avatar_info_user);
         etFullname = findViewById(R.id.et_fullname_info_user);
         etEmail = findViewById(R.id.et_email_info_user);
-        etPassword = findViewById(R.id.et_password_info_user);
+        etPhone = findViewById(R.id.et_phone_info_user);
+        etAddress = findViewById(R.id.et_address_info_user);
         btnSave = findViewById(R.id.btn_save_info_user);
         btnBack = findViewById(R.id.btn_back_info_user);
 
         etEmail.setEnabled(false);
-        etPassword.setEnabled(false);
+        progressDialog = new ProgressDialog(this);
+        progressDialog.setMessage("Đang cập nhật...");
     }
 
     private void setupListeners() {
-        btnBack.setOnClickListener(v -> finish()); // Quay lại Activity trước
+        btnBack.setOnClickListener(v -> finish());
         btnSave.setOnClickListener(v -> saveChanges());
-
-        ivAvatar.setOnClickListener(v -> openImagePicker());
-    }
-
-    private void openImagePicker() {
-        Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
-        imagePickerLauncher.launch(intent);
     }
 
     private void loadUserData() {
         FirebaseUser currentUser = mAuth.getCurrentUser();
-        if (currentUser == null) {
+        if (currentUser == null || currentUser.getEmail() == null) {
             Toast.makeText(this, "Vui lòng đăng nhập", Toast.LENGTH_SHORT).show();
             startActivity(new Intent(this, Login.class));
             finish();
             return;
         }
 
-        DocumentReference userDocRef = db.collection("users").document(currentUser.getUid());
+        DocumentReference userDocRef = db.collection("users").document(currentUser.getEmail());
         userDocRef.get().addOnSuccessListener(doc -> {
             if (doc.exists()) {
                 etFullname.setText(doc.getString("fullName"));
                 etEmail.setText(currentUser.getEmail());
-                etPassword.setText("********");
-
-                existingImageUrl = doc.getString("avatarUrl");
-                if (existingImageUrl != null && !existingImageUrl.isEmpty()) {
-                    Glide.with(this).load(existingImageUrl).into(ivAvatar);
-                }
+                etPhone.setText(doc.getString("phone"));
+                etAddress.setText(doc.getString("address"));
             }
         });
     }
 
     private void saveChanges() {
-        if (newImageUri != null) {
-            uploadImageAndSaveChanges();
-        } else {
-            updateFirestoreData(existingImageUrl);
-        }
+        showPasswordConfirmationDialog();
     }
 
-    private void uploadImageAndSaveChanges() {
-        FirebaseUser user = mAuth.getCurrentUser();
-        if (user == null) return;
+    private void showPasswordConfirmationDialog() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("Xác nhận thay đổi");
+        builder.setMessage("Vui lòng nhập mật khẩu của bạn để tiếp tục.");
 
-        StorageReference avatarRef = storage.getReference().child("avatars/" + user.getUid());
+        final EditText passwordInput = new EditText(this);
+        passwordInput.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        passwordInput.setHint("Mật khẩu");
+        builder.setView(passwordInput);
 
-        avatarRef.putFile(newImageUri)
-                .addOnSuccessListener(taskSnapshot -> avatarRef.getDownloadUrl().addOnSuccessListener(uri -> {
-                    updateFirestoreData(uri.toString());
-                }))
-                .addOnFailureListener(e -> Toast.makeText(this, "Lỗi tải ảnh lên", Toast.LENGTH_SHORT).show());
+        builder.setPositiveButton("Xác nhận", (dialog, which) -> {
+            String password = passwordInput.getText().toString();
+            if (password.isEmpty()) {
+                Toast.makeText(this, "Vui lòng nhập mật khẩu", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            reauthenticateAndProceed(password);
+        });
+        builder.setNegativeButton("Hủy", (dialog, which) -> dialog.cancel());
+        builder.show();
     }
 
-    private void updateFirestoreData(String avatarUrl) {
+    private void reauthenticateAndProceed(String password) {
         FirebaseUser user = mAuth.getCurrentUser();
-        if (user == null) return;
-
-        String fullName = etFullname.getText().toString().trim();
-
-        if (fullName.isEmpty()) {
-            Toast.makeText(this, "Họ tên không được để trống", Toast.LENGTH_SHORT).show();
+        if (user == null || user.getEmail() == null) {
             return;
         }
 
-        DocumentReference userDocRef = db.collection("users").document(user.getUid());
+        AuthCredential credential = EmailAuthProvider.getCredential(user.getEmail(), password);
+        user.reauthenticate(credential)
+                .addOnSuccessListener(aVoid -> {
+                    updateUserInfo();
+                })
+                .addOnFailureListener(e -> {
+                    Toast.makeText(InfoUser.this, "Mật khẩu không chính xác.", Toast.LENGTH_SHORT).show();
+                });
+    }
+
+    private void updateUserInfo() {
+        FirebaseUser user = mAuth.getCurrentUser();
+        if (user == null || user.getEmail() == null) return;
+
+        String fullName = etFullname.getText().toString().trim();
+        String phone = etPhone.getText().toString().trim();
+        String address = etAddress.getText().toString().trim();
+
+        if (fullName.isEmpty()) {
+            Toast.makeText(this, "Vui lòng điền họ tên", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        progressDialog.show();
+
+        DocumentReference userDocRef = db.collection("users").document(user.getEmail());
 
         Map<String, Object> updates = new HashMap<>();
         updates.put("fullName", fullName);
-        updates.put("avatarUrl", avatarUrl);
+        updates.put("phone", phone);
+        updates.put("address", address);
 
         userDocRef.update(updates)
                 .addOnSuccessListener(aVoid -> {
+                    progressDialog.dismiss();
                     Toast.makeText(this, "Cập nhật thành công!", Toast.LENGTH_SHORT).show();
-                    finish(); // Quay lại AccountUserActivity
+                    finish();
                 })
-                .addOnFailureListener(e -> Toast.makeText(this, "Lỗi cập nhật thông tin", Toast.LENGTH_SHORT).show());
+                .addOnFailureListener(e -> {
+                    progressDialog.dismiss();
+                    Toast.makeText(this, "Lỗi cập nhật thông tin", Toast.LENGTH_SHORT).show();
+                });
     }
 }

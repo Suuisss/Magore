@@ -12,15 +12,15 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.magoze_app.R;
+import com.example.magoze_app.adapter.MangaListAdapter;
+import com.example.magoze_app.adapter.OnMangaClickListener;
 import com.example.magoze_app.ui.account.AccountUser;
-import com.example.magoze_app.ui.admin.manage.AccountAdmin;
-import com.example.magoze_app.ui.auth.Login;
+import com.example.magoze_app.ui.cart.Cart;
 import com.example.magoze_app.ui.library.PersonalLibrary;
-import com.example.magoze_app.ui.order.Order;
-import com.google.android.material.bottomnavigation.BottomNavigationView;
-import com.google.firebase.auth.FirebaseAuth;
+import com.example.magoze_app.ui.story_detail.StoryDetail;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
+import com.ismaeldivita.chipnavigation.ChipNavigationBar;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -28,151 +28,158 @@ import java.util.Map;
 
 public class HomeSearch extends AppCompatActivity {
 
-    // Views
     private SearchView searchView;
     private RecyclerView rvSearchResults;
-    private BottomNavigationView bottomNavigationView;
-    private SearchAdapter searchAdapter;
+    private ChipNavigationBar bottomNavigationView;
 
-    // Firebase
     private FirebaseFirestore db;
-    private FirebaseAuth mAuth;
-
-    // Data
-    private List<Map<String, Object>> allStories = new ArrayList<>();
+    private MangaListAdapter adapter;
+    
+    // Danh sách gốc chứa toàn bộ truyện tải từ Firestore
+    private List<Map<String, Object>> originalStoryList;
+    // Danh sách hiển thị (kết quả lọc)
+    private List<Map<String, Object>> displayStoryList;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.home_search);
 
-        initFirebase();
+        db = FirebaseFirestore.getInstance();
+
         initViews();
         setupNavigation();
-        setupRecyclerView();
-        setupSearch();
+        setupSearchListener();
+        
+        // Tải toàn bộ dữ liệu truyện một lần
         loadAllStories();
     }
 
-    private void initFirebase() {
-        db = FirebaseFirestore.getInstance();
-        mAuth = FirebaseAuth.getInstance();
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (bottomNavigationView != null) {
+            bottomNavigationView.setItemSelected(R.id.nav_search, true);
+        }
     }
 
     private void initViews() {
         searchView = findViewById(R.id.search_view);
         rvSearchResults = findViewById(R.id.rv_search_results);
         bottomNavigationView = findViewById(R.id.bottom_navigation);
-    }
 
-    private void setupRecyclerView() {
+        originalStoryList = new ArrayList<>();
+        displayStoryList = new ArrayList<>();
+
         rvSearchResults.setLayoutManager(new LinearLayoutManager(this));
-        searchAdapter = new SearchAdapter(this, new ArrayList<>());
-        rvSearchResults.setAdapter(searchAdapter);
+        
+        // Sử dụng MangaListAdapter đã có sẵn
+        adapter = new MangaListAdapter(this, displayStoryList, new OnMangaClickListener() {
+            @Override
+            public void onMangaClick(Map<String, Object> mangaData) {
+                // Chuyển sang trang chi tiết truyện
+                Intent intent = new Intent(HomeSearch.this, StoryDetail.class);
+                if (mangaData.get("id") != null) {
+                    intent.putExtra("STORY_ID", (String) mangaData.get("id"));
+                }
+                startActivity(intent);
+            }
+        });
+        
+        rvSearchResults.setAdapter(adapter);
     }
 
     private void loadAllStories() {
-        // Tải toàn bộ danh sách truyện một lần để tìm kiếm nhanh hơn ở phía client
-        db.collection("stories").get()
+        db.collection("story") // Tên collection chuẩn mà bạn đang dùng
+                .get()
                 .addOnSuccessListener(queryDocumentSnapshots -> {
-                    allStories.clear();
+                    originalStoryList.clear();
                     for (QueryDocumentSnapshot document : queryDocumentSnapshots) {
                         Map<String, Object> data = document.getData();
                         data.put("id", document.getId());
-                        allStories.add(data);
+                        originalStoryList.add(data);
                     }
-                    // Ban đầu có thể hiển thị danh sách trống hoặc gợi ý
+                    // Ban đầu hiển thị giới hạn (hoặc rỗng tùy ý)
+                    filterStories(""); 
                 })
                 .addOnFailureListener(e -> {
-                    Log.e("HomeSearch", "Lỗi tải danh sách truyện: " + e.getMessage());
-                    Toast.makeText(this, "Không thể tải dữ liệu tìm kiếm", Toast.LENGTH_SHORT).show();
+                    Log.e("HomeSearch", "Lỗi tải truyện: " + e.getMessage());
+                    Toast.makeText(this, "Lỗi tải dữ liệu", Toast.LENGTH_SHORT).show();
                 });
     }
 
-    private void setupSearch() {
+    private void setupSearchListener() {
         searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
             @Override
             public boolean onQueryTextSubmit(String query) {
-                performSearch(query);
+                filterStories(query);
                 return true;
             }
 
             @Override
             public boolean onQueryTextChange(String newText) {
-                performSearch(newText);
+                filterStories(newText);
                 return true;
             }
         });
     }
 
-    private void performSearch(String query) {
-        if (query == null || query.isEmpty()) {
-            searchAdapter.updateList(new ArrayList<>()); // Xóa kết quả nếu ô tìm kiếm trống
-            return;
-        }
+    private void filterStories(String query) {
+        displayStoryList.clear();
+        
+        if (query.isEmpty()) {
+            // Nếu chưa nhập gì, chỉ hiển thị 5 truyện đầu tiên (gợi ý)
+            int limit = Math.min(originalStoryList.size(), 5);
+            for (int i = 0; i < limit; i++) {
+                displayStoryList.add(originalStoryList.get(i));
+            }
+        } else {
+            String lowerCaseQuery = query.toLowerCase().trim();
+            
+            for (Map<String, Object> story : originalStoryList) {
+                String name = (String) story.get("name");
+                String author = (String) story.get("author");
+                
+                // Xử lý thể loại (có thể là List hoặc String)
+                String genres = "";
+                Object genresObj = story.get("genres");
+                if (genresObj instanceof List) {
+                    genres = String.join(", ", (List<String>) genresObj);
+                } else if (genresObj instanceof String) {
+                    genres = (String) genresObj;
+                }
 
-        List<Map<String, Object>> filteredList = new ArrayList<>();
-        String lowerCaseQuery = query.toLowerCase().trim();
+                boolean matchName = name != null && name.toLowerCase().contains(lowerCaseQuery);
+                boolean matchAuthor = author != null && author.toLowerCase().contains(lowerCaseQuery);
+                boolean matchGenre = genres.toLowerCase().contains(lowerCaseQuery);
 
-        for (Map<String, Object> story : allStories) {
-            String name = (String) story.get("name");
-            String author = (String) story.get("author");
-
-            boolean matchName = name != null && name.toLowerCase().contains(lowerCaseQuery);
-            boolean matchAuthor = author != null && author.toLowerCase().contains(lowerCaseQuery);
-
-            if (matchName || matchAuthor) {
-                filteredList.add(story);
+                if (matchName || matchAuthor || matchGenre) {
+                    displayStoryList.add(story);
+                }
             }
         }
-
-        searchAdapter.updateList(filteredList);
+        
+        adapter.notifyDataSetChanged();
     }
 
     private void setupNavigation() {
         if (bottomNavigationView == null) return;
 
-        bottomNavigationView.setSelectedItemId(R.id.nav_search);
+        bottomNavigationView.setItemSelected(R.id.nav_search, true);
 
-        bottomNavigationView.setOnItemSelectedListener(item -> {
-            int itemId = item.getItemId();
+        bottomNavigationView.setOnItemSelectedListener(itemId -> {
             if (itemId == R.id.nav_home) {
                 navigateToActivity(Home.class);
-                return true;
             } else if (itemId == R.id.nav_search) {
-                return true;
+                // đã ở đây
             } else if (itemId == R.id.nav_store) {
-                navigateToActivity(Order.class);
-                return true;
+                navigateToActivity(Cart.class);
             } else if (itemId == R.id.nav_favorite) {
                 navigateToActivity(PersonalLibrary.class);
-                return true;
             } else if (itemId == R.id.nav_profile) {
-                navigateToProfile();
-                return true;
+                navigateToActivity(AccountUser.class);
             }
-            return false;
         });
-    }
-
-    private void navigateToProfile() {
-        if (mAuth.getCurrentUser() == null) {
-            Toast.makeText(this, "Vui lòng đăng nhập trước", Toast.LENGTH_SHORT).show();
-            startActivity(new Intent(this, Login.class));
-            return;
-        }
-
-        db.collection("users").document(mAuth.getCurrentUser().getUid()).get()
-                .addOnSuccessListener(documentSnapshot -> {
-                    if (documentSnapshot.exists() && "admin".equals(documentSnapshot.getString("role"))) {
-                        navigateToActivity(AccountAdmin.class);
-                    } else {
-                        navigateToActivity(AccountUser.class);
-                    }
-                })
-                .addOnFailureListener(e -> {
-                    navigateToActivity(AccountUser.class);
-                });
     }
 
     private void navigateToActivity(Class<?> activityClass) {

@@ -1,6 +1,5 @@
 package com.example.magoze_app.ui.admin.story;
 
-import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -9,27 +8,28 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.Toast;
-
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.bumptech.glide.Glide;
 import com.example.magoze_app.R;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.StorageReference;
 
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Calendar;
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class UpdateInfoStory extends AppCompatActivity {
 
     public static final String EXTRA_STORY_ID = "STORY_ID";
 
-    private EditText edtTenTruyen, edtTacGia, edtTheLoai, edtGioiThieu, edtGiaBan, edtSoLuong, edtNgayPhatHanh;
+    private EditText edtTenTruyen, edtTacGia, edtTheLoai, edtGioiThieu;
     private ImageView imgCover, btnBack;
     private Button btnDangTai, btnUploadImage;
 
@@ -39,28 +39,18 @@ public class UpdateInfoStory extends AppCompatActivity {
     private String storyId;
     private Uri newImageUri;
     private String existingImageUrl;
-    private ArrayList<String> selectedGenreIds = new ArrayList<>();
-    private final Calendar myCalendar = Calendar.getInstance();
 
-    // Launcher chọn ảnh
+    // Danh sách thể loại để chọn
+    private final String[] allGenres = {"Action", "Adventure", "Comedy", "Drama", "Ecchi", "Fantasy", "Gender Bender", "Harem", "Historical", "Horror", "Isekai", "Magic", "Martial Arts", "Mecha", "Mystery", "Psychological", "Romance", "School Life", "Sci-Fi", "Seinen", "Shoujo", "Shounen", "Slice of Life", "Sports", "Supernatural", "Thriller"};
+
+    private final ArrayList<String> selectedGenres = new ArrayList<>();
+
     private final ActivityResultLauncher<Intent> imagePickerLauncher = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(),
             result -> {
                 if (result.getResultCode() == RESULT_OK && result.getData() != null) {
                     newImageUri = result.getData().getData();
                     imgCover.setImageURI(newImageUri);
-                }
-            });
-
-    // Launcher chọn thể loại
-    private final ActivityResultLauncher<Intent> chooseGenreLauncher = registerForActivityResult(
-            new ActivityResultContracts.StartActivityForResult(),
-            result -> {
-                if (result.getResultCode() == RESULT_OK && result.getData() != null) {
-                    selectedGenreIds = result.getData().getStringArrayListExtra(ChooseGenre.EXTRA_SELECTED_GENRE_IDS);
-                    if (selectedGenreIds != null) {
-                        edtTheLoai.setText("Đã chọn " + selectedGenreIds.size() + " thể loại");
-                    }
                 }
             });
 
@@ -89,9 +79,6 @@ public class UpdateInfoStory extends AppCompatActivity {
         edtTacGia = findViewById(R.id.edt_tac_gia_update_info_story);
         edtTheLoai = findViewById(R.id.edt_the_loai_update_info_story);
         edtGioiThieu = findViewById(R.id.edt_gioi_thieu_update_info_story);
-        edtGiaBan = findViewById(R.id.edt_gia_ban_update_info_story);
-        edtSoLuong = findViewById(R.id.edt_so_luong_update_info_story);
-        edtNgayPhatHanh = findViewById(R.id.edt_ngay_phat_hanh_update_info_story);
         imgCover = findViewById(R.id.img_cover_update_info_story);
         btnBack = findViewById(R.id.btn_back_update_info_story);
         btnUploadImage = findViewById(R.id.btn_upload_update_info_story);
@@ -101,46 +88,35 @@ public class UpdateInfoStory extends AppCompatActivity {
     private void setupListeners() {
         btnBack.setOnClickListener(v -> finish());
         btnUploadImage.setOnClickListener(v -> openImagePicker());
-        edtTheLoai.setOnClickListener(v -> openChooseGenreActivity());
-        edtNgayPhatHanh.setOnClickListener(v -> showDatePickerDialog());
         btnDangTai.setOnClickListener(v -> updateStory());
+
+        // Mở dialog chọn thể loại khi nhấn vào EditText
+        edtTheLoai.setOnClickListener(v -> showGenresDialog());
     }
 
     private void loadExistingStoryData() {
-        db.collection("stories").document(storyId).get().addOnSuccessListener(doc -> {
+        db.collection("story").document(storyId).get().addOnSuccessListener(doc -> {
             if (doc.exists()) {
                 edtTenTruyen.setText(doc.getString("name"));
                 edtTacGia.setText(doc.getString("author"));
-                edtGioiThieu.setText(doc.getString("description"));
-                edtGiaBan.setText(String.valueOf(doc.getDouble("price")));
-                edtSoLuong.setText(String.valueOf(doc.getLong("quantity")));
-
-                if (doc.getDate("releaseDate") != null) {
-                    myCalendar.setTime(doc.getDate("releaseDate"));
-                    updateLabel();
-                }
+                edtGioiThieu.setText(doc.getString("intro"));
 
                 existingImageUrl = doc.getString("coverUrl");
-                selectedGenreIds = (ArrayList<String>) doc.get("genreIds");
-                if (selectedGenreIds != null) {
-                    edtTheLoai.setText("Đã chọn " + selectedGenreIds.size() + " thể loại");
+                if (existingImageUrl != null) {
+                    Glide.with(this).load(existingImageUrl).into(imgCover);
+                }
+
+                Object genresObj = doc.get("genres");
+                if (genresObj instanceof List) {
+                    List<String> genresList = (List<String>) genresObj;
+                    if (genresList != null && !genresList.isEmpty()) {
+                        selectedGenres.clear();
+                        selectedGenres.addAll(genresList);
+                        edtTheLoai.setText(String.join(", ", genresList));
+                    }
                 }
             }
-        });
-    }
-
-    private void showDatePickerDialog() {
-        new DatePickerDialog(this, (view, year, month, day) -> {
-            myCalendar.set(Calendar.YEAR, year);
-            myCalendar.set(Calendar.MONTH, month);
-            myCalendar.set(Calendar.DAY_OF_MONTH, day);
-            updateLabel();
-        }, myCalendar.get(Calendar.YEAR), myCalendar.get(Calendar.MONTH), myCalendar.get(Calendar.DAY_OF_MONTH)).show();
-    }
-
-    private void updateLabel() {
-        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy");
-        edtNgayPhatHanh.setText(sdf.format(myCalendar.getTime()));
+        }).addOnFailureListener(e -> Toast.makeText(this, "Lỗi tải dữ liệu: " + e.getMessage(), Toast.LENGTH_SHORT).show());
     }
 
     private void openImagePicker() {
@@ -148,10 +124,33 @@ public class UpdateInfoStory extends AppCompatActivity {
         imagePickerLauncher.launch(intent);
     }
 
-    private void openChooseGenreActivity() {
-        Intent intent = new Intent(this, ChooseGenre.class);
-        intent.putStringArrayListExtra(ChooseGenre.EXTRA_PRE_SELECTED_IDS, selectedGenreIds);
-        chooseGenreLauncher.launch(intent);
+    private void showGenresDialog() {
+        boolean[] checkedItems = new boolean[allGenres.length];
+        // Đánh dấu các thể loại đã được chọn từ trước
+        for (int i = 0; i < allGenres.length; i++) {
+            if (selectedGenres.contains(allGenres[i])) {
+                checkedItems[i] = true;
+            }
+        }
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setTitle("Chọn thể loại")
+                .setMultiChoiceItems(allGenres, checkedItems, (dialog, which, isChecked) -> {
+                    String selectedGenre = allGenres[which];
+                    if (isChecked) {
+                        if (!selectedGenres.contains(selectedGenre)) {
+                            selectedGenres.add(selectedGenre);
+                        }
+                    } else {
+                        selectedGenres.remove(selectedGenre);
+                    }
+                })
+                .setPositiveButton("OK", (dialog, which) -> {
+                    edtTheLoai.setText(String.join(", ", selectedGenres));
+                })
+                .setNegativeButton("Hủy", null);
+
+        builder.create().show();
     }
 
     private void updateStory() {
@@ -173,12 +172,9 @@ public class UpdateInfoStory extends AppCompatActivity {
     private void saveStoryChanges(String imageUrl) {
         String name = edtTenTruyen.getText().toString().trim();
         String author = edtTacGia.getText().toString().trim();
-        String desc = edtGioiThieu.getText().toString().trim();
-        String priceStr = edtGiaBan.getText().toString().trim();
-        String qtyStr = edtSoLuong.getText().toString().trim();
-
-        if (name.isEmpty() || author.isEmpty() || desc.isEmpty() ||
-                priceStr.isEmpty() || qtyStr.isEmpty() || imageUrl == null || selectedGenreIds.isEmpty()) {
+        String intro = edtGioiThieu.getText().toString().trim();
+        
+        if (name.isEmpty() || author.isEmpty() || intro.isEmpty() || imageUrl == null) {
             Toast.makeText(this, "Vui lòng điền đầy đủ thông tin", Toast.LENGTH_SHORT).show();
             return;
         }
@@ -186,14 +182,11 @@ public class UpdateInfoStory extends AppCompatActivity {
         Map<String, Object> storyData = new HashMap<>();
         storyData.put("name", name);
         storyData.put("author", author);
-        storyData.put("description", desc);
+        storyData.put("intro", intro);
         storyData.put("coverUrl", imageUrl);
-        storyData.put("genreIds", selectedGenreIds);
-        storyData.put("price", Double.parseDouble(priceStr));
-        storyData.put("quantity", Long.parseLong(qtyStr));
-        storyData.put("releaseDate", myCalendar.getTime());
+        storyData.put("genres", selectedGenres); // Lưu lại danh sách thể loại đã chọn
 
-        db.collection("stories").document(storyId)
+        db.collection("story").document(storyId)
                 .update(storyData)
                 .addOnSuccessListener(aVoid -> {
                     Toast.makeText(this, "Cập nhật truyện thành công!", Toast.LENGTH_SHORT).show();

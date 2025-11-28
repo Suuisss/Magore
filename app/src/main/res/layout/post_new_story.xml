@@ -6,20 +6,20 @@
     android:background="@color/white">
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/layout_post_new_story"
+        android:id="@+id/layout_story_form"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
 
         <!-- Thanh tiêu đề -->
         <RelativeLayout
-            android:id="@+id/header_post_new_story"
+            android:id="@+id/header"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:padding="16dp"
             app:layout_constraintTop_toTopOf="parent">
 
             <ImageView
-                android:id="@+id/iv_back_post_new_story"
+                android:id="@+id/iv_back"
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/ic_back"
@@ -28,10 +28,10 @@
                 android:layout_centerVertical="true" />
 
             <TextView
-                android:id="@+id/tv_title_post_new_story"
+                android:id="@+id/tv_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Đăng truyện mới"
+                android:text="Đăng truyện mới" 
                 android:textStyle="bold"
                 android:textSize="20sp"
                 android:textColor="#000"
@@ -40,14 +40,14 @@
 
         <!-- Nội dung -->
         <ScrollView
-            android:id="@+id/sv_content_post_new_story"
+            android:id="@+id/sv_content"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            app:layout_constraintTop_toBottomOf="@id/header_post_new_story"
+            app:layout_constraintTop_toBottomOf="@id/header"
             app:layout_constraintBottom_toBottomOf="parent">
 
             <LinearLayout
-                android:id="@+id/layout_form_post_new_story"
+                android:id="@+id/layout_form"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
@@ -55,7 +55,6 @@
 
                 <!-- Ảnh bìa -->
                 <TextView
-                    android:id="@+id/tv_label_cover_post_new_story"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Ảnh bìa"
@@ -63,10 +62,18 @@
                     android:textColor="#000" />
 
                 <ImageView
-                    android:id="@+id/iv_cover_post_new_story"
+                    android:id="@+id/iv_cover"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:src="@drawable/ic_launcher_background" />
+                
+                <Button
+                    android:id="@+id/btn_upload_image"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Tải ảnh lên"
+                    android:backgroundTint="#d40006"
+                    android:layout_gravity="center_horizontal"/>
 
                 <!-- Tên truyện -->
                 <TextView
@@ -77,7 +84,7 @@
                     android:textColor="#000" />
 
                 <EditText
-                    android:id="@+id/et_name_post_new_story"
+                    android:id="@+id/edt_ten_truyen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="Nhập tên của truyện"
@@ -94,7 +101,7 @@
                     android:textColor="#000" />
 
                 <EditText
-                    android:id="@+id/et_author_post_new_story"
+                    android:id="@+id/edt_tac_gia"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="Nhập tên tác giả"
@@ -102,40 +109,22 @@
                     android:padding="12dp"
                     android:layout_marginBottom="16dp" />
 
-                <!-- Thể loại (SỬA ĐỔI) -->
-                <RelativeLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-                    <TextView
-                        android:id="@+id/tv_label_genre_post_new_story"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Thể loại"
-                        android:textStyle="bold"
-                        android:textColor="#000" />
-                    <TextView
-                        android:id="@+id/tv_edit_genres"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Chỉnh sửa"
-                        android:textColor="#d40006"
-                        android:layout_alignParentEnd="true"/>
-                </RelativeLayout>
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:id="@+id/genre_container"
+                <!-- Thể loại -->
+                <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:text="Thể loại"
+                    android:textStyle="bold"
+                    android:textColor="#000" />
+
+                <EditText
+                    android:id="@+id/edt_the_loai"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Nhập thể loại"
                     android:background="@drawable/bg_edt_tv"
-                    android:padding="8dp">
-                    <androidx.constraintlayout.helper.widget.Flow
-                        android:id="@+id/flow_genres_post_new_story"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:flow_wrapMode="chain" />
-                </androidx.constraintlayout.widget.ConstraintLayout>
+                    android:padding="12dp"
+                    android:layout_marginBottom="16dp" />
 
                 <!-- Giới thiệu -->
                 <TextView
@@ -146,7 +135,7 @@
                     android:textColor="#000" />
 
                 <EditText
-                    android:id="@+id/et_intro_post_new_story"
+                    android:id="@+id/edt_gioi_thieu"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:hint="Nhập giới thiệu của truyện"
@@ -156,11 +145,9 @@
                     android:padding="12dp"
                     android:layout_marginBottom="16dp" />
 
-                <!-- ... các view còn lại ... -->
-
-                <!-- Nút Đăng tải -->
+                <!-- Nút Đăng tải/Cập nhật -->
                 <Button
-                    android:id="@+id/btn_submit_post_new_story"
+                    android:id="@+id/btn_submit"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Đăng tải"

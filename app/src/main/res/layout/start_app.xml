@@ -6,7 +6,6 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@android:color/white">
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -14,46 +13,20 @@
         <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
-
             <ImageView
                 android:id="@+id/top_decoration"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:adjustViewBounds="true"
                 android:src="@drawable/khung_start_app" />
-
             <ImageView
                 android:id="@+id/logo_app"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="70dp"
-                android:layout_gravity="center"
-                android:src="@drawable/logo_app" />
+                android:layout_gravity="bottom"
+                android:src="@drawable/name_app" />
         </FrameLayout>
-
-
-        <FrameLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:scaleType="centerCrop">
-            <ImageView
-                android:layout_width="match_parent"
-                android:layout_height="80dp"
-                android:adjustViewBounds="true"
-                android:scaleType="centerCrop"
-                android:src="@drawable/khung_touch_start_app" />
-
-            <Button
-                android:id="@+id/btn_touch_start_app"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:background="@android:color/transparent"
-                android:text="Touch your dream"
-                android:textColor="#000000"
-                android:textSize="25sp" />
-        </FrameLayout>
-
         <ImageView
             android:layout_gravity="center"
             android:id="@+id/hananene"

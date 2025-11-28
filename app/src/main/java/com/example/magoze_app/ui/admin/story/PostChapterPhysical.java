@@ -1,10 +1,11 @@
 package com.example.magoze_app.ui.admin.story;
 
-import android.app.Activity;
+import android.app.ProgressDialog;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.MediaStore;
+import android.util.Log;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -12,57 +13,58 @@ import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.cloudinary.android.MediaManager;
+import com.cloudinary.android.callback.ErrorInfo;
+import com.cloudinary.android.callback.UploadCallback;
 import com.example.magoze_app.R;
-import com.google.firebase.firestore.CollectionReference;
 import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.storage.FirebaseStorage;
-import com.google.firebase.storage.StorageReference;
 
+import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.UUID;
 
 public class PostChapterPhysical extends AppCompatActivity {
 
     public static final String EXTRA_STORY_ID = "STORY_ID";
 
-    // Views
-    private EditText edtChapterTitle, edtPrice, edtStock;
-    private ImageView imgChapterCover, btnBack;
-    private Button btnChooseImage, btnUpload;
+    private EditText edtVolumeNumber, edtVolumeTitle, edtVolumePrice, edtVolumeStock;
+    private ImageView ivCover, btnBack;
+    private Button btnUploadVolume;
 
-    // Firebase
     private FirebaseFirestore db;
-    private FirebaseStorage storage;
-
     private String storyId;
     private Uri imageUri;
+    private ProgressDialog progressDialog;
 
     private final ActivityResultLauncher<Intent> imagePickerLauncher = registerForActivityResult(
             new ActivityResultContracts.StartActivityForResult(),
             result -> {
-                if (result.getResultCode() == Activity.RESULT_OK && result.getData() != null && result.getData().getData() != null) {
+                if (result.getResultCode() == RESULT_OK && result.getData() != null && result.getData().getData() != null) {
                     imageUri = result.getData().getData();
-                    imgChapterCover.setImageURI(imageUri);
-                    imgChapterCover.setVisibility(android.view.View.VISIBLE);
+                    ivCover.setImageURI(imageUri);
                 }
             });
 
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.post_chapter_physical);
 
-        edtChapterTitle = findViewById(R.id.edt_chapter_title_post_chapter_physical);
-        edtPrice = findViewById(R.id.edt_price_post_chapter_physical);
-        edtStock = findViewById(R.id.edt_stock_post_chapter_physical);
-        imgChapterCover = findViewById(R.id.img_chapter_cover_post_chapter_physical);
-        btnChooseImage = findViewById(R.id.btn_choose_image_post_chapter_physical);
-        btnUpload = findViewById(R.id.btn_upload_chapter_post_chapter_physical);
-        btnBack = findViewById(R.id.btn_back_post_chapter_physical);
+        db = FirebaseFirestore.getInstance();
+
+        try {
+            Map config = new HashMap();
+            config.put("cloud_name", "dnooll9f9");
+            config.put("api_key", "142193593743132");
+            config.put("api_secret", "F2paapJuk6x2MU7oe7FDUPgh4zQ");
+            MediaManager.init(this, config);
+        } catch (Exception e) {
+            // Already initialized
+        }
 
         storyId = getIntent().getStringExtra(EXTRA_STORY_ID);
         if (storyId == null) {
@@ -71,12 +73,31 @@ public class PostChapterPhysical extends AppCompatActivity {
             return;
         }
 
-        db = FirebaseFirestore.getInstance();
-        storage = FirebaseStorage.getInstance();
+        initViews();
+        setupListeners();
+    }
 
+    private void initViews() {
+        btnBack = findViewById(R.id.btn_back_post_chapter_physical);
+        ivCover = findViewById(R.id.iv_cover_post_chapter_physical);
+        edtVolumeNumber = findViewById(R.id.edt_volume_number_post_chapter_physical);
+        edtVolumeTitle = findViewById(R.id.edt_volume_title_post_chapter_physical);
+        edtVolumePrice = findViewById(R.id.edt_volume_price_post_chapter_physical);
+        edtVolumeStock = findViewById(R.id.edt_volume_stock_post_chapter_physical);
+        btnUploadVolume = findViewById(R.id.btn_upload_volume_post_chapter_physical);
+
+        progressDialog = new ProgressDialog(this);
+        progressDialog.setMessage("Đang đăng tải tập...");
+    }
+
+    private void setupListeners() {
         btnBack.setOnClickListener(v -> finish());
-        btnChooseImage.setOnClickListener(v -> openImagePicker());
-        btnUpload.setOnClickListener(v -> uploadVolume());
+        ivCover.setOnClickListener(v -> openImagePicker());
+        btnUploadVolume.setOnClickListener(v -> {
+            if (validateInput()) {
+                uploadCoverAndSave();
+            }
+        });
     }
 
     private void openImagePicker() {
@@ -84,54 +105,114 @@ public class PostChapterPhysical extends AppCompatActivity {
         imagePickerLauncher.launch(intent);
     }
 
-    private void uploadVolume() {
-        String chapterTitle = edtChapterTitle.getText().toString().trim();
-        String priceStr = edtPrice.getText().toString().trim();
-        String stockStr = edtStock.getText().toString().trim();
-
-        if (chapterTitle.isEmpty() || priceStr.isEmpty() || stockStr.isEmpty() || imageUri == null) {
-            Toast.makeText(this, "Vui lòng điền đầy đủ thông tin và chọn ảnh bìa", Toast.LENGTH_SHORT).show();
-            return;
+    private boolean validateInput() {
+        if (imageUri == null) {
+            Toast.makeText(this, "Vui lòng chọn ảnh bìa cho tập", Toast.LENGTH_SHORT).show();
+            return false;
         }
 
-        btnUpload.setEnabled(false);
-        Toast.makeText(this, "Đang tải lên...", Toast.LENGTH_LONG).show();
+        String volumeNumberStr = edtVolumeNumber.getText().toString().trim();
+        String title = edtVolumeTitle.getText().toString().trim();
+        String priceStr = edtVolumePrice.getText().toString().trim();
+        String stockStr = edtVolumeStock.getText().toString().trim();
 
-        StorageReference storageRef = storage.getReference()
-                .child("stories").child(storyId)
-                .child("physicalChapters").child(UUID.randomUUID().toString());
+        if (volumeNumberStr.isEmpty() || title.isEmpty() || priceStr.isEmpty() || stockStr.isEmpty()) {
+            Toast.makeText(this, "Vui lòng điền đầy đủ thông tin", Toast.LENGTH_SHORT).show();
+            return false;
+        }
 
-        storageRef.putFile(imageUri)
-                .addOnSuccessListener(taskSnapshot -> storageRef.getDownloadUrl().addOnSuccessListener(uri -> {
-                    saveVolumeToFirestore(chapterTitle, priceStr, stockStr, uri.toString());
-                }))
+        try {
+            Integer.parseInt(volumeNumberStr);
+            Double.parseDouble(priceStr);
+            Integer.parseInt(stockStr);
+        } catch (NumberFormatException e) {
+            Toast.makeText(this, "Vui lòng nhập giá trị số hợp lệ cho Số tập, Giá và Kho.", Toast.LENGTH_LONG).show();
+            return false;
+        }
+
+        return true;
+    }
+
+    private void uploadCoverAndSave() {
+        progressDialog.show();
+        MediaManager.get().upload(imageUri).callback(new UploadCallback() {
+            @Override
+            public void onSuccess(String requestId, Map resultData) {
+                String coverUrl = (String) resultData.get("secure_url");
+                saveVolume(coverUrl);
+            }
+
+            @Override
+            public void onError(String requestId, ErrorInfo error) {
+                progressDialog.dismiss();
+                Toast.makeText(PostChapterPhysical.this, "Lỗi tải ảnh lên: " + error.getDescription(), Toast.LENGTH_SHORT).show();
+            }
+            
+            @Override
+            public void onStart(String requestId) { }
+
+            @Override
+            public void onProgress(String requestId, long bytes, long totalBytes) { }
+
+            @Override
+            public void onReschedule(String requestId, ErrorInfo error) { }
+        }).dispatch();
+    }
+
+    private void saveVolume(String coverUrl) {
+        String volumeNumberStr = edtVolumeNumber.getText().toString().trim();
+        String title = edtVolumeTitle.getText().toString().trim();
+        String priceStr = edtVolumePrice.getText().toString().trim();
+        String stockStr = edtVolumeStock.getText().toString().trim();
+
+        Map<String, Object> volumeData = new HashMap<>();
+        volumeData.put("volumeNumber", Integer.parseInt(volumeNumberStr));
+        volumeData.put("title", title);
+        volumeData.put("price", Double.parseDouble(priceStr));
+        volumeData.put("stock", Integer.parseInt(stockStr));
+        volumeData.put("coverUrl", coverUrl);
+        volumeData.put("createdAt", new Date());
+
+        db.collection("story").document(storyId).collection("Volumes")
+                .add(volumeData)
+                .addOnSuccessListener(documentReference -> {
+                    String newVolumeId = documentReference.getId(); // Get the new volume ID
+
+                    db.collection("story").document(storyId).get()
+                        .addOnSuccessListener(storySnapshot -> {
+                            String storyName = "Một truyện";
+                            if (storySnapshot.exists() && storySnapshot.contains("name")) {
+                                storyName = storySnapshot.getString("name");
+                            }
+                            createNotificationForNewVolume(storyName, volumeNumberStr, title, coverUrl, newVolumeId);
+                        })
+                        .addOnFailureListener(e -> {
+                            createNotificationForNewVolume("Một truyện", volumeNumberStr, title, coverUrl, newVolumeId);
+                        });
+
+                    progressDialog.dismiss();
+                    Toast.makeText(PostChapterPhysical.this, "Đăng tập mới thành công!", Toast.LENGTH_SHORT).show();
+                    finish();
+                })
                 .addOnFailureListener(e -> {
-                    Toast.makeText(this, "Lỗi tải ảnh: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-                    btnUpload.setEnabled(true);
+                    progressDialog.dismiss();
+                    Toast.makeText(PostChapterPhysical.this, "Lỗi: " + e.getMessage(), Toast.LENGTH_SHORT).show();
                 });
     }
 
-    private void saveVolumeToFirestore(String name, String priceStr, String stockStr, String imageUrl) {
-        CollectionReference chaptersRef = db.collection("stories").document(storyId).collection("physicalChapters");
+    private void createNotificationForNewVolume(String storyName, String volumeNumber, String volumeTitle, String volumeCoverUrl, String volumeId) {
+        Map<String, Object> notificationData = new HashMap<>();
+        notificationData.put("title", "Tập Mới!");
+        notificationData.put("message", storyName + " vừa có tập mới: Tập " + volumeNumber + " - " + volumeTitle);
+        notificationData.put("storyId", storyId);
+        notificationData.put("volumeId", volumeId); // Add volumeId
+        notificationData.put("coverUrl", volumeCoverUrl);
+        notificationData.put("type", "NEW_VOLUME");
+        notificationData.put("timestamp", FieldValue.serverTimestamp());
 
-        chaptersRef.get().addOnSuccessListener(queryDocumentSnapshots -> {
-            long newChapterNumber = queryDocumentSnapshots.size() + 1;
-
-            Map<String, Object> chapterData = new HashMap<>();
-            chapterData.put("title", name);
-            chapterData.put("price", Double.parseDouble(priceStr));
-            chapterData.put("stock", Long.parseLong(stockStr));
-            chapterData.put("imageUrl", imageUrl);
-            chapterData.put("chapterNumber", newChapterNumber);
-            chapterData.put("createdAt", FieldValue.serverTimestamp());
-
-            chaptersRef.add(chapterData).addOnSuccessListener(documentReference -> {
-                Toast.makeText(this, "Đăng tập mới thành công!", Toast.LENGTH_SHORT).show();
-                finish();
-            }).addOnFailureListener(e -> {
-                Toast.makeText(this, "Lỗi lưu thông tin: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-                btnUpload.setEnabled(true);
-            });
-        });
+        db.collection("notifications")
+                .add(notificationData)
+                .addOnSuccessListener(aVoid -> Log.d("PostChapterPhysical", "Notification created for new volume in story: " + storyId))
+                .addOnFailureListener(e -> Log.w("PostChapterPhysical", "Failed to create notification for new volume in story: " + storyId, e));
     }
 }

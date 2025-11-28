@@ -1,10 +1,7 @@
 package com.example.magoze_app.ui.wallet;
 
+import android.app.ProgressDialog;
 import android.os.Bundle;
-import android.os.CountDownTimer;
-import android.text.Editable;
-import android.text.TextWatcher;
-import android.util.Log;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -12,195 +9,148 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.magoze_app.R;
+import com.example.magoze_app.utils.EmailSender;
+import com.google.android.material.textfield.TextInputEditText;
+import com.google.firebase.auth.AuthCredential;
+import com.google.firebase.auth.EmailAuthProvider;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.functions.FirebaseFunctions;
-
-import org.mindrot.jbcrypt.BCrypt;
+import com.google.firebase.firestore.WriteBatch;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
+import java.util.UUID;
 
 public class InfoDeposit extends AppCompatActivity {
 
-    private static final String TAG = "InfoDeposit";
-
     private TextView tvAccountName, tvAccountNumber, tvAmount, tvTransactionCode, tvTime;
+    private TextInputEditText etPassword;
     private Button btnConfirm;
     private ImageView btnBack;
 
+    private String accountName, accountNumber, amountStr;
+
     private FirebaseFirestore db;
     private FirebaseAuth mAuth;
-    private FirebaseFunctions mFunctions;
-
-    private String amountStr;
-    private String accountName;
-    private String accountNumber;
+    private ProgressDialog progressDialog;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.info_deposit);
 
+        accountName = getIntent().getStringExtra("ACCOUNT_NAME");
+        accountNumber = getIntent().getStringExtra("ACCOUNT_NUMBER");
+        amountStr = getIntent().getStringExtra("AMOUNT");
+
+        initViews();
         db = FirebaseFirestore.getInstance();
         mAuth = FirebaseAuth.getInstance();
-        mFunctions = FirebaseFunctions.getInstance();
 
+        displayInfo();
+        setupListeners();
+    }
+
+    private void initViews() {
         tvAccountName = findViewById(R.id.tv_account_name_info_deposit);
         tvAccountNumber = findViewById(R.id.tv_account_number_info_deposit);
         tvAmount = findViewById(R.id.tv_amount_info_deposit);
         tvTransactionCode = findViewById(R.id.tv_transaction_code_info_deposit);
         tvTime = findViewById(R.id.tv_time_info_deposit);
+        etPassword = findViewById(R.id.et_password_confirm_deposit);
         btnConfirm = findViewById(R.id.btn_confirm_info_deposit);
         btnBack = findViewById(R.id.btn_back_info_deposit);
 
-        getIntentData();
-        displayData();
-
-        btnBack.setOnClickListener(v -> finish());
-        btnConfirm.setOnClickListener(v -> showConfirmPasswordDialog());
+        progressDialog = new ProgressDialog(this);
+        progressDialog.setMessage("Đang xử lý...");
     }
 
-    private void getIntentData() {
-        accountName = getIntent().getStringExtra("ACCOUNT_NAME");
-        accountNumber = getIntent().getStringExtra("ACCOUNT_NUMBER");
-        amountStr = getIntent().getStringExtra("AMOUNT");
-    }
-
-    private void displayData() {
+    private void displayInfo() {
         tvAccountName.setText(accountName);
         tvAccountNumber.setText(accountNumber);
-        double amountValue = Double.parseDouble(amountStr);
-        tvAmount.setText(String.format(Locale.GERMANY, "%,.0f VNĐ", amountValue));
+        
+        double amount = Double.parseDouble(amountStr);
+        tvAmount.setText(String.format(Locale.GERMANY, "%,.0fđ", amount));
 
-        String transactionCode = "MGD" + System.currentTimeMillis();
-        tvTransactionCode.setText(transactionCode);
-
+        tvTransactionCode.setText(UUID.randomUUID().toString().substring(0, 12).toUpperCase());
         SimpleDateFormat sdf = new SimpleDateFormat("HH:mm dd/MM/yyyy", Locale.getDefault());
         tvTime.setText(sdf.format(new Date()));
     }
 
-    private void showConfirmPasswordDialog() {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setView(getLayoutInflater().inflate(R.layout.dialog_password_deposit_wallet, null));
-        final AlertDialog dialog = builder.create();
-        dialog.show();
-
-        EditText[] pinFields = {
-                dialog.findViewById(R.id.et_pin1_dialog_password_deposit_wallet),
-                dialog.findViewById(R.id.et_pin2_dialog_password_deposit_wallet),
-                dialog.findViewById(R.id.et_pin3_dialog_password_deposit_wallet),
-                dialog.findViewById(R.id.et_pin4_dialog_password_deposit_wallet),
-                dialog.findViewById(R.id.et_pin5_dialog_password_deposit_wallet),
-                dialog.findViewById(R.id.et_pin6_dialog_password_deposit_wallet)
-        };
-        Button btnDialogConfirm = dialog.findViewById(R.id.btn_confirm_dialog_password_deposit_wallet);
-        TextView tvTimeRemaining = dialog.findViewById(R.id.tv_time_remaining_dialog_password_deposit_wallet);
-
-        setupPinAutoFocus(pinFields);
-
-        btnDialogConfirm.setOnClickListener(v -> {
-            StringBuilder pin = new StringBuilder();
-            for (EditText field : pinFields) pin.append(field.getText().toString());
-            if (pin.length() == 6) {
-                processDeposit(pin.toString());
-                dialog.dismiss();
-            } else {
-                Toast.makeText(this, "Vui lòng nhập đủ 6 số.", Toast.LENGTH_SHORT).show();
-            }
-        });
-
-        new CountDownTimer(30000, 1000) {
-            @Override
-            public void onTick(long millisUntilFinished) {
-                tvTimeRemaining.setText(String.format("Thời gian còn lại: 00:%02d", millisUntilFinished / 1000));
-            }
-            @Override
-            public void onFinish() {
-                if (dialog.isShowing()) dialog.dismiss();
-            }
-        }.start();
+    private void setupListeners() {
+        btnBack.setOnClickListener(v -> finish());
+        btnConfirm.setOnClickListener(v -> confirmPasswordAndDeposit());
     }
 
-    private void setupPinAutoFocus(EditText[] pinFields) {
-        for (int i = 0; i < pinFields.length; i++) {
-            final int currentIndex = i;
-            pinFields[i].addTextChangedListener(new TextWatcher() {
-                public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-                public void onTextChanged(CharSequence s, int start, int before, int count) {
-                    if (s.length() == 1 && currentIndex < pinFields.length - 1)
-                        pinFields[currentIndex + 1].requestFocus();
-                }
-                public void afterTextChanged(Editable s) {}
-            });
+    private void confirmPasswordAndDeposit() {
+        String password = etPassword.getText().toString();
+        if (password.isEmpty()) {
+            Toast.makeText(this, "Vui lòng nhập mật khẩu để xác nhận", Toast.LENGTH_SHORT).show();
+            return;
         }
+
+        progressDialog.show();
+
+        FirebaseUser user = mAuth.getCurrentUser();
+        if (user == null || user.getEmail() == null) {
+            progressDialog.dismiss();
+            return;
+        }
+
+        AuthCredential credential = EmailAuthProvider.getCredential(user.getEmail(), password);
+        user.reauthenticate(credential)
+                .addOnSuccessListener(aVoid -> processDeposit())
+                .addOnFailureListener(e -> {
+                    progressDialog.dismiss();
+                    Toast.makeText(InfoDeposit.this, "Mật khẩu không chính xác.", Toast.LENGTH_SHORT).show();
+                });
     }
 
-    private void processDeposit(String inputPassword) {
-        FirebaseUser currentUser = mAuth.getCurrentUser();
-        if (currentUser == null) return;
+    private void processDeposit() {
+        FirebaseUser user = mAuth.getCurrentUser();
+        if (user == null || user.getEmail() == null) return;
 
-        DocumentReference userDocRef = db.collection("users").document(currentUser.getUid());
+        WriteBatch batch = db.batch();
 
-        userDocRef.get().addOnSuccessListener(documentSnapshot -> {
-            if (!documentSnapshot.exists() || !documentSnapshot.contains("walletPassword")) {
-                Toast.makeText(this, "Không tìm thấy thông tin ví.", Toast.LENGTH_SHORT).show();
-                return;
-            }
-            String hashedPassword = documentSnapshot.getString("walletPassword");
-            if (BCrypt.checkpw(inputPassword, hashedPassword)) {
-                executeTransaction(userDocRef);
-            } else {
-                Toast.makeText(this, "Mật khẩu không đúng.", Toast.LENGTH_SHORT).show();
-            }
-        });
-    }
+        DocumentReference walletRef = db.collection("users").document(user.getEmail()).collection("wallet").document("main");
+        double depositAmount = Double.parseDouble(amountStr);
+        batch.update(walletRef, "balance", FieldValue.increment(depositAmount));
 
-    private void executeTransaction(DocumentReference userDocRef) {
-        double amount = Double.parseDouble(amountStr);
+        DocumentReference transactionRef = walletRef.collection("transactionHistory").document();
+        Map<String, Object> transactionData = new HashMap<>();
+        transactionData.put("type", "Nạp tiền");
+        transactionData.put("amount", depositAmount);
+        transactionData.put("timestamp", new Date());
+        transactionData.put("detail", "Nạp tiền vào ví");
+        batch.set(transactionRef, transactionData);
 
-        db.runTransaction(transaction -> {
-            transaction.update(userDocRef, "walletBalance", FieldValue.increment(amount));
-
-            DocumentReference newTransactionRef = userDocRef.collection("transactions").document();
-            Map<String, Object> transactionData = new HashMap<>();
-            transactionData.put("type", "deposit");
-            transactionData.put("description", "Nạp tiền vào ví");
-            transactionData.put("amount", amount);
-            transactionData.put("timestamp", FieldValue.serverTimestamp());
-            transaction.set(newTransactionRef, transactionData);
-
-            return null;
-        }).addOnSuccessListener(aVoid -> {
+        batch.commit().addOnSuccessListener(aVoid -> {
+            progressDialog.dismiss();
             Toast.makeText(this, "Nạp tiền thành công!", Toast.LENGTH_SHORT).show();
-            sendDepositConfirmationEmail(mAuth.getCurrentUser().getEmail(), amount);
+            
+            // Gửi email thông báo nạp tiền
+            String emailSubject = "Nạp tiền thành công vào Ví Magoze";
+            String emailBody = "Chào bạn,\n\n" +
+                               "Bạn vừa nạp thành công " + String.format(Locale.GERMANY, "%,.0fđ", depositAmount) + " vào ví Magoze.\n" +
+                               "Thời gian: " + new SimpleDateFormat("HH:mm dd/MM/yyyy", Locale.getDefault()).format(new Date()) + "\n" +
+                               "Mã giao dịch: " + tvTransactionCode.getText().toString() + "\n\n" +
+                               "Cảm ơn bạn đã sử dụng dịch vụ!";
+            new EmailSender(this, user.getEmail(), emailSubject, emailBody).execute();
+
+            setResult(RESULT_OK);
             finish();
         }).addOnFailureListener(e -> {
-            Toast.makeText(this, "Giao dịch thất bại: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+            progressDialog.dismiss();
+            Toast.makeText(this, "Lỗi: " + e.getMessage(), Toast.LENGTH_SHORT).show();
         });
-    }
-
-    private void sendDepositConfirmationEmail(String userEmail, double amount) {
-        Map<String, Object> data = new HashMap<>();
-        data.put("email", userEmail);
-        data.put("amount", amount);
-
-        mFunctions.getHttpsCallable("sendDepositEmail")
-                .call(data)
-                .addOnCompleteListener(task -> {
-                    if (!task.isSuccessful()) {
-                        Log.w(TAG, "Gửi email thất bại", task.getException());
-                    }
-                });
     }
 }

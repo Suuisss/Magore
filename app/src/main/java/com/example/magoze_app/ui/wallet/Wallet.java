@@ -4,29 +4,25 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.ImageView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.magoze_app.R;
-import com.example.magoze_app.ui.account.AccountUser;
-import com.example.magoze_app.ui.home.Home;
-import com.example.magoze_app.ui.home.HomeSearch;
-import com.example.magoze_app.ui.library.PersonalLibraryHistory;
-import com.example.magoze_app.ui.order.Order;
-import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.FirebaseFirestore;
 
 import java.util.Locale;
 
 public class Wallet extends AppCompatActivity {
 
-    private Button btnBalance;
+    private TextView tvBalance;
+    private Button btnDeposit, btnHistory;
     private ImageView btnBack;
-    private BottomNavigationView bottomNavigationView;
 
     private FirebaseFirestore db;
     private FirebaseAuth mAuth;
@@ -36,67 +32,62 @@ public class Wallet extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.wallet);
 
+        initViews();
         db = FirebaseFirestore.getInstance();
         mAuth = FirebaseAuth.getInstance();
 
-        initViews();
-        setupNavigation();
-        loadWalletBalance();
+        setupListeners();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Tải lại dữ liệu ví mỗi khi quay lại màn hình để đảm bảo số dư luôn mới
+        loadWalletData();
     }
 
     private void initViews() {
-        btnBalance = findViewById(R.id.btn_balance_wallet);
+        tvBalance = findViewById(R.id.btn_balance_wallet); 
+        btnDeposit = findViewById(R.id.btn_deposit_wallet);
+        btnHistory = findViewById(R.id.btn_history_wallet);
         btnBack = findViewById(R.id.btn_back_wallet);
-        bottomNavigationView = findViewById(R.id.bottom_navigation_wallet);
     }
 
-    private void setupNavigation() {
+    private void setupListeners() {
         btnBack.setOnClickListener(v -> finish());
-
-        findViewById(R.id.btn_deposit_wallet).setOnClickListener(v -> navigateToActivity(Deposit.class));
-        findViewById(R.id.btn_password_wallet).setOnClickListener(v -> navigateToActivity(PasswordWallet.class));
-        findViewById(R.id.btn_history_wallet).setOnClickListener(v -> navigateToActivity(HistoryWallet.class));
-
-        if (bottomNavigationView != null) {
-            bottomNavigationView.setOnItemSelectedListener(item -> {
-                int itemId = item.getItemId();
-                if (itemId == R.id.nav_home) {
-                    navigateToActivity(Home.class);
-                } else if (itemId == R.id.nav_search) {
-                    navigateToActivity(HomeSearch.class);
-                } else if (itemId == R.id.nav_store) {
-                    navigateToActivity(Order.class);
-                } else if (itemId == R.id.nav_favorite) {
-                    navigateToActivity(PersonalLibraryHistory.class);
-                } else if (itemId == R.id.nav_profile) {
-                    navigateToActivity(AccountUser.class);
-                }
-                return true;
-            });
-        }
+        btnDeposit.setOnClickListener(v -> {
+            startActivity(new Intent(this, Deposit.class));
+        });
+        btnHistory.setOnClickListener(v -> {
+            startActivity(new Intent(this, HistoryWallet.class));
+        });
     }
 
-    private void loadWalletBalance() {
+    private void loadWalletData() {
         FirebaseUser currentUser = mAuth.getCurrentUser();
-        if (currentUser == null) {
+        if (currentUser == null || currentUser.getEmail() == null) {
             Toast.makeText(this, "Vui lòng đăng nhập", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        db.collection("users").document(currentUser.getUid()).get()
-                .addOnSuccessListener(document -> {
-                    if (document.exists() && document.contains("walletBalance")) {
-                        btnBalance.setText(String.format(Locale.GERMANY, "%,.0fđ", document.getDouble("walletBalance")));
-                    } else {
-                        btnBalance.setText("0đ");
-                    }
-                });
-    }
+        // Sửa ở đây: Dùng email thay vì uid để tìm đúng document người dùng
+        DocumentReference walletRef = db.collection("users").document(currentUser.getEmail()).collection("wallet").document("main");
 
-    private void navigateToActivity(Class<?> activityClass) {
-        Intent intent = new Intent(this, activityClass);
-        intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
-        startActivity(intent);
-        overridePendingTransition(0, 0);
+        walletRef.addSnapshotListener((snapshot, e) -> {
+            if (e != null) {
+                Toast.makeText(this, "Lỗi tải dữ liệu ví", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            if (snapshot != null && snapshot.exists()) {
+                Double balance = snapshot.getDouble("balance");
+                if (balance != null) {
+                    tvBalance.setText(String.format(Locale.GERMANY, "%,.0fđ", balance));
+                }
+            } else {
+                // Nếu ví không tồn tại, có thể tạo mới hoặc hiển thị 0
+                tvBalance.setText("0đ");
+            }
+        });
     }
 }

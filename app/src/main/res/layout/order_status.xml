@@ -1,93 +1,130 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    >
-    <FrameLayout
-        xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:background="#FFFFFF">
+
+    <!-- 1. Toolbar cho tiêu đề nhất quán -->
+    <com.google.android.material.appbar.AppBarLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
-        <LinearLayout
+        android:layout_height="wrap_content"
+        android:background="@color/white">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/toolbar"
             android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            app:navigationIcon="@drawable/ic_back"
+            app:title="Đơn hàng của tôi"
+            app:titleTextColor="@color/black" />
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- 2. TabLayout để chuyển đổi -->
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tab_layout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:tabIndicatorColor="#d40006"
+        app:tabSelectedTextColor="#d40006"
+        app:tabMode="scrollable"
+        app:tabTextColor="@android:color/darker_gray">
+
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:gravity="center">
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-                <ImageView
-                    android:id="@+id/iv_back"
-                    android:paddingLeft="20dp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:src="@drawable/ic_back"
-                    android:layout_gravity="center"/>
-                <TextView
-                    android:paddingLeft="20dp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Đơn hàng"
-                    android:textSize="30sp"
-                    android:gravity="center"/>
-            </LinearLayout>
-            <LinearLayout
-                android:padding="10dp"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_gravity="center">
-                <Button
-                    android:id="@+id/btn_indelivery_order_status"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Đang giao"
-                    android:layout_weight="1"
-                    android:textSize="18sp"
-                    android:backgroundTint="#F6F6F6"
-                    android:textColor="#000" />
-                <Button
-                    android:id="@+id/btn_delivered_order_status"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Đã giao"
-                    android:backgroundTint="#A60101"
-                    android:layout_weight="1"
-                    android:textSize="18sp" />
-            </LinearLayout>
+            android:text="Chờ xác nhận" />
 
-            <!-- Đã giao -->
-            <ListView
-                android:visibility="visible"
-                android:id="@+id/lv_delivered_order_status"
-                android:padding="10dp"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-            </ListView>
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Đang giao" />
 
-            <!-- Đang giao -->
-            <ListView
-                android:visibility="gone"
-                android:id="@+id/lv_indelivery_order_status"
-                android:padding="10dp"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-            </ListView>
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Đã giao" />
+            
+        <com.google.android.material.tabs.TabItem
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Đã hủy" />
 
-        </LinearLayout>
+    </com.google.android.material.tabs.TabLayout>
 
-        <!-- Thanh điều hướng dưới -->
-        <com.google.android.material.bottomnavigation.BottomNavigationView
-            android:id="@+id/bottom_navigation"
+    <!-- 3. FrameLayout để chứa và chuyển đổi các danh sách -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <!-- Danh sách Chờ xác nhận -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_pending_orders"
             android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="visible" 
+            tools:listitem="@layout/item_order_history"/>
+
+        <TextView
+            android:id="@+id/tv_empty_pending"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@android:color/white"
-            android:layout_gravity="bottom"
-            app:itemIconSize="26dp"
-            app:itemIconTint="#9E2A2A"
-            app:menu="@menu/bottom_nav_menu"/>
+            android:text="Không có đơn hàng nào đang chờ xác nhận."
+            android:layout_gravity="center"
+            android:visibility="gone"/>
+
+        <!-- Danh sách Đang giao -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_delivering_orders"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            tools:listitem="@layout/item_order_history" />
+
+        <TextView
+            android:id="@+id/tv_empty_delivering"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Không có đơn hàng nào đang được giao."
+            android:layout_gravity="center"
+            android:visibility="gone"/>
+
+        <!-- Danh sách Đã giao -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_delivered_orders"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            tools:listitem="@layout/item_order_history" />
+
+        <TextView
+            android:id="@+id/tv_empty_delivered"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Không có đơn hàng nào đã giao."
+            android:layout_gravity="center"
+            android:visibility="gone"/>
+
+        <!-- Danh sách Đã hủy -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_cancelled_orders"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            tools:listitem="@layout/item_order_history" />
+
+        <TextView
+            android:id="@+id/tv_empty_cancelled"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Không có đơn hàng nào đã hủy."
+            android:layout_gravity="center"
+            android:visibility="gone"/>
+
     </FrameLayout>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>

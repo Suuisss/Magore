@@ -97,7 +97,17 @@
                         android:text="Thanh toán"
                         android:textSize="16sp" />
 
+                    <TextView
+                        android:id="@+id/tv_payment_method"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_toStartOf="@+id/arrow_icon"
+                        android:text="Ví Magoze"
+                        android:textColor="@color/black"
+                        android:layout_marginEnd="8dp"/>
+
                     <ImageView
+                        android:id="@+id/arrow_icon"
                         android:layout_width="20dp"
                         android:layout_height="20dp"
                         android:layout_alignParentEnd="true"

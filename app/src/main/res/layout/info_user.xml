@@ -50,34 +50,15 @@
             android:padding="24dp">
 
             <!-- Ảnh đại diện -->
-            <LinearLayout
-                android:id="@+id/layout_avatar_info_user"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:orientation="vertical"
-                android:paddingBottom="16dp">
-
-                <de.hdodenhof.circleimageview.CircleImageView
-                    android:id="@+id/iv_avatar_info_user"
-                    android:layout_width="120dp"
-                    android:layout_height="120dp"
-                    android:src="@drawable/ic_profile"
-                    app:civ_border_width="2dp"
-                    app:civ_border_color="#C32222" />
-
-            </LinearLayout>
-
-            <!-- Tiêu đề -->
-            <TextView
-                android:id="@+id/tv_label_info_user"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="THÔNG TIN NGƯỜI DÙNG"
-                android:textStyle="bold"
-                android:textColor="#B30000"
-                android:textSize="16sp"
-                android:paddingBottom="12dp" />
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:id="@+id/iv_avatar"
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                android:src="@drawable/ic_profile"
+                app:civ_border_width="2dp"
+                app:civ_border_color="#C32222"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginBottom="16dp" />
 
             <!-- Họ tên -->
             <com.google.android.material.textfield.TextInputLayout
@@ -109,23 +90,40 @@
                     android:layout_height="wrap_content"
                     android:inputType="textEmailAddress"
                     android:background="@drawable/bg_edt_tv"
+                    android:focusable="false"
                     android:textColor="@color/black"/>
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Mật khẩu -->
+            <!-- Số điện thoại -->
             <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/til_password_info_user"
+                android:id="@+id/til_phone_info_user"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:hint="Mật khẩu"
-                android:layout_marginTop="8dp"
-                app:endIconMode="password_toggle">
+                android:hint="Số điện thoại"
+                android:layout_marginTop="8dp">
 
                 <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/et_password_info_user"
+                    android:id="@+id/et_phone_info_user"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:inputType="textPassword"
+                    android:inputType="phone"
+                    android:background="@drawable/bg_edt_tv"
+                    android:textColor="@color/black"/>
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Địa chỉ -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/til_address_info_user"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Địa chỉ"
+                android:layout_marginTop="8dp">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_address_info_user"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="textMultiLine"
                     android:background="@drawable/bg_edt_tv"
                     android:textColor="@color/black"/>
             </com.google.android.material.textfield.TextInputLayout>
@@ -138,7 +136,7 @@
                 android:text="Lưu thay đổi"
                 android:textColor="@color/white"
                 android:backgroundTint="#d40006"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="24dp"
                 android:paddingVertical="8dp"
                 android:textAllCaps="false"/>
         </LinearLayout>

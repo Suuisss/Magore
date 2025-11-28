@@ -1,120 +1,80 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
-    <FrameLayout
-        xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/white"
+    tools:context=".ui.admin.manage.AdminAccountMangaManage">
+
+    <RelativeLayout
+        android:id="@+id/header_wallet"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="vertical"
-            android:gravity="center">
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-                <ImageView
-                    android:id="@+id/iv_back"
-                    android:paddingLeft="20dp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:src="@drawable/ic_back"
-                    android:layout_gravity="center"/>
-                <TextView
-                    android:paddingLeft="20dp"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Quản lý truyện"
-                    android:textSize="30sp"
-                    android:gravity="center"/>
-            </LinearLayout>
-            <LinearLayout
-                android:paddingBottom="400dp"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="vertical">
-                <LinearLayout
-                    android:id="@+id/ll_manga_list_admin_account_manga_manage"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="center">
-                    <TextView
-                        android:layout_width="300dp"
-                        android:textSize="25dp"
-                        android:layout_height="wrap_content"
-                        android:text="Danh sách truyện" />
-                    <ImageView
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
-                        android:src="@drawable/ic_forward"/>
-                </LinearLayout>
-                <LinearLayout
-                    android:layout_weight="1"
-                    android:id="@+id/ll_upload_admin_account_manga_manage"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center">
-                    <TextView
-                        android:layout_width="300dp"
-                        android:textSize="25dp"
-                        android:layout_height="wrap_content"
-                        android:text="Đăng tải truyện mới" />
-                    <ImageView
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
-                        android:src="@drawable/ic_forward"/>
-                </LinearLayout>
-                <LinearLayout
-                    android:layout_weight="1"
-                    android:id="@+id/ll_set_price_admin_account_manga_manage"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center">
-                    <TextView
-                        android:layout_height="wrap_content"
-                        android:text="Thiết lập giá bán"
-                        android:layout_width="300dp"
-                        android:textSize="25dp" />
-                    <ImageView
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
-                        android:src="@drawable/ic_forward"/>
-                </LinearLayout>
-                <LinearLayout
-                    android:layout_weight="1"
-                    android:id="@+id/ll_set_release_admin_account_manga_manage"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center">
-                    <TextView
-                        android:layout_width="300dp"
-                        android:textSize="25dp"
-                        android:layout_height="wrap_content"
-                        android:text="Đặt ngày phát hành" />
-                    <ImageView
-                        android:layout_width="30dp"
-                        android:layout_height="30dp"
-                        android:src="@drawable/ic_forward"/>
-                </LinearLayout>
-            </LinearLayout>
+        android:layout_height="wrap_content"
+        android:padding="16dp">
 
-        </LinearLayout>
-
-        <!-- Thanh điều hướng dưới -->
-        <com.google.android.material.bottomnavigation.BottomNavigationView
-            android:id="@+id/bottom_navigation"
-            android:layout_width="match_parent"
+        <ImageView
+            android:id="@+id/btn_back_wallet"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@android:color/white"
-            android:layout_gravity="bottom"
-            app:itemIconSize="26dp"
-            app:itemIconTint="#9E2A2A"
-            app:menu="@menu/bottom_nav_menu"/>
-    </FrameLayout>
+            android:src="@drawable/ic_back"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            app:tint="#9E2A2A"/>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Quản lí truyện"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:layout_centerInParent="true"/>
+    </RelativeLayout>
+
+    <ImageView
+        android:id="@+id/img_books"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:src="@drawable/manage"
+        android:layout_marginTop="20dp"
+        android:contentDescription="image" />
+
+    <LinearLayout
+        android:id="@+id/layout_account_manage"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:gravity="center">
+
+        <Button
+            android:id="@+id/btn_add_new_story"
+            android:layout_width="313dp"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#d40006"
+            android:text="Thêm truyện mới"
+            android:textColor="@color/white"
+            android:textAllCaps="false"/>
+
+        <Button
+            android:id="@+id/btn_list_story"
+            android:layout_width="313dp"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#d40006"
+            android:text="Danh sách truyện"
+            android:textColor="@color/white"
+            android:textAllCaps="false"/>
+
+        <Button
+            android:id="@+id/btn_manage_banner"
+            android:layout_width="313dp"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#d40006"
+            android:text="Quản lý Banner"
+            android:textColor="@color/white"
+            android:textAllCaps="false"/>
+
+    </LinearLayout>
+
+</LinearLayout>

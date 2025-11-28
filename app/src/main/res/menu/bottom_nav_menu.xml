@@ -1,25 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
-<menu xmlns:android="http://schemas.android.com/apk/res/android">
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- 
+        cnb_backgroundColor: Màu nền (viên thuốc) khi ĐƯỢC CHỌN 
+        cnb_iconColor: Màu Icon khi ĐƯỢC CHỌN
+        cnb_textColor: Màu Chữ khi ĐƯỢC CHỌN
+    -->
 
     <item
         android:id="@+id/nav_home"
         android:icon="@drawable/ic_home"
         android:title="Trang chủ"
-        android:iconTint="#d40006"/>
+        app:cnb_backgroundColor="#9E2A2A"
+        app:cnb_iconColor="#FFFFFF"
+        app:cnb_textColor="#FFFFFF"/>
+
     <item
         android:id="@+id/nav_search"
         android:icon="@drawable/ic_search"
-        android:title="Tìm kiếm" />
+        android:title="Tìm kiếm"
+        app:cnb_backgroundColor="#9E2A2A"
+        app:cnb_iconColor="#FFFFFF"
+        app:cnb_textColor="#FFFFFF"/>
+
     <item
         android:id="@+id/nav_store"
         android:icon="@drawable/ic_cart"
-        android:title="Giỏ hàng" />
+        android:title="Giỏ hàng"
+        app:cnb_backgroundColor="#9E2A2A"
+        app:cnb_iconColor="#FFFFFF"
+        app:cnb_textColor="#FFFFFF"/>
+
     <item
         android:id="@+id/nav_favorite"
         android:icon="@drawable/ic_favorite"
-        android:title="Thư viện" />
+        android:title="Thư viện"
+        app:cnb_backgroundColor="#9E2A2A"
+        app:cnb_iconColor="#FFFFFF"
+        app:cnb_textColor="#FFFFFF"/>
+
     <item
         android:id="@+id/nav_profile"
         android:icon="@drawable/ic_profile"
-        android:title="Tài khoản" />
+        android:title="Tài khoản"
+        app:cnb_backgroundColor="#9E2A2A"
+        app:cnb_iconColor="#FFFFFF"
+        app:cnb_textColor="#FFFFFF"/>
 </menu>

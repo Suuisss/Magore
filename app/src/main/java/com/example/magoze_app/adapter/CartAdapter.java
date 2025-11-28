@@ -1,121 +1,107 @@
 package com.example.magoze_app.adapter;
 
 import android.content.Context;
-import android.widget.ArrayAdapter;
-import android.widget.Toast;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.CheckBox;
+import android.widget.ImageButton;
+import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
-import com.example.magoze_app.databinding.ItemCartBinding;
+import com.example.magoze_app.R;
 import com.example.magoze_app.model.CartItem;
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.firestore.FirebaseFirestore;
-import com.google.firebase.firestore.SetOptions;
 
 import java.util.List;
 
-public class CartAdapter extends ArrayAdapter<CartItem> {
+public class CartAdapter extends RecyclerView.Adapter<CartAdapter.CartViewHolder> {
 
-    private final Context context;
-    private final List<CartItem> cartItems;
-    private final CartAdapterListener listener;
-    private final FirebaseFirestore db = FirebaseFirestore.getInstance();
-
-    public interface CartAdapterListener {
-        void onQuantityChanged();
-        void onSelectionChanged();
+    public interface OnCartItemChangeListener {
+        void onQuantityChange();
+        void onItemSelectionChange();
     }
 
-    public CartAdapter(@NonNull Context context, @NonNull List<CartItem> cartItems, CartAdapterListener listener) {
-        super(context, 0, cartItems);
+    private Context context;
+    private List<CartItem> cartItems;
+    private OnCartItemChangeListener listener;
+
+    public CartAdapter(Context context, List<CartItem> cartItems) {
         this.context = context;
         this.cartItems = cartItems;
+    }
+
+    public void setListener(OnCartItemChangeListener listener) {
         this.listener = listener;
     }
 
     @NonNull
     @Override
-    public android.view.View getView(int position, @Nullable android.view.View convertView, @NonNull android.view.ViewGroup parent) {
-        ItemCartBinding binding;
-        if (convertView == null) {
-            binding = ItemCartBinding.inflate(android.view.LayoutInflater.from(context), parent, false);
-            convertView = binding.getRoot();
-            convertView.setTag(binding);
+    public CartViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View view = LayoutInflater.from(context).inflate(R.layout.item_cart, parent, false);
+        return new CartViewHolder(view);
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull CartViewHolder holder, int position) {
+        CartItem item = cartItems.get(position);
+
+        holder.tvName.setText(item.getName() != null ? item.getName() : "N/A");
+        holder.tvPrice.setText(String.format("%,.0fđ", item.getPrice()));
+        holder.tvQuantity.setText(String.valueOf(item.getQuantity()));
+        holder.checkBox.setChecked(item.isSelected());
+
+        if (item.getCoverUrl() != null && !item.getCoverUrl().isEmpty()) {
+            Glide.with(context).load(item.getCoverUrl()).placeholder(R.drawable.story).into(holder.imageView);
         } else {
-            binding = (ItemCartBinding) convertView.getTag();
+            holder.imageView.setImageResource(R.drawable.story);
         }
 
-        CartItem currentItem = cartItems.get(position);
-
-        // Hiển thị dữ liệu
-        binding.tvTenItemCart.setText(currentItem.getName());
-        binding.tvGiaItemCart.setText(String.format("%,.0fđ", currentItem.getPrice()));
-        binding.tvSoLuongItemCart.setText(String.valueOf(currentItem.getQuantity()));
-
-        // Tránh trigger listener khi setChecked
-        binding.cbItemCart.setOnCheckedChangeListener(null);
-        binding.cbItemCart.setChecked(currentItem.isSelected());
-
-        // Load ảnh
-        if (currentItem.getImageUrl() != null && !currentItem.getImageUrl().isEmpty()) {
-            Glide.with(context)
-                    .load(currentItem.getImageUrl())
-                    .centerCrop()
-                    .into(binding.imgItemCart);
-        } else {
-            binding.imgItemCart.setImageResource(android.R.color.darker_gray);
-        }
-
-        // Click tăng số lượng
-        binding.btnCong.setOnClickListener(v -> {
-            int quantity = currentItem.getQuantity() + 1;
-            currentItem.setQuantity(quantity);
-            binding.tvSoLuongItemCart.setText(String.valueOf(quantity));
-            if (listener != null) listener.onQuantityChanged();
-            updateFirestore(currentItem);
-        });
-
-        // Click giảm số lượng
-        binding.btnTru.setOnClickListener(v -> {
-            int quantity = currentItem.getQuantity();
-            if (quantity > 1) {
-                quantity--;
-                currentItem.setQuantity(quantity);
-                binding.tvSoLuongItemCart.setText(String.valueOf(quantity));
-                if (listener != null) listener.onQuantityChanged();
-                updateFirestore(currentItem);
+        holder.btnMinus.setOnClickListener(v -> {
+            if (item.getQuantity() > 1) {
+                item.setQuantity(item.getQuantity() - 1);
+                holder.tvQuantity.setText(String.valueOf(item.getQuantity()));
+                if (listener != null) listener.onQuantityChange();
             }
         });
 
-        // Checkbox chọn/bỏ chọn
-        binding.cbItemCart.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            currentItem.setSelected(isChecked);
-            if (listener != null) listener.onSelectionChanged();
-            updateFirestore(currentItem);
+        holder.btnPlus.setOnClickListener(v -> {
+            item.setQuantity(item.getQuantity() + 1);
+            holder.tvQuantity.setText(String.valueOf(item.getQuantity()));
+            if (listener != null) listener.onQuantityChange();
         });
 
-        return convertView;
+        holder.checkBox.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            if (item.isSelected() != isChecked) {
+                item.setSelected(isChecked);
+                if (listener != null) listener.onItemSelectionChange();
+            }
+        });
     }
 
-    /**
-     * Cập nhật thông tin cartItem lên Firestore
-     */
-    private void updateFirestore(CartItem item) {
-        String userId = FirebaseAuth.getInstance().getCurrentUser() != null ?
-                FirebaseAuth.getInstance().getCurrentUser().getUid() : null;
+    @Override
+    public int getItemCount() {
+        return cartItems.size();
+    }
 
-        if (userId == null || item.getId() == null) return;
+    public static class CartViewHolder extends RecyclerView.ViewHolder {
+        ImageView imageView;
+        TextView tvName, tvPrice, tvQuantity;
+        ImageButton btnMinus, btnPlus;
+        CheckBox checkBox;
 
-        db.collection("carts")
-                .document(userId)
-                .collection("items")
-                .document(item.getId())
-                .set(new CartItem(item.getId(), item.getName(), item.getPrice(),
-                        item.getImageUrl(), item.getQuantity(), item.isSelected()), SetOptions.merge())
-                .addOnFailureListener(e ->
-                        Toast.makeText(context, "Cập nhật thất bại: " + e.getMessage(), Toast.LENGTH_SHORT).show()
-                );
+        public CartViewHolder(@NonNull View itemView) {
+            super(itemView);
+            imageView = itemView.findViewById(R.id.img_item_cart);
+            tvName = itemView.findViewById(R.id.tv_ten_item_cart);
+            tvPrice = itemView.findViewById(R.id.tv_gia_item_cart);
+            tvQuantity = itemView.findViewById(R.id.tv_so_luong_item_cart);
+            btnMinus = itemView.findViewById(R.id.btn_tru);
+            btnPlus = itemView.findViewById(R.id.btn_cong);
+            checkBox = itemView.findViewById(R.id.cb_item_cart);
+        }
     }
 }

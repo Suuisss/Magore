@@ -19,23 +19,24 @@ import java.util.Map;
 
 public class FormUserEdit extends AppCompatActivity {
 
+    // Tên biến này có thể gây hiểu nhầm, nó thực chất là document ID (email)
     public static final String EXTRA_USER_UID = "USER_UID";
 
     private Toolbar toolbar;
-    private EditText etUserName, etEmail, etPhone;
+    private EditText etUserName, etEmail;
     private CheckBox cbLockAccount;
     private Button btnSave;
 
     private FirebaseFirestore db;
-    private String userUid;
+    private String userDocId;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.form_user_edit);
 
-        userUid = getIntent().getStringExtra(EXTRA_USER_UID);
-        if (userUid == null || userUid.isEmpty()) {
+        userDocId = getIntent().getStringExtra(EXTRA_USER_UID);
+        if (userDocId == null || userDocId.isEmpty()) {
             Toast.makeText(this, "Lỗi: Không tìm thấy người dùng", Toast.LENGTH_SHORT).show();
             finish();
             return;
@@ -53,9 +54,11 @@ public class FormUserEdit extends AppCompatActivity {
         toolbar = findViewById(R.id.toolbar);
         etUserName = findViewById(R.id.et_user_name);
         etEmail = findViewById(R.id.et_email);
-        etPhone = findViewById(R.id.et_phone);
         cbLockAccount = findViewById(R.id.cb_lock_account);
         btnSave = findViewById(R.id.btn_save);
+
+        // Không cho phép sửa email vì nó là khóa chính
+        etEmail.setEnabled(false);
     }
 
     private void setupToolbar() {
@@ -68,46 +71,64 @@ public class FormUserEdit extends AppCompatActivity {
     }
 
     private void loadUserData() {
-        DocumentReference userDocRef = db.collection("users").document(userUid);
+        DocumentReference userDocRef = db.collection("users").document(userDocId);
         userDocRef.get()
                 .addOnSuccessListener(doc -> {
                     if (doc.exists()) {
-                        etUserName.setText(doc.getString("username"));
+                        etUserName.setText(doc.getString("fullName")); // Sửa thành fullName cho nhất quán
                         etEmail.setText(doc.getString("email"));
-                        etPhone.setText(doc.getString("phone"));
                         Boolean isLocked = doc.getBoolean("isLocked");
                         cbLockAccount.setChecked(isLocked != null && isLocked);
                     }
                 })
-                .addOnFailureListener(e -> {
-                    Toast.makeText(this, "Lỗi tải thông tin người dùng", Toast.LENGTH_SHORT).show();
-                });
+                .addOnFailureListener(e -> Toast.makeText(this, "Lỗi tải thông tin người dùng", Toast.LENGTH_SHORT).show());
     }
 
     private void saveUserData() {
         String username = etUserName.getText().toString().trim();
-        String email = etEmail.getText().toString().trim();
-        String phone = etPhone.getText().toString().trim();
+        // Không lấy email từ EditText nữa vì không cho sửa
         boolean isLocked = cbLockAccount.isChecked();
 
-        if (username.isEmpty() || email.isEmpty()) {
-            Toast.makeText(this, "Tên và Email không được để trống", Toast.LENGTH_SHORT).show();
+        if (username.isEmpty()) {
+            Toast.makeText(this, "Tên không được để trống", Toast.LENGTH_SHORT).show();
             return;
         }
 
         btnSave.setEnabled(false);
 
-        DocumentReference userDocRef = db.collection("users").document(userUid);
+        DocumentReference userDocRef = db.collection("users").document(userDocId);
         Map<String, Object> updatedData = new HashMap<>();
-        updatedData.put("username", username);
-        updatedData.put("email", email);
-        updatedData.put("phone", phone);
+        updatedData.put("fullName", username); // Sửa thành fullName
+        // Không cập nhật email
         updatedData.put("isLocked", isLocked);
 
         userDocRef.update(updatedData)
                 .addOnSuccessListener(aVoid -> {
-                    Toast.makeText(this, "Cập nhật thành công!", Toast.LENGTH_SHORT).show();
-                    finish();
+                    DocumentReference lockedUserRef = db.collection("locked_users").document(userDocId);
+                    if (isLocked) {
+                        Map<String, Object> lockData = new HashMap<>();
+                        lockData.put("fullName", username);
+                        lockData.put("email", userDocId); // email chính là document ID
+                        lockedUserRef.set(lockData)
+                                .addOnSuccessListener(aVoid1 -> {
+                                    Toast.makeText(this, "Cập nhật và khoá tài khoản thành công!", Toast.LENGTH_SHORT).show();
+                                    finish();
+                                })
+                                .addOnFailureListener(e -> {
+                                    Toast.makeText(this, "Cập nhật thất bại: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                                    btnSave.setEnabled(true);
+                                });
+                    } else {
+                        lockedUserRef.delete()
+                                .addOnSuccessListener(aVoid1 -> {
+                                    Toast.makeText(this, "Cập nhật thông tin thành công!", Toast.LENGTH_SHORT).show();
+                                    finish();
+                                })
+                                .addOnFailureListener(e -> {
+                                    Toast.makeText(this, "Cập nhật thất bại: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                                    btnSave.setEnabled(true);
+                                });
+                    }
                 })
                 .addOnFailureListener(e -> {
                     Toast.makeText(this, "Cập nhật thất bại: " + e.getMessage(), Toast.LENGTH_SHORT).show();
