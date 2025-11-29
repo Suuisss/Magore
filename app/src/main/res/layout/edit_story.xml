@@ -14,7 +14,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:padding="16dp"
-        android.background="@color/white"
+        android:background="@color/white"
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
@@ -35,6 +35,15 @@
             android:textSize="24sp"
             android:textColor="#000"
             android:layout_centerInParent="true" />
+
+        <ImageView
+            android:id="@+id/iv_delete_story"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/ic_delete"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            app:tint="#9E2A2A" />
 
     </RelativeLayout>
 
@@ -92,5 +101,4 @@
             android:textColor="@color/white" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
-
 

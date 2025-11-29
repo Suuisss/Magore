@@ -193,6 +193,7 @@ public class ChapterDetail extends AppCompatActivity {
 
         if ("#FFFFFF".equals(currentBgColor)) { // Light theme
             tvChapterTitle.setTextColor(Color.BLACK);
+            btnSettings.setColorFilter(Color.BLACK);
             final Drawable upArrow = ContextCompat.getDrawable(this, R.drawable.ic_back);
             if (upArrow != null) {
                 upArrow.setColorFilter(Color.BLACK, PorterDuff.Mode.SRC_ATOP);
