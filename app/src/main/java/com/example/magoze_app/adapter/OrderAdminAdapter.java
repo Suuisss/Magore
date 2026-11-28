@@ -1,7 +1,6 @@
 package com.example.magoze_app.adapter;
 
 import android.content.Context;
-import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -16,16 +15,22 @@ import com.example.magoze_app.R;
 import com.example.magoze_app.model.CartItem;
 import com.example.magoze_app.model.Order;
 
-import java.text.SimpleDateFormat;
 import java.util.List;
 import java.util.Locale;
 
+/**
+ * Adapter cho Quản lý Đơn hàng Admin (OrderManage)
+ * CHỨC NĂNG: Hiển thị danh sách đơn hàng với các trạng thái: Chờ xử lý, Đang giao, Đã giao.
+ * CÁCH HOẠT ĐỘNG: Dựa vào "status" của từng đơn hàng để hiển thị màu nút bấm và nội dung phù hợp (Xác nhận/Hoàn tất).
+ */
 public class OrderAdminAdapter extends RecyclerView.Adapter<OrderAdminAdapter.OrderViewHolder> {
 
+    // Biến lưu trữ
     private Context context;
-    private List<Order> orderList;
-    private OnOrderConfirmListener listener;
+    private List<Order> orderList; // Danh sách đơn hàng
+    private OnOrderConfirmListener listener; // Sự kiện bấm nút xác nhận
 
+    // Interface để Activity nhận sự kiện click
     public interface OnOrderConfirmListener {
         void onConfirmClick(int position);
     }
@@ -48,11 +53,12 @@ public class OrderAdminAdapter extends RecyclerView.Adapter<OrderAdminAdapter.Or
         Order order = orderList.get(position);
         if (order == null || order.getId() == null) return;
 
+        // 1. Hiển thị thông tin cơ bản
         holder.tvOrderCode.setText("Mã đơn: #" + order.getId().substring(0, 8).toUpperCase());
         holder.tvCustomerName.setText("Người đặt: " + order.getCustomerName());
         holder.tvOrderTotal.setText("Tổng tiền: " + String.format(Locale.getDefault(), "%,.0fđ", order.getTotalPrice()));
 
-        // Build product summary string
+        // 2. Xây dựng chuỗi tóm tắt danh sách sản phẩm (Ví dụ: - Conan tập 1 (x2) )
         StringBuilder summary = new StringBuilder();
         if (order.getItems() != null) {
             for (CartItem item : order.getItems()) {
@@ -63,23 +69,24 @@ public class OrderAdminAdapter extends RecyclerView.Adapter<OrderAdminAdapter.Or
         }
         holder.tvProductSummary.setText(summary.toString().trim());
 
-        // Logic hiển thị nút theo trạng thái
+        // 3. Xử lý hiển thị nút bấm (Button Action) dựa trên trạng thái đơn
         switch (order.getStatus()) {
-            case "pending":
+            case "pending": // Đơn chờ xử lý
                 holder.btnAction.setText("Xác nhận giao");
-                holder.btnAction.setBackgroundColor(ContextCompat.getColor(context, R.color.green)); // Màu xanh
+                holder.btnAction.setBackgroundColor(ContextCompat.getColor(context, R.color.green)); // Màu xanh lá
                 holder.btnAction.setVisibility(View.VISIBLE);
                 break;
-            case "delivering":
+            case "delivering": // Đơn đang giao
                 holder.btnAction.setText("Hoàn tất");
                 holder.btnAction.setBackgroundColor(ContextCompat.getColor(context, R.color.blue)); // Màu xanh dương
                 holder.btnAction.setVisibility(View.VISIBLE);
                 break;
-            default: // "delivered" or other statuses
+            default: // Đã giao thành công hoặc Hủy (Không hiện nút nữa)
                 holder.btnAction.setVisibility(View.GONE);
                 break;
         }
 
+        // 4. Bắt sự kiện bấm nút
         holder.btnAction.setOnClickListener(v -> {
             if (listener != null) {
                 listener.onConfirmClick(holder.getAdapterPosition());
@@ -92,6 +99,7 @@ public class OrderAdminAdapter extends RecyclerView.Adapter<OrderAdminAdapter.Or
         return orderList.size();
     }
 
+    // ViewHolder
     public static class OrderViewHolder extends RecyclerView.ViewHolder {
         TextView tvOrderCode, tvCustomerName, tvProductSummary, tvOrderTotal;
         Button btnAction;
@@ -102,7 +110,7 @@ public class OrderAdminAdapter extends RecyclerView.Adapter<OrderAdminAdapter.Or
             tvCustomerName = itemView.findViewById(R.id.tv_customer_name);
             tvProductSummary = itemView.findViewById(R.id.tv_product_summary);
             tvOrderTotal = itemView.findViewById(R.id.tv_order_total);
-            btnAction = itemView.findViewById(R.id.btn_action); // Sửa ID ở đây
+            btnAction = itemView.findViewById(R.id.btn_action); 
         }
     }
 }

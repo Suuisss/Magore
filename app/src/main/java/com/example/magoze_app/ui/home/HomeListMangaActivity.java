@@ -28,20 +28,28 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Màn hình Danh sách Truyện mở rộng (Xem thêm)
+ * CHỨC NĂNG: Hiển thị danh sách đầy đủ cho mục "Truyện mới" hoặc "Truyện đề cử" khi người dùng bấm "Xem thêm" ở trang chủ.
+ * CÁCH HOẠT ĐỘNG: Nhận loại danh sách cần hiển thị (TYPE_NEW hoặc TYPE_RECOMMENDED) từ Intent, sau đó tải dữ liệu tương ứng từ Firebase.
+ */
 public class HomeListMangaActivity extends AppCompatActivity {
 
-    public static final String EXTRA_TITLE = "EXTRA_TITLE";
-    public static final String EXTRA_TYPE = "EXTRA_TYPE";
+    // Các hằng số định danh loại danh sách (Khớp với Home.java)
+    public static final String EXTRA_TITLE = "EXTRA_TITLE"; // Tiêu đề hiển thị trên Toolbar
+    public static final String EXTRA_TYPE = "EXTRA_TYPE";   // Loại dữ liệu cần tải
     public static final String TYPE_NEW = "TYPE_NEW";
     public static final String TYPE_RECOMMENDED = "TYPE_RECOMMENDED";
 
-    private TextView tvTitlePersonalLibrary;
-    private ImageView ivBack;
-    private RecyclerView rvMangaList;
+    // Thành phần giao diện
+    private TextView tvTitlePersonalLibrary; // Tiêu đề trang (dùng chung layout personal_library cho tiết kiệm hoặc id đặt tên vậy)
+    private ImageView ivBack; // Nút quay lại
+    private RecyclerView rvMangaList; // Danh sách hiển thị truyện
     
+    // Firebase & Data
     private FirebaseFirestore db;
-    private InternalMangaAdapter adapter;
-    private List<Map<String, Object>> mangaList;
+    private InternalMangaAdapter adapter; // Adapter để hiển thị dữ liệu lên RecyclerView
+    private List<Map<String, Object>> mangaList; // Danh sách chứa dữ liệu truyện
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -54,60 +62,80 @@ public class HomeListMangaActivity extends AppCompatActivity {
         setupData();
     }
 
+    // ==================== 1. KHỞI TẠO GIAO DIỆN ====================
+
     private void initViews() {
+        // Ánh xạ View từ layout XML
         tvTitlePersonalLibrary = findViewById(R.id.tv_title_personal_library);
         ivBack = findViewById(R.id.iv_back);
         rvMangaList = findViewById(R.id.rv_manga_list);
         
+        // Kiểm tra null để tránh crash nếu sửa layout
         if (rvMangaList == null) {
              Toast.makeText(this, "Lỗi: Không tìm thấy RecyclerView", Toast.LENGTH_LONG).show();
              return;
         }
 
+        // Bấm nút Back -> Đóng màn hình
         ivBack.setOnClickListener(v -> finish());
         
+        // Cài đặt RecyclerView
         rvMangaList.setLayoutManager(new LinearLayoutManager(this));
         mangaList = new ArrayList<>();
         
-        // Khởi tạo Adapter nội bộ
+        // Khởi tạo Adapter (dùng Class nội bộ bên dưới)
         adapter = new InternalMangaAdapter(this, mangaList);
         rvMangaList.setAdapter(adapter);
     }
 
+    // ==================== 2. XỬ LÝ DỮ LIỆU ĐẦU VÀO ====================
+
+    /**
+     * Lấy thông tin được gửi từ trang Home (Tiêu đề trang và Loại danh sách)
+     */
     private void setupData() {
         String title = getIntent().getStringExtra(EXTRA_TITLE);
         String type = getIntent().getStringExtra(EXTRA_TYPE);
         
+        // Hiển thị tiêu đề (Ví dụ: "Tác phẩm mới" hoặc "Tác phẩm đề cử")
         if (title != null && tvTitlePersonalLibrary != null) {
             tvTitlePersonalLibrary.setText(title);
         }
         
+        // Gọi hàm tải dữ liệu tương ứng
         if (type != null) {
             loadMangaList(type);
         }
     }
     
+    // ==================== 3. TẢI DỮ LIỆU TỪ FIREBASE ====================
+
+    /**
+     * Truy vấn Firebase để lấy danh sách truyện
+     * @param type Loại danh sách (Mới hoặc Đề cử)
+     */
     private void loadMangaList(String type) {
-        // SỬA: Đổi tên collection thành "story"
         Query query = db.collection("story");
         
         if (TYPE_NEW.equals(type)) {
-            // Sắp xếp theo ngày tạo (nếu có) hoặc tên
-            // query.orderBy("createdAt", Query.Direction.DESCENDING); 
-            query = query.limit(20);
+            // Nếu là "Truyện mới" -> Sắp xếp theo ngày tạo (createdAt) giảm dần (Mới nhất lên đầu)
+            query = query.orderBy("createdAt", Query.Direction.DESCENDING); 
         } else if (TYPE_RECOMMENDED.equals(type)) {
-            // query.whereEqualTo("isRecommended", true);
-             query = query.limit(20);
+            // Nếu là "Truyện đề cử" -> Sắp xếp theo lượt xem (views) giảm dần (Xem nhiều nhất lên đầu)
+            query = query.orderBy("views", Query.Direction.DESCENDING);
         }
         
-        query.get()
+        // Giới hạn lấy 20 truyện để hiển thị (Load more nếu cần có thể làm sau)
+        query.limit(20)
+                .get()
                 .addOnSuccessListener(queryDocumentSnapshots -> {
                     mangaList.clear();
                     for (QueryDocumentSnapshot document : queryDocumentSnapshots) {
                         Map<String, Object> data = document.getData();
-                        data.put("id", document.getId());
+                        data.put("id", document.getId()); // Lưu ID để dùng khi click vào chi tiết
                         mangaList.add(data);
                     }
+                    // Cập nhật giao diện
                     adapter.notifyDataSetChanged();
                 })
                 .addOnFailureListener(e -> {
@@ -116,7 +144,11 @@ public class HomeListMangaActivity extends AppCompatActivity {
                 });
     }
 
-    // --- INNER CLASS ADAPTER ---
+    // ==================== 4. ADAPTER (INNER CLASS) ====================
+
+    /**
+     * Adapter nội bộ dùng để hiển thị từng dòng truyện trong danh sách
+     */
     public class InternalMangaAdapter extends RecyclerView.Adapter<InternalMangaAdapter.MangaViewHolder> {
 
         private Context context;
@@ -138,12 +170,12 @@ public class HomeListMangaActivity extends AppCompatActivity {
         public void onBindViewHolder(@NonNull MangaViewHolder holder, int position) {
             Map<String, Object> manga = list.get(position);
 
-            // SỬA: Lấy đúng tên trường dữ liệu từ Firestore
-            String title = (String) manga.get("name"); // title -> name
+            // Lấy dữ liệu từ Map
+            String title = (String) manga.get("name"); 
             String author = (String) manga.get("author");
-            String coverUrl = (String) manga.get("coverUrl"); // cover_image -> coverUrl
+            String coverUrl = (String) manga.get("coverUrl"); 
             
-            // Xử lý thể loại (Array -> String)
+            // Xử lý hiển thị thể loại (mảng -> chuỗi)
             String genresText = "Đang cập nhật";
             Object genresObj = manga.get("genres");
             if (genresObj instanceof List) {
@@ -153,16 +185,19 @@ public class HomeListMangaActivity extends AppCompatActivity {
                 }
             }
             
+            // Lấy lượt xem (ép kiểu an toàn từ Number)
             long views = 0;
             if (manga.get("views") instanceof Number) {
                 views = ((Number) manga.get("views")).longValue();
             }
 
+            // Gán text vào View
             holder.tvTitle.setText(title != null ? title : "Chưa có tên");
             holder.tvAuthor.setText(author != null ? "Tác giả: " + author : "Tác giả: Đang cập nhật");
             holder.tvGenre.setText("Thể loại: " + genresText);
             holder.tvViews.setText("Lượt xem: " + views);
 
+            // Load ảnh bìa dùng Glide
             if (coverUrl != null && !coverUrl.isEmpty()) {
                 Glide.with(context)
                         .load(coverUrl)
@@ -173,6 +208,7 @@ public class HomeListMangaActivity extends AppCompatActivity {
                 holder.ivCover.setImageResource(R.drawable.mangore);
             }
 
+            // Sự kiện Click -> Mở chi tiết truyện
             holder.itemView.setOnClickListener(v -> {
                 Intent intent = new Intent(HomeListMangaActivity.this, StoryDetail.class);
                 if (manga.get("id") != null) {
@@ -187,6 +223,7 @@ public class HomeListMangaActivity extends AppCompatActivity {
             return list != null ? list.size() : 0;
         }
 
+        // ViewHolder: Giữ các thành phần giao diện của 1 item để tái sử dụng
         public class MangaViewHolder extends RecyclerView.ViewHolder {
             ImageView ivCover;
             TextView tvTitle, tvAuthor, tvGenre, tvViews;

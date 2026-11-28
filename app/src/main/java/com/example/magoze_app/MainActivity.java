@@ -2,8 +2,7 @@ package com.example.magoze_app;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
+import android.view.View;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -21,18 +20,20 @@ public class MainActivity extends AppCompatActivity {
         FirebaseAuth mAuth = FirebaseAuth.getInstance();
         FirebaseUser currentUser = mAuth.getCurrentUser();
 
-        if (currentUser != null) {
-            // User is signed in, navigate to Home after a delay
-            new Handler(Looper.getMainLooper()).postDelayed(() -> {
+        // Lấy view root để bắt sự kiện click toàn màn hình
+        View rootView = findViewById(R.id.start_app);
+        
+        rootView.setOnClickListener(v -> {
+            if (currentUser != null) {
+                // Nếu đã đăng nhập -> vào Home
                 Intent intent = new Intent(MainActivity.this, Home.class);
                 startActivity(intent);
-                finish();
-            }, 3000); // 3-second delay
-        } else {
-            // No user is signed in, navigate to Login immediately
-            Intent intent = new Intent(MainActivity.this, Login.class);
-            startActivity(intent);
+            } else {
+                // Chưa đăng nhập -> vào Login
+                Intent intent = new Intent(MainActivity.this, Login.class);
+                startActivity(intent);
+            }
             finish();
-        }
+        });
     }
 }

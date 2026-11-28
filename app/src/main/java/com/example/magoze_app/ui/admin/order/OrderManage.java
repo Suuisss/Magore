@@ -24,16 +24,23 @@ import com.google.firebase.firestore.QueryDocumentSnapshot;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Màn hình Quản lý Đơn hàng (Admin)
+ * CHỨC NĂNG: Xem, xác nhận, hủy đơn hàng của toàn hệ thống.
+ * CÁCH HOẠT ĐỘNG: Dùng TabLayout chia 3 trạng thái (Chờ, Đang giao, Đã giao). Khi bấm xác nhận sẽ cập nhật Firebase và gửi Email.
+ */
 public class OrderManage extends AppCompatActivity implements OrderAdminAdapter.OnOrderConfirmListener {
 
-    private Toolbar toolbar;
-    private TabLayout tabLayout;
-    private RecyclerView rvPending, rvDelivering, rvDelivered;
-    private TextView tvEmptyPending, tvEmptyDelivering, tvEmptyDelivered;
+    // Thành phần giao diện
+    private Toolbar toolbar; // Thanh tiêu đề
+    private TabLayout tabLayout; // Thanh chuyển đổi giữa các Tab
+    private RecyclerView rvPending, rvDelivering, rvDelivered; // 3 danh sách cho 3 tab
+    private TextView tvEmptyPending, tvEmptyDelivering, tvEmptyDelivered; // Thông báo khi danh sách rỗng
 
-    private FirebaseFirestore db;
-    private OrderAdminAdapter pendingAdapter, deliveringAdapter, deliveredAdapter;
-    private List<Order> pendingList, deliveringList, deliveredList;
+    // Dữ liệu và Firebase
+    private FirebaseFirestore db; // Cơ sở dữ liệu
+    private OrderAdminAdapter pendingAdapter, deliveringAdapter, deliveredAdapter; // 3 Adapter để hiển thị 3 danh sách
+    private List<Order> pendingList, deliveringList, deliveredList; // 3 mảng dữ liệu chứa đơn hàng
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -47,8 +54,11 @@ public class OrderManage extends AppCompatActivity implements OrderAdminAdapter.
         setupRecyclerViews();
         setupTabLayout();
 
-        loadAllOrders(); // Tải tất cả đơn hàng một lần lúc khởi động
+        // Tải toàn bộ đơn hàng ngay khi mở màn hình
+        loadAllOrders(); 
     }
+
+    // ==================== 1. KHỞI TẠO GIAO DIỆN ====================
 
     private void initViews() {
         toolbar = findViewById(R.id.toolbar);
@@ -70,29 +80,40 @@ public class OrderManage extends AppCompatActivity implements OrderAdminAdapter.
         toolbar.setNavigationOnClickListener(v -> finish());
     }
 
+    /**
+     * Cài đặt 3 danh sách (RecyclerView) riêng biệt cho 3 tab
+     */
     private void setupRecyclerViews() {
+        // Tab 1: Chờ xử lý
         pendingList = new ArrayList<>();
         pendingAdapter = new OrderAdminAdapter(this, pendingList, this);
         rvPending.setLayoutManager(new LinearLayoutManager(this));
         rvPending.setAdapter(pendingAdapter);
 
+        // Tab 2: Đang giao
         deliveringList = new ArrayList<>();
         deliveringAdapter = new OrderAdminAdapter(this, deliveringList, this);
         rvDelivering.setLayoutManager(new LinearLayoutManager(this));
         rvDelivering.setAdapter(deliveringAdapter);
 
+        // Tab 3: Đã giao
         deliveredList = new ArrayList<>();
         deliveredAdapter = new OrderAdminAdapter(this, deliveredList, this);
         rvDelivered.setLayoutManager(new LinearLayoutManager(this));
         rvDelivered.setAdapter(deliveredAdapter);
     }
 
+    /**
+     * Xử lý sự kiện khi bấm chuyển Tab
+     */
     private void setupTabLayout() {
+        // Mặc định hiển thị tab đầu tiên
         updateOrderListView(tabLayout.getSelectedTabPosition());
 
         tabLayout.addOnTabSelectedListener(new TabLayout.OnTabSelectedListener() {
             @Override
             public void onTabSelected(TabLayout.Tab tab) {
+                // Ẩn hiện danh sách tương ứng với tab được chọn
                 updateOrderListView(tab.getPosition());
             }
             @Override public void onTabUnselected(TabLayout.Tab tab) {}
@@ -100,6 +121,9 @@ public class OrderManage extends AppCompatActivity implements OrderAdminAdapter.
         });
     }
 
+    /**
+     * Hàm ẩn/hiện danh sách dựa trên tab đang chọn (0, 1, hoặc 2)
+     */
     private void updateOrderListView(int position) {
         rvPending.setVisibility(position == 0 ? View.VISIBLE : View.GONE);
         tvEmptyPending.setVisibility(pendingList.isEmpty() && position == 0 ? View.VISIBLE : View.GONE);
@@ -111,11 +135,17 @@ public class OrderManage extends AppCompatActivity implements OrderAdminAdapter.
         tvEmptyDelivered.setVisibility(deliveredList.isEmpty() && position == 2 ? View.VISIBLE : View.GONE);
     }
 
+    // ==================== 2. TẢI DỮ LIỆU TỪ FIREBASE ====================
+
+    /**
+     * Tải toàn bộ đơn hàng từ Firebase và phân loại vào 3 danh sách dựa trên 'status'
+     */
     private void loadAllOrders() {
         db.collection("orders")
-                .orderBy("createdAt", Query.Direction.DESCENDING)
+                .orderBy("createdAt", Query.Direction.DESCENDING) // Đơn mới nhất lên đầu
                 .get()
                 .addOnSuccessListener(queryDocumentSnapshots -> {
+                    // Xóa dữ liệu cũ để tránh trùng lặp
                     pendingList.clear();
                     deliveringList.clear();
                     deliveredList.clear();
@@ -124,18 +154,21 @@ public class OrderManage extends AppCompatActivity implements OrderAdminAdapter.
                         Order order = doc.toObject(Order.class);
                         order.setId(doc.getId());
 
+                        // Phân loại đơn hàng dựa trên trạng thái (status)
                         switch (order.getStatus()) {
-                            case "pending":
+                            case "pending": // Chờ xử lý
                                 pendingList.add(order);
                                 break;
-                            case "delivering":
+                            case "delivering": // Đang giao
                                 deliveringList.add(order);
                                 break;
-                            case "delivered":
+                            case "delivered": // Đã giao thành công
                                 deliveredList.add(order);
                                 break;
+                            // "cancelled" (Đã hủy) không cần hiển thị trong 3 tab này
                         }
                     }
+                    // Cập nhật giao diện
                     pendingAdapter.notifyDataSetChanged();
                     deliveringAdapter.notifyDataSetChanged();
                     deliveredAdapter.notifyDataSetChanged();
@@ -147,6 +180,11 @@ public class OrderManage extends AppCompatActivity implements OrderAdminAdapter.
                 });
     }
 
+    // ==================== 3. XỬ LÝ LOGIC (XÁC NHẬN/HỦY ĐƠN) ====================
+
+    /**
+     * Sự kiện khi bấm nút "Xác nhận" (hoặc nút thao tác) trên từng đơn hàng
+     */
     @Override
     public void onConfirmClick(int position) {
         int selectedTab = tabLayout.getSelectedTabPosition();
@@ -154,28 +192,31 @@ public class OrderManage extends AppCompatActivity implements OrderAdminAdapter.
         String nextStatus;
         String confirmText;
 
-        if (selectedTab == 0) {
+        // Xác định đơn hàng và trạng thái tiếp theo dựa trên tab hiện tại
+        if (selectedTab == 0) { // Tab Chờ -> Chuyển sang Đang giao
             order = pendingList.get(position);
             nextStatus = "delivering";
             confirmText = "Xác nhận giao hàng";
-        } else if (selectedTab == 1) {
+        } else if (selectedTab == 1) { // Tab Đang giao -> Chuyển sang Đã giao
             order = deliveringList.get(position);
             nextStatus = "delivered";
             confirmText = "Xác nhận đã giao";
         } else {
-            return; 
+            return; // Tab Đã giao thì không còn nút xác nhận
         }
 
         String message = "Đơn hàng #" + order.getId().substring(0, 8);
 
+        // Hiển thị hộp thoại xác nhận
         new AlertDialog.Builder(this)
                 .setTitle("Xử lý đơn hàng")
                 .setMessage(message)
                 .setPositiveButton(confirmText, (dialog, which) -> {
+                    // Nếu đồng ý -> Cập nhật trạng thái
                     updateOrderStatus(order, nextStatus, position);
                 })
                 .setNegativeButton("Hủy đơn hàng", (dialog, which) -> {
-                    // Xác nhận lại lần nữa trước khi hủy
+                    // Nếu bấm hủy đơn -> Hiển thị cảnh báo lần nữa
                     new AlertDialog.Builder(this)
                             .setTitle("Cảnh báo")
                             .setMessage("Bạn có chắc chắn muốn hủy đơn hàng này không?")
@@ -187,19 +228,22 @@ public class OrderManage extends AppCompatActivity implements OrderAdminAdapter.
                 .show();
     }
 
+    /**
+     * Cập nhật trạng thái đơn hàng lên Firebase và gửi Email thông báo
+     */
     private void updateOrderStatus(Order order, String newStatus, int position) {
         db.collection("orders").document(order.getId())
                 .update("status", newStatus)
                 .addOnSuccessListener(aVoid -> {
                     Toast.makeText(this, "Đã cập nhật trạng thái: " + newStatus, Toast.LENGTH_SHORT).show();
 
-                    // Gửi email thông báo cho khách hàng
+                    // 1. Gửi email thông báo cho khách hàng (Chạy ngầm)
                     sendEmailNotification(order, newStatus);
 
-                    // Cập nhật UI List
+                    // 2. Cập nhật giao diện (UI) ngay lập tức (Không cần tải lại từ server)
                     int currentTab = tabLayout.getSelectedTabPosition();
                     
-                    // Xóa khỏi list hiện tại
+                    // Xóa đơn khỏi danh sách hiện tại
                     if (currentTab == 0 && position < pendingList.size()) {
                         pendingList.remove(position);
                     } else if (currentTab == 1 && position < deliveringList.size()) {
@@ -208,15 +252,15 @@ public class OrderManage extends AppCompatActivity implements OrderAdminAdapter.
                         deliveredList.remove(position);
                     }
 
-                    // Nếu là chuyển trạng thái tiếp theo (không phải hủy), thêm vào list mới
+                    // Nếu trạng thái mới không phải là "Hủy" -> Thêm vào danh sách mới tương ứng
                     order.setStatus(newStatus);
                     if (newStatus.equals("delivering")) {
-                        deliveringList.add(0, order);
+                        deliveringList.add(0, order); // Thêm vào đầu danh sách đang giao
                     } else if (newStatus.equals("delivered")) {
-                        deliveredList.add(0, order);
+                        deliveredList.add(0, order); // Thêm vào đầu danh sách đã giao
                     }
-                    // Nếu là "cancelled" thì chỉ xóa khỏi list hiện tại (đã làm ở trên)
                     
+                    // Cập nhật lại toàn bộ Adapter
                     pendingAdapter.notifyDataSetChanged();
                     deliveringAdapter.notifyDataSetChanged();
                     deliveredAdapter.notifyDataSetChanged();
@@ -227,13 +271,17 @@ public class OrderManage extends AppCompatActivity implements OrderAdminAdapter.
                 });
     }
 
+    /**
+     * Hàm gửi Email thông báo trạng thái đơn hàng
+     */
     private void sendEmailNotification(Order order, String status) {
         if (order.getCustomerEmail() == null || order.getCustomerEmail().isEmpty()) return;
 
         String subject = "";
         String body = "";
-        String orderIdShort = order.getId().substring(0, 8);
+        String orderIdShort = order.getId().substring(0, 8); // Lấy 8 ký tự đầu của mã đơn
 
+        // Tạo nội dung email tùy theo trạng thái
         if (status.equals("delivering")) {
             subject = "Đơn hàng Magoze đang được giao";
             body = "Xin chào " + order.getCustomerName() + ",\n\n" +
@@ -255,6 +303,7 @@ public class OrderManage extends AppCompatActivity implements OrderAdminAdapter.
                    "Trân trọng,\nMagoze App";
         }
 
+        // Gọi lớp EmailSender (chạy AsyncTask) để gửi đi
         if (!subject.isEmpty()) {
             new EmailSender(this, order.getCustomerEmail(), subject, body).execute();
         }

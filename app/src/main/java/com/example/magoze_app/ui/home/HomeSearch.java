@@ -26,18 +26,25 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Màn hình Tìm kiếm (HomeSearch)
+ * CHỨC NĂNG: Tìm truyện theo tên, tác giả hoặc thể loại.
+ * CÁCH HOẠT ĐỘNG: Tải toàn bộ danh sách về (Client-side search) rồi lọc để tăng tốc độ tìm kiếm nhiều tiêu chí.
+ */
 public class HomeSearch extends AppCompatActivity {
 
-    private SearchView searchView;
-    private RecyclerView rvSearchResults;
-    private ChipNavigationBar bottomNavigationView;
+    // Thành phần giao diện
+    private SearchView searchView; // Thanh nhập từ khóa tìm kiếm
+    private RecyclerView rvSearchResults; // Danh sách hiển thị kết quả
+    private ChipNavigationBar bottomNavigationView; // Thanh điều hướng dưới đáy
 
-    private FirebaseFirestore db;
-    private MangaListAdapter adapter;
+    // Firebase & Data
+    private FirebaseFirestore db; // Database
+    private MangaListAdapter adapter; // Bộ chuyển đổi dữ liệu lên danh sách
     
-    // Danh sách gốc chứa toàn bộ truyện tải từ Firestore
+    // Danh sách gốc chứa toàn bộ truyện tải từ Firestore (Dữ liệu thô)
     private List<Map<String, Object>> originalStoryList;
-    // Danh sách hiển thị (kết quả lọc)
+    // Danh sách hiển thị (Kết quả sau khi lọc)
     private List<Map<String, Object>> displayStoryList;
 
     @Override
@@ -51,33 +58,38 @@ public class HomeSearch extends AppCompatActivity {
         setupNavigation();
         setupSearchListener();
         
-        // Tải toàn bộ dữ liệu truyện một lần
+        // Tự động tải dữ liệu ngay khi mở màn hình
         loadAllStories();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
+        // Đảm bảo icon Search sáng lên khi quay lại trang này
         if (bottomNavigationView != null) {
             bottomNavigationView.setItemSelected(R.id.nav_search, true);
         }
     }
+
+    // ==================== 1. KHỞI TẠO GIAO DIỆN ====================
 
     private void initViews() {
         searchView = findViewById(R.id.search_view);
         rvSearchResults = findViewById(R.id.rv_search_results);
         bottomNavigationView = findViewById(R.id.bottom_navigation);
 
+        // Khởi tạo 2 danh sách rỗng
         originalStoryList = new ArrayList<>();
         displayStoryList = new ArrayList<>();
 
+        // Cài đặt RecyclerView
         rvSearchResults.setLayoutManager(new LinearLayoutManager(this));
         
-        // Sử dụng MangaListAdapter đã có sẵn
+        // Cài đặt Adapter và xử lý sự kiện khi bấm vào một truyện
         adapter = new MangaListAdapter(this, displayStoryList, new OnMangaClickListener() {
             @Override
             public void onMangaClick(Map<String, Object> mangaData) {
-                // Chuyển sang trang chi tiết truyện
+                // Chuyển sang trang chi tiết truyện (StoryDetail)
                 Intent intent = new Intent(HomeSearch.this, StoryDetail.class);
                 if (mangaData.get("id") != null) {
                     intent.putExtra("STORY_ID", (String) mangaData.get("id"));
@@ -89,17 +101,23 @@ public class HomeSearch extends AppCompatActivity {
         rvSearchResults.setAdapter(adapter);
     }
 
+    // ==================== 2. TẢI DỮ LIỆU TỪ FIREBASE ====================
+
+    /**
+     * Tải toàn bộ truyện từ Firebase về list gốc (originalStoryList).
+     * Đây là kỹ thuật Client-side Search: Tải 1 lần, lọc nhiều lần.
+     */
     private void loadAllStories() {
-        db.collection("story") // Tên collection chuẩn mà bạn đang dùng
+        db.collection("story") 
                 .get()
                 .addOnSuccessListener(queryDocumentSnapshots -> {
                     originalStoryList.clear();
                     for (QueryDocumentSnapshot document : queryDocumentSnapshots) {
                         Map<String, Object> data = document.getData();
-                        data.put("id", document.getId());
+                        data.put("id", document.getId()); // Lưu lại ID để dùng khi click
                         originalStoryList.add(data);
                     }
-                    // Ban đầu hiển thị giới hạn (hoặc rỗng tùy ý)
+                    // Mặc định ban đầu hiển thị list rỗng (hoặc vài truyện gợi ý)
                     filterStories(""); 
                 })
                 .addOnFailureListener(e -> {
@@ -108,39 +126,50 @@ public class HomeSearch extends AppCompatActivity {
                 });
     }
 
+    // ==================== 3. XỬ LÝ TÌM KIẾM (LỌC DỮ LIỆU) ====================
+
+    /**
+     * Lắng nghe sự kiện khi người dùng gõ chữ vào ô tìm kiếm
+     */
     private void setupSearchListener() {
         searchView.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
             @Override
             public boolean onQueryTextSubmit(String query) {
-                filterStories(query);
+                filterStories(query); // Lọc khi nhấn Enter
                 return true;
             }
 
             @Override
             public boolean onQueryTextChange(String newText) {
-                filterStories(newText);
+                filterStories(newText); // Lọc ngay khi gõ từng chữ
                 return true;
             }
         });
     }
 
+    /**
+     * Hàm lọc cốt lõi: So sánh từ khóa nhập vào với Tên/Tác giả/Thể loại
+     * @param query Từ khóa người dùng nhập
+     */
     private void filterStories(String query) {
-        displayStoryList.clear();
+        displayStoryList.clear(); // Xóa kết quả cũ
         
         if (query.isEmpty()) {
-            // Nếu chưa nhập gì, chỉ hiển thị 5 truyện đầu tiên (gợi ý)
+            // Nếu chưa nhập gì, hiển thị 5 truyện đầu tiên làm gợi ý
             int limit = Math.min(originalStoryList.size(), 5);
             for (int i = 0; i < limit; i++) {
                 displayStoryList.add(originalStoryList.get(i));
             }
         } else {
+            // Chuyển từ khóa về chữ thường để so sánh không phân biệt hoa thường
             String lowerCaseQuery = query.toLowerCase().trim();
             
+            // Duyệt qua từng truyện trong kho dữ liệu gốc
             for (Map<String, Object> story : originalStoryList) {
                 String name = (String) story.get("name");
                 String author = (String) story.get("author");
                 
-                // Xử lý thể loại (có thể là List hoặc String)
+                // Xử lý thể loại (có thể lưu dạng List hoặc String)
                 String genres = "";
                 Object genresObj = story.get("genres");
                 if (genresObj instanceof List) {
@@ -149,6 +178,7 @@ public class HomeSearch extends AppCompatActivity {
                     genres = (String) genresObj;
                 }
 
+                // Kiểm tra: Nếu tên HOẶC tác giả HOẶC thể loại có chứa từ khóa -> Chọn
                 boolean matchName = name != null && name.toLowerCase().contains(lowerCaseQuery);
                 boolean matchAuthor = author != null && author.toLowerCase().contains(lowerCaseQuery);
                 boolean matchGenre = genres.toLowerCase().contains(lowerCaseQuery);
@@ -159,8 +189,11 @@ public class HomeSearch extends AppCompatActivity {
             }
         }
         
+        // Thông báo cho Adapter cập nhật lại giao diện
         adapter.notifyDataSetChanged();
     }
+
+    // ==================== 4. ĐIỀU HƯỚNG (NAVIGATION) ====================
 
     private void setupNavigation() {
         if (bottomNavigationView == null) return;
@@ -171,7 +204,7 @@ public class HomeSearch extends AppCompatActivity {
             if (itemId == R.id.nav_home) {
                 navigateToActivity(Home.class);
             } else if (itemId == R.id.nav_search) {
-                // đã ở đây
+                // Đang ở đây rồi
             } else if (itemId == R.id.nav_store) {
                 navigateToActivity(Cart.class);
             } else if (itemId == R.id.nav_favorite) {
@@ -182,10 +215,13 @@ public class HomeSearch extends AppCompatActivity {
         });
     }
 
+    /**
+     * Hàm chung để chuyển màn hình và giữ trạng thái (Reorder to front)
+     */
     private void navigateToActivity(Class<?> activityClass) {
         Intent intent = new Intent(this, activityClass);
         intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
         startActivity(intent);
-        overridePendingTransition(0, 0);
+        overridePendingTransition(0, 0); // Tắt hiệu ứng chuyển cảnh
     }
 }
